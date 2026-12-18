@@ -233,3 +233,27 @@ tr.total td { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Pages SEO « TJM X € en net » ---------- */
+.page-seo { max-width: 860px; padding-bottom: 40px; }
+.page-seo .carte { margin: 20px 0; }
+.page-seo .carte h2 { margin-top: 0; font-size: 1.25rem; letter-spacing: -.01em; }
+.ariane { font-size: .85rem; color: var(--doux); padding-top: 20px; }
+.ariane a { color: var(--doux); }
+.tableau-defilant { overflow-x: auto; }
+.tableau th { white-space: nowrap; text-align: left; font-weight: 600; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--bord); vertical-align: top; }
+.tableau thead th { font-size: .82rem; color: var(--doux); font-weight: 500; border-bottom-color: var(--bord-fort); }
+.tableau td { text-align: right; white-space: nowrap; padding-left: 8px; }
+.tableau tr.meilleure-ligne th, .tableau tr.meilleure-ligne td { background: var(--accent-clair); }
+.tableau .hors { color: var(--doux); font-size: .85rem; }
+.page-seo .note { font-size: .85rem; color: var(--doux); }
+.bouton { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 10px; }
+.bouton:hover { background: var(--accent-fonce); color: #fff; }
+.texte-seo h3 { font-size: 1rem; margin: 18px 0 4px; }
+.texte-seo p { margin-top: 0; }
+.liens-paliers ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.liens-paliers a, .liens-paliers span { display: inline-block; padding: 4px 10px; border: 1px solid var(--bord-fort); border-radius: 999px; text-decoration: none; font-size: .9rem; }
+.liens-paliers span[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.voisins { margin-top: 14px; }
+.tjm-courants { margin: 0 0 40px; }
+.tjm-courants h2 { margin-top: 0; letter-spacing: -.01em; }
