@@ -2,6 +2,17 @@
 import { fmt } from "../assets/js/moteur.js";
 import { ANNEE } from "../assets/js/taux-2026.js";
 import { PARTENAIRES } from "./partenaires.js";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+// Numéro de version des fichiers CSS et JS, ajouté à leur adresse (?v=…).
+// Il change dès que l'un de ces fichiers change : les navigateurs ne peuvent plus garder
+// une ancienne feuille de style en cache avec une nouvelle page (sinon la mise en page casse).
+const FICHIERS_VERSIONNES = ["css/style.css", "js/app.js", "js/moteur.js", "js/taux-2026.js"];
+export const VERSION = createHash("sha1")
+  .update(FICHIERS_VERSIONNES.map((f) => readFileSync(new URL(`../assets/${f}`, import.meta.url))).join("\n"))
+  .digest("hex")
+  .slice(0, 8);
 
 export const SITE = "https://jetouchecombien.fr";
 // À changer à chaque mise à jour des taux.
@@ -78,7 +89,7 @@ export function page({ titre, description, chemin, jsonld, corps }) {
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=${VERSION}">
 ${jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n  </script>`).join("\n")}
 </head>
 <body>${entete(chemin)}
