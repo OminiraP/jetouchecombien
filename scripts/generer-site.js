@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, DATE_MAJ, VERSION } from "./gabarit.js";
+import { SITE, DATE_MAJ, VERSION, SCRIPT_STATS } from "./gabarit.js";
 import { genererPagesTJM } from "./generer-pages-tjm.js";
 import { genererPagesStatuts } from "./generer-pages-statuts.js";
 
@@ -27,10 +27,13 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${DATE_MAJ}</lastmod></
 </urlset>
 `);
 
-// Pages écrites à la main : on met à jour le numéro de version de la feuille de style et du script.
+// Pages écrites à la main : on met à jour le numéro de version de la feuille de style et du script,
+// et on remplace (ou ajoute) le script de statistiques juste avant </head>.
 for (const fichier of ["index.html", "mentions-legales.html"]) {
   const chemin = join(RACINE, fichier);
   const html = readFileSync(chemin, "utf8")
+    .replace(/\n?[ \t]*<script data-goatcounter=[^>]*><\/script>/g, "")
+    .replace("</head>", `  ${SCRIPT_STATS}\n</head>`)
     .replace(/\/assets\/css\/style\.css(\?v=\w+)?"/g, `/assets/css/style.css?v=${VERSION}"`)
     .replace(/\/assets\/js\/app\.js(\?v=\w+)?"/g, `/assets/js/app.js?v=${VERSION}"`);
   writeFileSync(chemin, html);

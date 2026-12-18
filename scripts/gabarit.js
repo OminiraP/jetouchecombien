@@ -15,6 +15,10 @@ export const VERSION = createHash("sha1")
   .slice(0, 8);
 
 export const SITE = "https://jetouchecombien.fr";
+
+// Statistiques de visite GoatCounter : sans cookie, données agrégées, hébergées dans l'UE.
+// Tableau de bord : https://jetouchecombien.goatcounter.com
+export const SCRIPT_STATS = `<script data-goatcounter="https://jetouchecombien.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
 // À changer à chaque mise à jour des taux.
 export const DATE_MAJ = "2026-12-18";
 export const DATE_MAJ_FR = "18/12/2026";
@@ -91,6 +95,7 @@ export function page({ titre, description, chemin, jsonld, corps }) {
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v=${VERSION}">
 ${jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n  </script>`).join("\n")}
+  ${SCRIPT_STATS}
 </head>
 <body>${entete(chemin)}
   <main class="conteneur page-seo" id="contenu">
