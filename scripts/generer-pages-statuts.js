@@ -118,6 +118,7 @@ function liensComparatifs(courant) {
     ? `<li><span aria-current="page">${c.court}</span></li>`
     : `<li><a href="/statuts/${c.slug}/">${c.court}</a></li>`));
   tous.push(courant === "guide" ? `<li><span aria-current="page">Seuils et cotisations ${ANNEE}</span></li>` : `<li><a href="${GUIDE}">Seuils et cotisations ${ANNEE}</a></li>`);
+  tous.push(`<li><a href="/guides/passer-de-micro-entreprise-a-societe/">Passer de micro à société</a></li>`, `<li><a href="/guides/acre-${ANNEE}/">ACRE ${ANNEE}</a></li>`, `<li><a href="/guides/calculer-son-tjm/">Calculer son TJM</a></li>`);
   return `      <nav class="liens-paliers" aria-label="Comparatifs et guides"><ul>${tous.join("")}</ul></nav>`;
 }
 
@@ -441,7 +442,7 @@ function pageGuide() {
       `${pct1(acts.bnc.cotis)} du chiffre d'affaires pour une profession libérale non réglementée, ${pct1(acts.cipav.cotis)} pour une profession réglementée relevant de la Cipav, ${pct1(acts.bicServices.cotis)} pour les prestations de services commerciales ou artisanales et ${pct1(acts.bicVente.cotis)} pour la vente de marchandises. Il faut y ajouter la contribution à la formation professionnelle (0,1 % à 0,3 %).`],
   ];
 
-  const corps = `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/statuts/">Comparer les statuts</a> › Seuils et cotisations ${ANNEE}</nav>
+  const corps = `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/guides/">Guides</a> › Seuils et cotisations ${ANNEE}</nav>
     <section class="intro">
       <h1>Seuils et cotisations ${ANNEE} : les chiffres clés du freelance</h1>
       <p class="chapo">Plafonds de la micro-entreprise, franchise de TVA, taux de cotisations, impôt sur les sociétés, dividendes et barème de l'impôt sur le revenu : tous les chiffres ${ANNEE} utiles pour choisir et gérer son statut, au même endroit.</p>
@@ -548,7 +549,7 @@ ${avertissementFin}
       titre: texteBrut(`Seuils et cotisations ${ANNEE} : plafonds micro, TVA, taux URSSAF, impôt`),
       description: texteBrut(`Tous les chiffres ${ANNEE} du freelance : plafonds de la micro-entreprise (${fmt(acts.bnc.plafondCA)} et ${fmt(acts.bicVente.plafondCA)}), franchise de TVA, taux de cotisations, IS, dividendes et barème de l'impôt.`),
       chemin,
-      jsonld: [filAriane([["Accueil", "/"], ["Comparer les statuts", "/statuts/"], [`Seuils et cotisations ${ANNEE}`, chemin]]), faqJsonLd(faq)],
+      jsonld: [filAriane([["Accueil", "/"], ["Guides", "/guides/"], [`Seuils et cotisations ${ANNEE}`, chemin]]), faqJsonLd(faq)],
       corps,
     }),
   };

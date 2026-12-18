@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { SITE, DATE_MAJ, VERSION, SCRIPT_STATS } from "./gabarit.js";
 import { genererPagesTJM } from "./generer-pages-tjm.js";
 import { genererPagesStatuts } from "./generer-pages-statuts.js";
+import { genererPagesGuides } from "./generer-pages-guides.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -19,7 +20,7 @@ function ecrire(chemin, contenu) {
 
 for (const dossier of ["tjm", "statuts", "guides"]) rmSync(join(RACINE, dossier), { recursive: true, force: true });
 
-const urls = ["/", ...genererPagesStatuts(ecrire), ...genererPagesTJM(ecrire)];
+const urls = ["/", ...genererPagesGuides(ecrire), ...genererPagesStatuts(ecrire), ...genererPagesTJM(ecrire)];
 
 ecrire("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
