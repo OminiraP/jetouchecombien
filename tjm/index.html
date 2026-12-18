@@ -11,7 +11,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jetouchecombien.fr/tjm/">
   <meta property="og:locale" content="fr_FR">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>€</text></svg>">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script type="application/ld+json">
 {
@@ -35,19 +36,19 @@
   </script>
 </head>
 <body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
   <header class="entete">
     <div class="conteneur">
-      <a class="logo" href="/">Je touche <strong>combien&nbsp;?</strong></a>
-      <span class="badge" title="Taux vérifiés le 18/12/2026 sur urssaf.fr et impots.gouv.fr">Taux 2026 à jour</span>
+      <a class="logo" href="/"><svg viewBox="0 0 22 28" aria-hidden="true" focusable="false"><path d="M2 1.5h18v24l-3-2-3 2-3-2-3 2-3-2-3 2z" fill="var(--papier)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 8h10M6 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 17.5h10" stroke="var(--vert)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Je touche combien&nbsp;?</span></a>
+      <nav class="nav" aria-label="Navigation principale"><a href="/tjm/" aria-current="page">TJM en net</a><a href="/statuts/">Comparer les statuts</a><a href="/guides/seuils-cotisations-2026/">Seuils 2026</a></nav>
     </div>
   </header>
-  <main class="conteneur page-seo">
+  <main class="conteneur page-seo" id="contenu">
     <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › TJM en net</nav>
     <section class="intro">
-      <p class="surtitre">TJM en net · taux 2026</p>
-      <h1>Votre TJM en net par mois, de 200 à 1 500&nbsp;€</h1>
+      <h1>Votre TJM en net par mois, de 200 à 1 500&nbsp;€</h1>
       <p class="chapo">Ce qu'il vous reste chaque mois après cotisations et impôt sur le revenu, pour les TJM les plus courants, en micro-entreprise, EURL et SASU.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="avertissement" role="note"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg> Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
     <section class="carte">
       <h2>Net mensuel après impôt, à 200 jours facturés par an</h2>
@@ -55,29 +56,29 @@
       <table class="tableau">
         <thead><tr><th scope="col">TJM</th><th scope="col">CA annuel</th><th scope="col">Micro</th><th scope="col">EURL</th><th scope="col">SASU</th><th scope="col">Le mieux</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="/tjm/200-euros-en-net/">200 €</a></th><td>40 000 €</td><td>2 226 €</td><td>2 012 €</td><td>1 774 €</td><td>Micro-entreprise</td></tr>
-          <tr><th scope="row"><a href="/tjm/250-euros-en-net/">250 €</a></th><td>50 000 €</td><td>2 716 €</td><td>2 476 €</td><td>2 257 €</td><td>Micro-entreprise</td></tr>
-          <tr><th scope="row"><a href="/tjm/300-euros-en-net/">300 €</a></th><td>60 000 €</td><td>3 170 €</td><td>2 870 €</td><td>2 738 €</td><td>Micro-entreprise</td></tr>
-          <tr><th scope="row"><a href="/tjm/350-euros-en-net/">350 €</a></th><td>70 000 €</td><td>3 623 €</td><td>3 267 €</td><td>3 218 €</td><td>Micro-entreprise</td></tr>
-          <tr><th scope="row"><a href="/tjm/400-euros-en-net/">400 €</a></th><td>80 000 €</td><td>4 076 €</td><td>3 708 €</td><td>3 689 €</td><td>Micro-entreprise</td></tr>
-          <tr><th scope="row"><a href="/tjm/450-euros-en-net/">450 €</a></th><td>90 000 €</td><td><span class="hors">hors plafond</span></td><td>4 118 €</td><td>4 118 €</td><td>EURL</td></tr>
-          <tr><th scope="row"><a href="/tjm/500-euros-en-net/">500 €</a></th><td>100 000 €</td><td><span class="hors">hors plafond</span></td><td>4 551 €</td><td>4 546 €</td><td>EURL</td></tr>
-          <tr><th scope="row"><a href="/tjm/550-euros-en-net/">550 €</a></th><td>110 000 €</td><td><span class="hors">hors plafond</span></td><td>5 009 €</td><td>4 975 €</td><td>EURL</td></tr>
-          <tr><th scope="row"><a href="/tjm/600-euros-en-net/">600 €</a></th><td>120 000 €</td><td><span class="hors">hors plafond</span></td><td>5 465 €</td><td>5 404 €</td><td>EURL</td></tr>
-          <tr><th scope="row"><a href="/tjm/650-euros-en-net/">650 €</a></th><td>130 000 €</td><td><span class="hors">hors plafond</span></td><td>5 919 €</td><td>5 832 €</td><td>EURL</td></tr>
-          <tr><th scope="row"><a href="/tjm/700-euros-en-net/">700 €</a></th><td>140 000 €</td><td><span class="hors">hors plafond</span></td><td>6 331 €</td><td>6 261 €</td><td>EURL</td></tr>
-          <tr><th scope="row"><a href="/tjm/750-euros-en-net/">750 €</a></th><td>150 000 €</td><td><span class="hors">hors plafond</span></td><td>6 723 €</td><td>6 690 €</td><td>EURL</td></tr>
-          <tr><th scope="row"><a href="/tjm/800-euros-en-net/">800 €</a></th><td>160 000 €</td><td><span class="hors">hors plafond</span></td><td>7 114 €</td><td>7 119 €</td><td>SASU</td></tr>
-          <tr><th scope="row"><a href="/tjm/850-euros-en-net/">850 €</a></th><td>170 000 €</td><td><span class="hors">hors plafond</span></td><td>7 504 €</td><td>7 547 €</td><td>SASU</td></tr>
-          <tr><th scope="row"><a href="/tjm/900-euros-en-net/">900 €</a></th><td>180 000 €</td><td><span class="hors">hors plafond</span></td><td>7 893 €</td><td>7 975 €</td><td>SASU</td></tr>
-          <tr><th scope="row"><a href="/tjm/1000-euros-en-net/">1 000 €</a></th><td>200 000 €</td><td><span class="hors">hors plafond</span></td><td>8 670 €</td><td>8 833 €</td><td>SASU</td></tr>
-          <tr><th scope="row"><a href="/tjm/1100-euros-en-net/">1 100 €</a></th><td>220 000 €</td><td><span class="hors">hors plafond</span></td><td>9 423 €</td><td>9 690 €</td><td>SASU</td></tr>
-          <tr><th scope="row"><a href="/tjm/1200-euros-en-net/">1 200 €</a></th><td>240 000 €</td><td><span class="hors">hors plafond</span></td><td>10 176 €</td><td>10 548 €</td><td>SASU</td></tr>
-          <tr><th scope="row"><a href="/tjm/1500-euros-en-net/">1 500 €</a></th><td>300 000 €</td><td><span class="hors">hors plafond</span></td><td>12 297 €</td><td>13 120 €</td><td>SASU</td></tr>
+          <tr><th scope="row"><a href="/tjm/200-euros-en-net/">200 €</a></th><td>40 000 €</td><td>2 226 €</td><td>2 012 €</td><td>1 774 €</td><td>Micro-entreprise</td></tr>
+          <tr><th scope="row"><a href="/tjm/250-euros-en-net/">250 €</a></th><td>50 000 €</td><td>2 716 €</td><td>2 476 €</td><td>2 257 €</td><td>Micro-entreprise</td></tr>
+          <tr><th scope="row"><a href="/tjm/300-euros-en-net/">300 €</a></th><td>60 000 €</td><td>3 170 €</td><td>2 870 €</td><td>2 738 €</td><td>Micro-entreprise</td></tr>
+          <tr><th scope="row"><a href="/tjm/350-euros-en-net/">350 €</a></th><td>70 000 €</td><td>3 623 €</td><td>3 267 €</td><td>3 218 €</td><td>Micro-entreprise</td></tr>
+          <tr><th scope="row"><a href="/tjm/400-euros-en-net/">400 €</a></th><td>80 000 €</td><td>4 076 €</td><td>3 708 €</td><td>3 689 €</td><td>Micro-entreprise</td></tr>
+          <tr><th scope="row"><a href="/tjm/450-euros-en-net/">450 €</a></th><td>90 000 €</td><td><span class="hors">hors plafond</span></td><td>4 118 €</td><td>4 118 €</td><td>EURL</td></tr>
+          <tr><th scope="row"><a href="/tjm/500-euros-en-net/">500 €</a></th><td>100 000 €</td><td><span class="hors">hors plafond</span></td><td>4 551 €</td><td>4 546 €</td><td>EURL</td></tr>
+          <tr><th scope="row"><a href="/tjm/550-euros-en-net/">550 €</a></th><td>110 000 €</td><td><span class="hors">hors plafond</span></td><td>5 009 €</td><td>4 975 €</td><td>EURL</td></tr>
+          <tr><th scope="row"><a href="/tjm/600-euros-en-net/">600 €</a></th><td>120 000 €</td><td><span class="hors">hors plafond</span></td><td>5 465 €</td><td>5 404 €</td><td>EURL</td></tr>
+          <tr><th scope="row"><a href="/tjm/650-euros-en-net/">650 €</a></th><td>130 000 €</td><td><span class="hors">hors plafond</span></td><td>5 919 €</td><td>5 832 €</td><td>EURL</td></tr>
+          <tr><th scope="row"><a href="/tjm/700-euros-en-net/">700 €</a></th><td>140 000 €</td><td><span class="hors">hors plafond</span></td><td>6 331 €</td><td>6 261 €</td><td>EURL</td></tr>
+          <tr><th scope="row"><a href="/tjm/750-euros-en-net/">750 €</a></th><td>150 000 €</td><td><span class="hors">hors plafond</span></td><td>6 723 €</td><td>6 690 €</td><td>EURL</td></tr>
+          <tr><th scope="row"><a href="/tjm/800-euros-en-net/">800 €</a></th><td>160 000 €</td><td><span class="hors">hors plafond</span></td><td>7 114 €</td><td>7 119 €</td><td>SASU</td></tr>
+          <tr><th scope="row"><a href="/tjm/850-euros-en-net/">850 €</a></th><td>170 000 €</td><td><span class="hors">hors plafond</span></td><td>7 504 €</td><td>7 547 €</td><td>SASU</td></tr>
+          <tr><th scope="row"><a href="/tjm/900-euros-en-net/">900 €</a></th><td>180 000 €</td><td><span class="hors">hors plafond</span></td><td>7 893 €</td><td>7 975 €</td><td>SASU</td></tr>
+          <tr><th scope="row"><a href="/tjm/1000-euros-en-net/">1 000 €</a></th><td>200 000 €</td><td><span class="hors">hors plafond</span></td><td>8 670 €</td><td>8 833 €</td><td>SASU</td></tr>
+          <tr><th scope="row"><a href="/tjm/1100-euros-en-net/">1 100 €</a></th><td>220 000 €</td><td><span class="hors">hors plafond</span></td><td>9 423 €</td><td>9 690 €</td><td>SASU</td></tr>
+          <tr><th scope="row"><a href="/tjm/1200-euros-en-net/">1 200 €</a></th><td>240 000 €</td><td><span class="hors">hors plafond</span></td><td>10 176 €</td><td>10 548 €</td><td>SASU</td></tr>
+          <tr><th scope="row"><a href="/tjm/1500-euros-en-net/">1 500 €</a></th><td>300 000 €</td><td><span class="hors">hors plafond</span></td><td>12 297 €</td><td>13 120 €</td><td>SASU</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="note">Profession libérale non réglementée, célibataire sans autre revenu, 1 500 € de frais professionnels par an et 2 000 € de frais de gestion pour une société. La micro-entreprise est plafonnée à 83 600 € de chiffre d'affaires.</p>
+      <p class="note">Profession libérale non réglementée, célibataire sans autre revenu, 1 500 € de frais professionnels par an et 2 000 € de frais de gestion pour une société. La micro-entreprise est plafonnée à 83 600 € de chiffre d'affaires.</p>
       <p><a class="bouton" href="/">Calculer avec mon TJM exact</a></p>
     </section>
     <section class="carte texte-seo">
@@ -90,8 +91,14 @@
   </main>
   <footer class="pied">
     <div class="conteneur">
-      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour 2026 et ne constituent pas un conseil fiscal, social ou juridique.</p>
-      <p><a href="/">Simulateur</a> · <a href="/tjm/">TJM en net</a> · <a href="/statuts/">Comparer les statuts</a> · <a href="/guides/seuils-cotisations-2026/">Seuils et cotisations 2026</a> · <a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le 18/12/2026</p>
+      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour 2026 et ne constituent pas un conseil fiscal, social ou juridique. Taux vérifiés le 18/12/2026 sur urssaf.fr et impots.gouv.fr.</p>
+      <ul>
+        <li><a href="/">Simulateur</a></li>
+        <li><a href="/tjm/">TJM en net</a></li>
+        <li><a href="/statuts/">Comparer les statuts</a></li>
+        <li><a href="/guides/seuils-cotisations-2026/">Seuils et cotisations 2026</a></li>
+        <li><a href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
       <p>Certains liens de ce site peuvent être des liens affiliés : si vous souscrivez via l'un d'eux, le site peut percevoir une commission, sans surcoût pour vous. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
     </div>
   </footer>

@@ -2,7 +2,7 @@
 // Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt, remunerationTNS, cotisationsSalaire } from "../assets/js/moteur.js";
 import { ANNEE, PASS, MICRO, TNS, IS, DIVIDENDES, IR, SOURCES } from "../assets/js/taux-2026.js";
-import { page, filAriane, faqJsonLd, blocAffiliation, nb, mois, pct, pct1, texteBrut, DATE_MAJ_FR } from "./gabarit.js";
+import { page, filAriane, faqJsonLd, blocAffiliation, nb, mois, pct, pct1, texteBrut, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
 import { cheminPalier } from "./generer-pages-tjm.js";
 
 const BASE = { activite: "bnc", charges: 1500, fraisSociete: 2000, parts: 1, couple: false, autresRevenus: 0 };
@@ -187,10 +187,9 @@ function pageMicroSociete(c) {
   const r50 = simuler(50000);
   const corps = `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/statuts/">Comparer les statuts</a> › ${c.court}</nav>
     <section class="intro">
-      <p class="surtitre">Comparatif de statuts · taux ${ANNEE}</p>
       <h1>${c.h1}</h1>
       <p class="chapo">Revenu net, cotisations, frais, protection sociale, formalités : ce qui change vraiment entre la micro-entreprise et ${ARTICLE[b]} pour un freelance. À 50 000 € de chiffre d'affaires, il vous reste environ ${mois(r50.micro.net)} par mois en micro contre ${mois(r50[b].net)} en ${NOMS[b]}.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="avertissement" role="note">${ICONE_ATTENTION} Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
 
     <section class="carte texte-seo">
@@ -283,10 +282,9 @@ function pageEurlSasu(c) {
   ];
   const corps = `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/statuts/">Comparer les statuts</a> › ${c.court}</nav>
     <section class="intro">
-      <p class="surtitre">Comparatif de statuts · taux ${ANNEE}</p>
       <h1>${c.h1}</h1>
       <p class="chapo">Deux sociétés à associé unique, deux régimes sociaux opposés. Revenu net, cotisations, dividendes, protection sociale : ce qui change entre l'EURL et la SASU pour un freelance qui dépasse la micro-entreprise.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="avertissement" role="note">${ICONE_ATTENTION} Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
 
     <section class="carte texte-seo">
@@ -355,10 +353,9 @@ function pageIndexStatuts() {
   const cartes = COMPARATIFS.map((c) => `        <li><a href="/statuts/${c.slug}/"><strong>${c.court}</strong></a> : ${c.slug === "eurl-ou-sasu" ? "deux sociétés, deux régimes sociaux, et le rôle des dividendes." : `quand la société devient plus intéressante que la micro, selon le chiffre d'affaires et les frais.`}</li>`).join("\n");
   const corps = `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Comparer les statuts</nav>
     <section class="intro">
-      <p class="surtitre">Comparatifs de statuts · taux ${ANNEE}</p>
       <h1>Micro-entreprise, EURL ou SASU : quel statut choisir en ${ANNEE}&nbsp;?</h1>
       <p class="chapo">Le bon statut dépend de votre chiffre d'affaires, de vos frais et de la protection sociale que vous voulez. Nos comparatifs chiffrés vous aident à y voir clair avant d'en parler à un expert-comptable.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="avertissement" role="note">${ICONE_ATTENTION} Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
     <section class="carte texte-seo">
       <h2>Nos comparatifs</h2>
@@ -446,10 +443,9 @@ function pageGuide() {
 
   const corps = `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/statuts/">Comparer les statuts</a> › Seuils et cotisations ${ANNEE}</nav>
     <section class="intro">
-      <p class="surtitre">Guide · taux ${ANNEE}</p>
       <h1>Seuils et cotisations ${ANNEE} : les chiffres clés du freelance</h1>
       <p class="chapo">Plafonds de la micro-entreprise, franchise de TVA, taux de cotisations, impôt sur les sociétés, dividendes et barème de l'impôt sur le revenu : tous les chiffres ${ANNEE} utiles pour choisir et gérer son statut, au même endroit.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="avertissement" role="note">${ICONE_ATTENTION} Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
 
     <section class="carte">

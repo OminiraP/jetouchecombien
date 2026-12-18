@@ -12,7 +12,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jetouchecombien.fr/">
   <meta property="og:locale" content="fr_FR">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>€</text></svg>">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script type="application/ld+json">
   {
@@ -32,166 +34,207 @@
   <a class="evitement" href="#simulateur">Aller au simulateur</a>
   <header class="entete">
     <div class="conteneur">
-      <a class="logo" href="/">Je touche <strong>combien&nbsp;?</strong></a>
-      <span class="badge" title="Taux vérifiés le 18/12/2026 sur urssaf.fr et impots.gouv.fr">Taux 2026 à jour</span>
+      <a class="logo" href="/"><svg viewBox="0 0 22 28" aria-hidden="true" focusable="false"><path d="M2 1.5h18v24l-3-2-3 2-3-2-3 2-3-2-3 2z" fill="var(--papier)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 8h10M6 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 17.5h10" stroke="var(--vert)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Je touche combien&nbsp;?</span></a>
+      <nav class="nav" aria-label="Navigation principale"><a href="/tjm/">TJM en net</a><a href="/statuts/">Comparer les statuts</a><a href="/guides/seuils-cotisations-2026/">Seuils 2026</a></nav>
     </div>
   </header>
 
-  <main class="conteneur">
-    <section class="intro">
-      <p class="surtitre">Simulateur gratuit · micro-entreprise, EURL, SASU</p>
-      <h1>Combien je touche <em>vraiment</em> en freelance&nbsp;?</h1>
-      <p class="chapo">Entrez votre TJM ou votre chiffre d'affaires. On compare ce qu'il vous reste chaque mois, après cotisations et impôts, selon votre statut.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
-    </section>
+  <main id="contenu">
+    <div class="conteneur atelier" id="simulateur">
+      <div class="saisie">
+        <h1>Combien je touche vraiment en freelance&nbsp;?</h1>
+        <p class="chapo">Votre TJM ou votre chiffre d’affaires, moins les cotisations et les impôts&nbsp;: ce qui vous reste en micro-entreprise, EURL ou SASU.</p>
+        <p class="avertissement" role="note"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg><span>Simulation indicative, ne remplace pas un expert-comptable.</span></p>
 
-    <div class="grille" id="simulateur">
-      <form id="formulaire" class="carte formulaire" novalidate>
-        <fieldset class="segment">
-          <legend>Je connais</legend>
-          <label><input type="radio" name="mode" value="tjm" checked><span>Mon TJM</span></label>
-          <label><input type="radio" name="mode" value="ca"><span>Mon CA annuel</span></label>
-        </fieldset>
+        <form id="formulaire" class="formulaire" novalidate>
+          <fieldset class="bascule">
+            <legend class="visuellement-cache">Je connais mon TJM ou mon chiffre d’affaires</legend>
+            <label><input type="radio" name="mode" value="tjm" checked><span>Mon TJM</span></label>
+            <label><input type="radio" name="mode" value="ca"><span>Mon CA annuel</span></label>
+          </fieldset>
 
-        <div id="bloc-tjm">
-          <label class="champ">
-            <span class="libelle">TJM <small>hors taxes, par jour</small></span>
-            <span class="champ-euro grand"><input type="number" id="tjm" min="0" step="10" value="450" inputmode="decimal"></span>
-          </label>
-          <input type="range" id="tjm-curseur" min="100" max="1500" step="10" value="450" aria-label="Ajuster le TJM">
-          <div class="champ">
-            <label class="libelle" for="jours">Jours facturés par an</label>
-            <div class="jours">
-              <input type="number" id="jours" min="0" max="365" step="1" value="200" inputmode="numeric">
-              <div class="puces" role="group" aria-label="Valeurs courantes">
-                <button type="button" data-jours="160">160</button>
-                <button type="button" data-jours="180">180</button>
-                <button type="button" data-jours="200">200</button>
-                <button type="button" data-jours="218">218</button>
-              </div>
+          <div id="bloc-tjm" class="formulaire">
+            <div class="champ">
+              <label class="libelle" for="tjm">Votre TJM <span class="precision">hors taxes, par jour</span></label>
+              <span class="champ-euro grand"><input type="number" id="tjm" min="0" step="10" value="450" inputmode="decimal"></span>
+              <input type="range" id="tjm-curseur" min="100" max="1500" step="10" value="450" aria-label="Ajuster le TJM avec un curseur">
             </div>
-            <small>Un temps plein facture souvent 180 à 220 jours (congés, prospection, jours sans mission).</small>
+            <div class="champ">
+              <label class="libelle" for="jours">Jours facturés par an</label>
+              <div class="jours">
+                <input type="number" id="jours" min="0" max="365" step="1" value="200" inputmode="numeric">
+                <div class="puces" role="group" aria-label="Nombre de jours courants">
+                  <button type="button" data-jours="160">160</button>
+                  <button type="button" data-jours="180">180</button>
+                  <button type="button" data-jours="200">200</button>
+                  <button type="button" data-jours="218">218</button>
+                </div>
+              </div>
+              <span class="aide">À temps plein, on facture souvent 180 à 220 jours&nbsp;: il faut retirer les congés, la prospection et les jours sans mission.</span>
+            </div>
           </div>
-        </div>
 
-        <div id="bloc-ca" hidden>
-          <label class="champ">
-            <span class="libelle">Chiffre d'affaires annuel <small>hors taxes</small></span>
-            <span class="champ-euro grand"><input type="number" id="ca" min="0" step="1000" value="90000" inputmode="decimal"></span>
-          </label>
-        </div>
-
-        <label class="champ">
-          <span class="libelle">Votre activité</span>
-          <select id="activite">
-            <option value="bnc">Profession libérale non réglementée (consultant, développeur, graphiste…)</option>
-            <option value="cipav">Profession libérale réglementée (Cipav : architecte, psychologue…)</option>
-            <option value="bicServices">Prestation de services commerciale ou artisanale</option>
-            <option value="bicVente">Vente de marchandises</option>
-          </select>
-          <small>Change surtout le calcul en micro-entreprise.</small>
-        </label>
-
-        <details class="affiner">
-          <summary>
-            <span>Affiner : frais et foyer</span>
-            <span class="resume-affiner" id="resume-affiner"></span>
-          </summary>
-
-          <label class="champ">
-            <span class="libelle">Frais professionnels par an <small>matériel, logiciels, déplacements…</small></span>
-            <span class="champ-euro"><input type="number" id="charges" min="0" step="100" value="1500" inputmode="decimal"></span>
-          </label>
-
-          <label class="champ">
-            <span class="libelle">Frais de gestion d'une société par an <small>comptable, banque, juridique</small></span>
-            <span class="champ-euro"><input type="number" id="fraisSociete" min="0" step="100" value="2000" inputmode="decimal"></span>
-            <small>Uniquement pour l'EURL et la SASU.</small>
-          </label>
-
-          <div class="deux-colonnes">
+          <div id="bloc-ca" hidden>
             <label class="champ">
-              <span class="libelle">Situation</span>
-              <select id="couple">
-                <option value="0">Célibataire</option>
-                <option value="1">Marié·e ou pacsé·e</option>
-              </select>
-            </label>
-            <label class="champ">
-              <span class="libelle">Enfants à charge</span>
-              <input type="number" id="enfants" min="0" max="10" step="1" value="0" inputmode="numeric">
+              <span class="libelle">Chiffre d’affaires annuel <span class="precision">hors taxes</span></span>
+              <span class="champ-euro grand"><input type="number" id="ca" min="0" step="1000" value="90000" inputmode="decimal"></span>
             </label>
           </div>
 
           <label class="champ">
-            <span class="libelle">Autres revenus imposables du foyer par an</span>
-            <span class="champ-euro"><input type="number" id="autresRevenus" min="0" step="1000" value="0" inputmode="decimal"></span>
-            <small>Salaire du conjoint, etc. Ils servent à calculer votre taux d'imposition.</small>
+            <span class="libelle">Votre activité</span>
+            <select id="activite">
+              <option value="bnc">Profession libérale non réglementée (consultant, développeur, graphiste…)</option>
+              <option value="cipav">Profession libérale réglementée (Cipav&nbsp;: architecte, psychologue…)</option>
+              <option value="bicServices">Prestation de services commerciale ou artisanale</option>
+              <option value="bicVente">Vente de marchandises</option>
+            </select>
+            <span class="aide">Elle change surtout le calcul en micro-entreprise.</span>
           </label>
 
-          <label class="case">
-            <input type="checkbox" id="versementLiberatoire">
-            <span>Micro : j'ai opté pour le versement libératoire de l'impôt</span>
-          </label>
-        </details>
-      </form>
+          <details class="affiner">
+            <summary>
+              <span><span class="plus" aria-hidden="true">+</span>Affiner&nbsp;: frais et foyer</span>
+              <span class="resume-affiner" id="resume-affiner"></span>
+            </summary>
 
-      <section class="resultats" id="resultats" aria-live="polite" aria-label="Résultats de la simulation">
-        <div id="verdict" class="verdict"></div>
-        <div id="repartition" class="carte repartition-ca"></div>
-        <div id="cartes" class="cartes"></div>
-        <div class="actions">
-          <button type="button" class="bouton-lien" id="copier">Copier le lien de cette simulation</button>
+            <label class="champ">
+              <span class="libelle">Frais professionnels par an <span class="precision">matériel, logiciels, déplacements…</span></span>
+              <span class="champ-euro"><input type="number" id="charges" min="0" step="100" value="1500" inputmode="decimal"></span>
+            </label>
+
+            <label class="champ">
+              <span class="libelle">Frais de gestion d’une société par an <span class="precision">comptable, banque, juridique</span></span>
+              <span class="champ-euro"><input type="number" id="fraisSociete" min="0" step="100" value="2000" inputmode="decimal"></span>
+              <span class="aide">Uniquement pour l’EURL et la SASU.</span>
+            </label>
+
+            <div class="deux-colonnes">
+              <label class="champ">
+                <span class="libelle">Situation</span>
+                <select id="couple">
+                  <option value="0">Célibataire</option>
+                  <option value="1">Marié·e ou pacsé·e</option>
+                </select>
+              </label>
+              <label class="champ">
+                <span class="libelle">Enfants à charge</span>
+                <input type="number" id="enfants" min="0" max="10" step="1" value="0" inputmode="numeric">
+              </label>
+            </div>
+
+            <label class="champ">
+              <span class="libelle">Autres revenus imposables du foyer par an</span>
+              <span class="champ-euro"><input type="number" id="autresRevenus" min="0" step="1000" value="0" inputmode="decimal"></span>
+              <span class="aide">Le salaire du conjoint, par exemple. Il sert à calculer votre taux d’imposition.</span>
+            </label>
+
+            <label class="case">
+              <input type="checkbox" id="versementLiberatoire">
+              <span>Micro&nbsp;: j’ai opté pour le versement libératoire de l’impôt</span>
+            </label>
+          </details>
+        </form>
+      </div>
+
+      <section class="colonne-ticket" id="resultats" aria-labelledby="titre-ticket">
+        <h2 id="titre-ticket" class="visuellement-cache">Votre résultat</h2>
+        <p class="visuellement-cache" id="annonce" aria-live="polite"></p>
+        <fieldset class="onglets" id="onglets">
+          <legend class="visuellement-cache">Statut affiché sur le ticket</legend>
+          <label><input type="radio" name="vue" value="micro"><span class="onglet"><b>Micro</b><small data-net="micro"></small></span></label>
+          <label><input type="radio" name="vue" value="eurl"><span class="onglet"><b>EURL</b><small data-net="eurl"></small></span></label>
+          <label><input type="radio" name="vue" value="sasu"><span class="onglet"><b>SASU</b><small data-net="sasu"></small></span></label>
+        </fieldset>
+        <div class="ticket-ombre">
+          <article class="ticket vide" id="ticket">
+            <p>Saisissez votre TJM pour imprimer votre ticket.</p>
+            <p class="ticket-pied">Simulation indicative, ne remplace pas un expert-comptable.</p>
+          </article>
         </div>
-        <aside class="carte affiliation" aria-label="Ouvrir un compte bancaire professionnel">
-          <h2>Ouvrir un compte bancaire professionnel</h2>
-          <p>Une société (EURL, SASU) doit avoir un compte bancaire à son nom pour déposer le capital. En micro-entreprise, un compte dédié devient obligatoire au-delà de 10&nbsp;000&nbsp;€ de chiffre d'affaires deux années de suite.</p>
-          <div class="encart-partenaire">
-            <span class="etiquette-partenaire">Lien partenaire</span>
-            <p><strong>Shine</strong> : compte professionnel en ligne pour indépendants et sociétés, avec accompagnement possible pour le dépôt de capital et la création de société</p>
-            <a href="https://www.shine.fr/?utm_source=affiliation&amp;utm_medium=affilae&amp;utm_campaign=je-touche-combien&amp;ae=2651" rel="sponsored noopener" target="_blank">Découvrir l'offre</a>
-          </div>
-          <p class="note">Lien partenaire : si vous souscrivez via ce lien, jetouchecombien.fr peut percevoir une commission, sans surcoût pour vous. Les simulations ne dépendent pas de ce partenariat. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
-        </aside>
-        <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses : année complète, taux 2026, sans ACRE, sans TVA, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (31,4 %).</p>
       </section>
     </div>
 
-    <section class="carte explications">
-      <h2>Comment le calcul est fait</h2>
-      <div class="trois-colonnes">
-        <div>
-          <h3>Micro-entreprise</h3>
-          <p>Les cotisations sont un pourcentage de votre chiffre d'affaires (25,6 % pour une profession libérale non réglementée en 2026, plus 0,2 % de formation professionnelle). L'impôt est calculé sur votre chiffre d'affaires après un abattement forfaitaire (34 % en BNC). Vos frais réels ne sont pas déductibles.</p>
+    <section class="conteneur comparaison" aria-labelledby="titre-comparaison">
+      <h2 id="titre-comparaison">Sur 100&nbsp;€ facturés, combien vous reste-t-il&nbsp;?</h2>
+      <p class="chapo" id="chapo-comparaison">Chaque barre découpe votre chiffre d’affaires&nbsp;: ce qui vous revient, et ce qui part en cotisations, impôts et frais.</p>
+      <div class="statuts" id="repartition"></div>
+      <ul class="legende">
+        <li><span class="pastille s-net"></span>Ce qui vous reste</li>
+        <li><span class="pastille s-cotis"></span>Cotisations sociales</li>
+        <li><span class="pastille s-impot"></span>Impôt sur le revenu</li>
+        <li><span class="pastille s-is"></span>Impôt sur les sociétés</li>
+        <li><span class="pastille s-frais"></span>Frais</li>
+      </ul>
+      <p class="verdict" id="verdict"></p>
+      <div class="actions">
+        <button type="button" class="bouton-secondaire" id="copier">Copier le lien</button>
+        <button type="button" class="bouton-secondaire" id="imprimer">Imprimer le ticket</button>
+      </div>
+
+      <aside class="affiliation" aria-label="Ouvrir un compte bancaire professionnel">
+        <h2>Ouvrir un compte bancaire professionnel</h2>
+        <p>Une société (EURL, SASU) doit avoir un compte bancaire à son nom pour déposer le capital. En micro-entreprise, un compte dédié devient obligatoire au-delà de 10&nbsp;000&nbsp;€ de chiffre d’affaires deux années de suite.</p>
+        <div class="encart-partenaire">
+          <span class="etiquette-partenaire">Lien partenaire</span>
+          <p><strong>Shine</strong>&nbsp;: compte professionnel en ligne pour indépendants et sociétés, avec accompagnement possible pour le dépôt de capital et la création de société</p>
+          <a href="https://www.shine.fr/?utm_source=affiliation&amp;utm_medium=affilae&amp;utm_campaign=je-touche-combien&amp;ae=2651" rel="sponsored noopener" target="_blank">Découvrir l’offre de Shine</a>
         </div>
-        <div>
-          <h3>EURL (à l'impôt sur les sociétés)</h3>
-          <p>Tout le bénéfice est versé au gérant en rémunération. Ses cotisations de travailleur non salarié sont calculées sur l'assiette unique 2026 (revenu abattu de 26 %). La rémunération est soumise à l'impôt sur le revenu après la déduction de 10 %.</p>
-        </div>
-        <div>
-          <h3>SASU</h3>
-          <p>Le simulateur cherche la meilleure répartition entre salaire et dividendes. Le salaire supporte les cotisations du régime général (sans assurance chômage). Le reste du bénéfice paie l'impôt sur les sociétés (15 % jusqu'à 42 500 €, 25 % au-delà), puis il est distribué en dividendes, taxés à 31,4 %.</p>
+        <p class="note">Lien partenaire&nbsp;: si vous souscrivez via ce lien, jetouchecombien.fr peut percevoir une commission, sans surcoût pour vous. Les simulations ne dépendent pas de ce partenariat. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
+      </aside>
+
+      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses&nbsp;: année complète, taux 2026, sans ACRE, sans TVA, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (31,4&nbsp;%).</p>
+    </section>
+
+    <section class="conteneur methode" aria-labelledby="titre-methode">
+      <div>
+        <h2 id="titre-methode">Comment le calcul est fait</h2>
+        <p>Les taux officiels 2026, appliqués statut par statut. Ouvrez celui qui vous intéresse.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Micro-entreprise</summary>
+          <p>Les cotisations sont un pourcentage de votre chiffre d’affaires (25,6&nbsp;% pour une profession libérale non réglementée en 2026, plus 0,2&nbsp;% de formation professionnelle). L’impôt est calculé sur votre chiffre d’affaires après un abattement forfaitaire (34&nbsp;% en BNC). Vos frais réels ne sont pas déductibles.</p>
+        </details>
+        <details>
+          <summary>EURL à l’impôt sur les sociétés</summary>
+          <p>Tout le bénéfice est versé au gérant en rémunération. Ses cotisations de travailleur non salarié sont calculées sur l’assiette unique 2026 (revenu abattu de 26&nbsp;%). La rémunération est soumise à l’impôt sur le revenu après la déduction de 10&nbsp;%.</p>
+        </details>
+        <details>
+          <summary>SASU</summary>
+          <p>Le simulateur cherche la meilleure répartition entre salaire et dividendes. Le salaire supporte les cotisations du régime général (sans assurance chômage). Le reste du bénéfice paie l’impôt sur les sociétés (15&nbsp;% jusqu’à 42&nbsp;500&nbsp;€, 25&nbsp;% au-delà), puis il est distribué en dividendes, taxés à 31,4&nbsp;%.</p>
+        </details>
+        <div class="sources">
+          <strong>Sources des taux</strong>
+          <ul id="sources"></ul>
         </div>
       </div>
-      <h3>Sources des taux</h3>
-      <ul id="sources"></ul>
     </section>
-    <section class="carte tjm-courants">
-      <h2>Votre TJM en net, déjà calculé</h2>
-      <p>Le détail pour les TJM les plus courants, en micro-entreprise, EURL et SASU : <a href="/tjm/">voir le tableau complet</a>.</p>
-      <nav class="liens-paliers" aria-label="TJM courants"><ul><li><a href="/tjm/200-euros-en-net/">TJM 200 €</a></li> <li><a href="/tjm/250-euros-en-net/">TJM 250 €</a></li> <li><a href="/tjm/300-euros-en-net/">TJM 300 €</a></li> <li><a href="/tjm/350-euros-en-net/">TJM 350 €</a></li> <li><a href="/tjm/400-euros-en-net/">TJM 400 €</a></li> <li><a href="/tjm/450-euros-en-net/">TJM 450 €</a></li> <li><a href="/tjm/500-euros-en-net/">TJM 500 €</a></li> <li><a href="/tjm/550-euros-en-net/">TJM 550 €</a></li> <li><a href="/tjm/600-euros-en-net/">TJM 600 €</a></li> <li><a href="/tjm/650-euros-en-net/">TJM 650 €</a></li> <li><a href="/tjm/700-euros-en-net/">TJM 700 €</a></li> <li><a href="/tjm/750-euros-en-net/">TJM 750 €</a></li> <li><a href="/tjm/800-euros-en-net/">TJM 800 €</a></li> <li><a href="/tjm/850-euros-en-net/">TJM 850 €</a></li> <li><a href="/tjm/900-euros-en-net/">TJM 900 €</a></li> <li><a href="/tjm/1000-euros-en-net/">TJM 1 000 €</a></li> <li><a href="/tjm/1100-euros-en-net/">TJM 1 100 €</a></li> <li><a href="/tjm/1200-euros-en-net/">TJM 1 200 €</a></li> <li><a href="/tjm/1500-euros-en-net/">TJM 1 500 €</a></li></ul></nav>
-    </section>
-    <section class="carte tjm-courants">
-      <h2>Micro-entreprise, EURL ou SASU : quel statut choisir&nbsp;?</h2>
-      <p>Nos comparatifs chiffrés 2026 : revenu net, cotisations, frais, protection sociale. <a href="/statuts/">Voir tous les comparatifs</a>.</p>
-      <nav class="liens-paliers" aria-label="Comparatifs de statuts"><ul><li><a href="/statuts/micro-entreprise-ou-eurl/">Micro ou EURL</a></li> <li><a href="/statuts/micro-entreprise-ou-sasu/">Micro ou SASU</a></li> <li><a href="/statuts/eurl-ou-sasu/">EURL ou SASU</a></li> <li><a href="/guides/seuils-cotisations-2026/">Seuils et cotisations 2026</a></li></ul></nav>
+
+    <section class="conteneur raccourcis" aria-label="Pour aller plus loin">
+      <div>
+        <h2>Votre TJM en net, déjà calculé</h2>
+        <p>Le détail pour les TJM les plus courants, statut par statut. <a href="/tjm/">Voir le tableau complet</a></p>
+        <nav class="liens-paliers" aria-label="TJM courants"><ul><li><a href="/tjm/200-euros-en-net/">200 €</a></li> <li><a href="/tjm/250-euros-en-net/">250 €</a></li> <li><a href="/tjm/300-euros-en-net/">300 €</a></li> <li><a href="/tjm/350-euros-en-net/">350 €</a></li> <li><a href="/tjm/400-euros-en-net/">400 €</a></li> <li><a href="/tjm/450-euros-en-net/">450 €</a></li> <li><a href="/tjm/500-euros-en-net/">500 €</a></li> <li><a href="/tjm/550-euros-en-net/">550 €</a></li> <li><a href="/tjm/600-euros-en-net/">600 €</a></li> <li><a href="/tjm/650-euros-en-net/">650 €</a></li> <li><a href="/tjm/700-euros-en-net/">700 €</a></li> <li><a href="/tjm/750-euros-en-net/">750 €</a></li> <li><a href="/tjm/800-euros-en-net/">800 €</a></li> <li><a href="/tjm/850-euros-en-net/">850 €</a></li> <li><a href="/tjm/900-euros-en-net/">900 €</a></li> <li><a href="/tjm/1000-euros-en-net/">1 000 €</a></li> <li><a href="/tjm/1100-euros-en-net/">1 100 €</a></li> <li><a href="/tjm/1200-euros-en-net/">1 200 €</a></li> <li><a href="/tjm/1500-euros-en-net/">1 500 €</a></li></ul></nav>
+      </div>
+      <div>
+        <h2>Quel statut choisir&nbsp;?</h2>
+        <p>Nos comparatifs chiffrés 2026&nbsp;: revenu net, cotisations, frais, protection sociale. <a href="/statuts/">Voir tous les comparatifs</a></p>
+        <nav class="liens-paliers" aria-label="Comparatifs de statuts"><ul><li><a href="/statuts/micro-entreprise-ou-eurl/">Micro ou EURL</a></li> <li><a href="/statuts/micro-entreprise-ou-sasu/">Micro ou SASU</a></li> <li><a href="/statuts/eurl-ou-sasu/">EURL ou SASU</a></li> <li><a href="/guides/seuils-cotisations-2026/">Seuils et cotisations 2026</a></li></ul></nav>
+      </div>
     </section>
   </main>
 
   <footer class="pied">
     <div class="conteneur">
-      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour 2026 et ne constituent pas un conseil fiscal, social ou juridique.</p>
-      <p><a href="/tjm/">TJM en net</a> · <a href="/statuts/">Comparer les statuts</a> · <a href="/guides/seuils-cotisations-2026/">Seuils et cotisations 2026</a> · <a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le 18/12/2026</p>
+      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour 2026 et ne constituent pas un conseil fiscal, social ou juridique. Taux vérifiés le 18/12/2026 sur urssaf.fr et impots.gouv.fr.</p>
+      <ul>
+        <li><a href="/">Simulateur</a></li>
+        <li><a href="/tjm/">TJM en net</a></li>
+        <li><a href="/statuts/">Comparer les statuts</a></li>
+        <li><a href="/guides/seuils-cotisations-2026/">Seuils et cotisations 2026</a></li>
+        <li><a href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
       <p>Certains liens de ce site peuvent être des liens affiliés : si vous souscrivez via l'un d'eux, le site peut percevoir une commission, sans surcoût pour vous. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
     </div>
   </footer>
