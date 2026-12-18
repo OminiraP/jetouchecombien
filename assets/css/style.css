@@ -277,3 +277,6 @@ tr.total td { font-weight: 700; }
 /* Encarts partenaires (liens affiliés) : toujours signalés par .etiquette-partenaire */
 .encart-partenaire { border: 1px solid var(--bord); border-radius: 12px; padding: 16px; margin: 16px 0; background: #fff; }
 .encart-partenaire .etiquette-partenaire { display: inline-block; font-size: .75rem; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.resultats .affiliation { margin-top: 20px; }
+.resultats .affiliation h2 { margin-top: 0; font-size: 1.25rem; letter-spacing: -.01em; }
+.resultats .affiliation .note { font-size: .85rem; color: var(--doux); }
