@@ -1,0 +1,91 @@
+// Tests du moteur de calcul. Lancer avec : node --test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  impotRevenu, simulerMicro, remunerationTNS, cotisationsSalaire, brutDepuisCout,
+  impotSocietes, simulerSASU, simulerTout, caDepuisTJM,
+} from "../assets/js/moteur.js";
+
+const seul = { parts: 1, couple: false, autresRevenus: 0 };
+const proche = (a, b, tol = 1) => assert.ok(Math.abs(a - b) <= tol, `${a} ≠ ${b} (±${tol})`);
+
+test("barème IR 2026 : célibataire 30 000 €", () => {
+  // (29 579 - 11 600) × 11 % + (30 000 - 29 579) × 30 % = 1 977,69 + 126,30
+  assert.equal(impotRevenu(30000, 1), 2104);
+});
+
+test("barème IR : décote pour un petit impôt", () => {
+  // impôt brut (15 000 - 11 600) × 11 % = 374 ; décote 897 - 45,25 % × 374 > 374 → 0
+  assert.equal(impotRevenu(15000, 1), 0);
+});
+
+test("barème IR : plafonnement du quotient familial", () => {
+  const sansEnfant = impotRevenu(150000, 2, true);
+  const unEnfant = impotRevenu(150000, 2.5, true);
+  proche(sansEnfant - unEnfant, 1807, 1);
+});
+
+test("micro BNC 60 000 € : cotisations 25,6 % + CFP 0,2 %", () => {
+  const r = simulerMicro({ ca: 60000, activite: "bnc" }, seul);
+  proche(r.cotisations, 15480);
+  assert.equal(r.revenuImposable, 39600);
+  proche(r.net, 60000 - 15480 - 4984);
+});
+
+test("micro avec versement libératoire", () => {
+  const r = simulerMicro({ ca: 50000, activite: "bicServices", versementLiberatoire: true }, seul);
+  proche(r.impot, 850);
+});
+
+test("micro : alerte au-delà du plafond de CA", () => {
+  const r = simulerMicro({ ca: 90000, activite: "bnc" }, seul);
+  assert.ok(r.alertes.some((a) => a.includes("plafond")));
+});
+
+test("TNS : enveloppe 60 000 € → net autour de 40 400 €", () => {
+  const r = remunerationTNS(60000);
+  assert.equal(r.assiette, 44400);
+  proche(r.net, 40429);
+});
+
+test("TNS : le net augmente toujours avec l'enveloppe", () => {
+  let avant = -Infinity;
+  for (let b = 5000; b <= 400000; b += 5000) {
+    const n = remunerationTNS(b).net;
+    assert.ok(n > avant, `net non croissant à ${b}`);
+    avant = n;
+  }
+});
+
+test("salaire : coût et brut sont cohérents", () => {
+  const s = cotisationsSalaire(40000);
+  proche(brutDepuisCout(s.cout), 40000, 0.01);
+  assert.ok(s.net / s.brut > 0.75 && s.net / s.brut < 0.82);
+});
+
+test("IS : 15 % jusqu'à 42 500 € puis 25 %", () => {
+  proche(impotSocietes(100000), 42500 * 0.15 + 57500 * 0.25);
+});
+
+test("SASU optimisée ≥ 100 % salaire et ≥ 100 % dividendes", () => {
+  const e = { ca: 90000, fraisSociete: 2000 };
+  const opt = simulerSASU({ ...e, strategie: "optimise" }, seul).net;
+  assert.ok(opt >= simulerSASU({ ...e, strategie: "salaire" }, seul).net);
+  assert.ok(opt >= simulerSASU({ ...e, strategie: "dividendes" }, seul).net);
+});
+
+test("le net reste inférieur au CA pour tous les statuts", () => {
+  for (const ca of [10000, 50000, 120000]) {
+    const r = simulerTout({ ca, activite: "bnc", fraisSociete: 1500 });
+    for (const s of Object.values(r)) assert.ok(s.net < ca);
+  }
+});
+
+test("CA depuis TJM", () => {
+  assert.equal(caDepuisTJM(500, 200), 100000);
+});
+
+test("micro hors plafond : non éligible", () => {
+  assert.equal(simulerMicro({ ca: 90000, activite: "bnc" }, seul).eligible, false);
+  assert.equal(simulerMicro({ ca: 80000, activite: "bnc" }, seul).eligible, true);
+});

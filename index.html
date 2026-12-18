@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulateur revenu net freelance 2026 : micro, EURL ou SASU | Je touche combien ?</title>
+  <meta name="description" content="Calculez gratuitement votre revenu net de freelance à partir de votre TJM ou de votre chiffre d'affaires : micro-entreprise, EURL ou SASU, avec les taux 2026.">
+  <link rel="canonical" href="https://jetouchecombien.fr/">
+  <meta property="og:title" content="Je touche combien ? Simulateur de revenu net freelance 2026">
+  <meta property="og:description" content="TJM ou chiffre d'affaires → revenu net en micro-entreprise, EURL et SASU. Gratuit, taux 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jetouchecombien.fr/">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>€</text></svg>">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Je touche combien ?",
+    "url": "https://jetouchecombien.fr/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Tous",
+    "inLanguage": "fr-FR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "description": "Simulateur gratuit de revenu net pour freelances : micro-entreprise, EURL et SASU."
+  }
+  </script>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="/">Je touche <strong>combien&nbsp;?</strong></a>
+      <span class="badge">Taux 2026</span>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section class="intro">
+      <h1>Combien je touche vraiment en freelance&nbsp;?</h1>
+      <p>Indiquez votre TJM ou votre chiffre d'affaires. Le simulateur compare votre revenu net, après cotisations et impôts, en <strong>micro-entreprise</strong>, en <strong>EURL</strong> et en <strong>SASU</strong>.</p>
+      <p class="avertissement" role="note">⚠️ Simulation indicative, ne remplace pas un expert-comptable.</p>
+    </section>
+
+    <div class="grille">
+      <form id="formulaire" class="carte formulaire" novalidate>
+        <h2>Votre activité</h2>
+
+        <fieldset class="bascule">
+          <legend>Je connais</legend>
+          <label><input type="radio" name="mode" value="tjm" checked> mon TJM</label>
+          <label><input type="radio" name="mode" value="ca"> mon chiffre d'affaires</label>
+        </fieldset>
+
+        <div id="bloc-tjm" class="deux-colonnes">
+          <label>TJM (HT)
+            <span class="champ-euro"><input type="number" id="tjm" min="0" step="10" value="450" inputmode="decimal"></span>
+          </label>
+          <label>Jours facturés par an
+            <input type="number" id="jours" min="0" max="365" step="1" value="200" inputmode="numeric">
+          </label>
+        </div>
+
+        <div id="bloc-ca" hidden>
+          <label>Chiffre d'affaires annuel (HT)
+            <span class="champ-euro"><input type="number" id="ca" min="0" step="1000" value="90000" inputmode="decimal"></span>
+          </label>
+        </div>
+
+        <label>Type d'activité (pour la micro-entreprise)
+          <select id="activite">
+            <option value="bnc">Profession libérale non réglementée (consultant, développeur, graphiste…)</option>
+            <option value="cipav">Profession libérale réglementée (Cipav : architecte, psychologue…)</option>
+            <option value="bicServices">Prestation de services commerciale ou artisanale</option>
+            <option value="bicVente">Vente de marchandises</option>
+          </select>
+        </label>
+
+        <label>Frais professionnels annuels (matériel, logiciels, déplacements…)
+          <span class="champ-euro"><input type="number" id="charges" min="0" step="100" value="1500" inputmode="decimal"></span>
+        </label>
+
+        <label>Frais de gestion d'une société par an (comptable, banque, juridique)
+          <span class="champ-euro"><input type="number" id="fraisSociete" min="0" step="100" value="2000" inputmode="decimal"></span>
+          <small>Uniquement pour l'EURL et la SASU.</small>
+        </label>
+
+        <h2>Votre foyer</h2>
+        <div class="deux-colonnes">
+          <label>Situation
+            <select id="couple">
+              <option value="0">Célibataire</option>
+              <option value="1">Marié·e ou pacsé·e</option>
+            </select>
+          </label>
+          <label>Enfants à charge
+            <input type="number" id="enfants" min="0" max="10" step="1" value="0" inputmode="numeric">
+          </label>
+        </div>
+        <label>Autres revenus imposables du foyer (par an)
+          <span class="champ-euro"><input type="number" id="autresRevenus" min="0" step="1000" value="0" inputmode="decimal"></span>
+          <small>Salaire du conjoint, etc. Ils servent à calculer votre taux d'imposition.</small>
+        </label>
+        <label class="case">
+          <input type="checkbox" id="versementLiberatoire">
+          Micro : j'ai opté pour le versement libératoire de l'impôt
+        </label>
+      </form>
+
+      <section class="resultats" aria-live="polite">
+        <p class="ca-resume" id="ca-resume"></p>
+        <div id="cartes" class="cartes"></div>
+        <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses : année complète, taux 2026, sans ACRE, sans TVA, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (31,4 %).</p>
+      </section>
+    </div>
+
+    <section class="carte explications">
+      <h2>Comment le calcul est fait</h2>
+      <h3>Micro-entreprise</h3>
+      <p>Les cotisations sont un pourcentage de votre chiffre d'affaires (25,6 % pour une profession libérale non réglementée en 2026, plus 0,2 % de formation professionnelle). L'impôt est calculé sur votre chiffre d'affaires après un abattement forfaitaire (34 % en BNC). Vos frais réels ne sont pas déductibles.</p>
+      <h3>EURL (à l'impôt sur les sociétés)</h3>
+      <p>Tout le bénéfice est versé au gérant en rémunération. Ses cotisations de travailleur non salarié sont calculées sur l'assiette unique 2026 (revenu abattu de 26 %). La rémunération est soumise à l'impôt sur le revenu après la déduction de 10 %.</p>
+      <h3>SASU</h3>
+      <p>Le simulateur cherche la meilleure répartition entre salaire et dividendes. Le salaire supporte les cotisations du régime général (sans assurance chômage). Le reste du bénéfice paie l'impôt sur les sociétés (15 % jusqu'à 42 500 €, 25 % au-delà), puis il est distribué en dividendes, taxés à 31,4 %.</p>
+      <h3>Sources des taux</h3>
+      <ul id="sources"></ul>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour 2026 et ne constituent pas un conseil fiscal, social ou juridique.</p>
+      <p><a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le 18/12/2026</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>
