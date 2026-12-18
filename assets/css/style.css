@@ -257,3 +257,7 @@ tr.total td { font-weight: 700; }
 .voisins { margin-top: 14px; }
 .tjm-courants { margin: 0 0 40px; }
 .tjm-courants h2 { margin-top: 0; letter-spacing: -.01em; }
+
+/* Encarts partenaires (liens affiliés) : toujours signalés par .etiquette-partenaire */
+.encart-partenaire { border: 1px solid var(--bord); border-radius: 12px; padding: 16px; margin: 16px 0; background: #fff; }
+.encart-partenaire .etiquette-partenaire { display: inline-block; font-size: .75rem; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }

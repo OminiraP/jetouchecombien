@@ -44,6 +44,7 @@ const pied = `
     <div class="conteneur">
       <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour ${ANNEE} et ne constituent pas un conseil fiscal, social ou juridique.</p>
       <p><a href="/">Simulateur</a> · <a href="/tjm/">TJM en net</a> · <a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le ${DATE_MAJ_FR}</p>
+      <p>Certains liens de ce site peuvent être des liens affiliés : si vous souscrivez via l'un d'eux, le site peut percevoir une commission, sans surcoût pour vous. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
     </div>
   </footer>`;
 
