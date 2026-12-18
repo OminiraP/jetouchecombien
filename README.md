@@ -20,3 +20,22 @@ Les pages suivantes et `sitemap.xml` sont générées à partir du moteur de cal
 - `scripts/partenaires.js` : liens d'affiliation (vides par défaut ; rien ne s'affiche tant qu'aucun lien n'est renseigné)
 
 Après chaque mise à jour des taux ou des partenaires, changer `DATE_MAJ` dans `scripts/gabarit.js` puis relancer : `node scripts/generer-site.js`.
+
+## Liens affiliés
+
+Obligations (Code de la consommation, art. L121-1 et L111-7 ; consignes Google) :
+- chaque lien affilié est signalé visiblement (« Lien partenaire ») ;
+- attribut `rel="sponsored noopener"` sur le lien ;
+- les calculs du simulateur ne dépendent jamais des partenaires.
+
+Sur les pages générées, les encarts sont produits automatiquement à partir de `scripts/partenaires.js`. Modèle d'encart pour les pages écrites à la main :
+
+```html
+<aside class="encart-partenaire">
+  <span class="etiquette-partenaire">Lien partenaire</span>
+  <p><strong>Nom du service</strong> : une phrase utile et honnête.</p>
+  <a href="LIEN_AFFILIE_REEL" rel="sponsored noopener" target="_blank">Découvrir l'offre</a>
+</aside>
+```
+
+La rubrique « Liens affiliés et rémunération » des mentions légales (`/mentions-legales.html#affiliation`) explique le fonctionnement au visiteur.

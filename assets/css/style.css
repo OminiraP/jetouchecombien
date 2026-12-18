@@ -274,3 +274,6 @@ tr.total td { font-weight: 700; }
   .tableau-criteres:not(.tableau-cles) th, .tableau-criteres:not(.tableau-cles) td { display: block; border: 0; padding: 2px 0; min-width: 0; }
   .tableau-criteres:not(.tableau-cles) td::before { content: attr(data-label) " : "; font-weight: 600; color: var(--accent-fonce); }
 }
+/* Encarts partenaires (liens affiliés) : toujours signalés par .etiquette-partenaire */
+.encart-partenaire { border: 1px solid var(--bord); border-radius: 12px; padding: 16px; margin: 16px 0; background: #fff; }
+.encart-partenaire .etiquette-partenaire { display: inline-block; font-size: .75rem; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }

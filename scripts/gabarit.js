@@ -27,6 +27,7 @@ const pied = `
     <div class="conteneur">
       <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour ${ANNEE} et ne constituent pas un conseil fiscal, social ou juridique.</p>
       <p><a href="/">Simulateur</a> · <a href="/tjm/">TJM en net</a> · <a href="/statuts/">Comparer les statuts</a> · <a href="/guides/seuils-cotisations-${ANNEE}/">Seuils et cotisations ${ANNEE}</a> · <a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le ${DATE_MAJ_FR}</p>
+      <p>Certains liens de ce site peuvent être des liens affiliés : si vous souscrivez via l'un d'eux, le site peut percevoir une commission, sans surcoût pour vous. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
     </div>
   </footer>`;
 
@@ -80,13 +81,15 @@ export function faqJsonLd(faq) {
 export function blocAffiliation(categorie) {
   const c = PARTENAIRES[categorie];
   if (!c || c.offres.length === 0) return `    <!-- emplacement-affiliation: ${categorie} (vide, à remplir dans scripts/partenaires.js) -->`;
-  const offres = c.offres.map((o) => `          <li><a href="${o.url}" rel="sponsored noopener" target="_blank">${o.nom}</a>${o.accroche ? ` : ${o.accroche}` : ""}</li>`).join("\n");
+  const offres = c.offres.map((o) => `      <div class="encart-partenaire">
+        <span class="etiquette-partenaire">Lien partenaire</span>
+        <p><strong>${o.nom}</strong>${o.accroche ? ` : ${o.accroche}` : ""}</p>
+        <a href="${o.url}" rel="sponsored noopener" target="_blank">Découvrir l'offre</a>
+      </div>`).join("\n");
   return `    <aside class="carte affiliation" aria-label="${c.titre}">
       <h2>${c.titre}</h2>
       <p>${c.intro}</p>
-      <ul>
 ${offres}
-      </ul>
-      <p class="note">Liens partenaires : si vous ouvrez un compte via ces liens, jetouchecombien.fr peut percevoir une commission, sans surcoût pour vous. Les simulations ne dépendent pas de ces partenariats.</p>
+      <p class="note">Liens partenaires : si vous souscrivez via ces liens, jetouchecombien.fr peut percevoir une commission, sans surcoût pour vous. Les simulations ne dépendent pas de ces partenariats. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
     </aside>`;
 }
