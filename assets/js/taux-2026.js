@@ -15,8 +15,8 @@ export const MICRO = {
     bicVente: { label: "Vente de marchandises (BIC)", cotis: 0.123, cfp: 0.001, vl: 0.01, abattement: 0.71, plafondCA: 203100 },
   },
   abattementMinimum: 305,
-  // Seuils de franchise en base de TVA (année précédente)
-  franchiseTVA: { services: 37500, vente: 85000 },
+  // Seuils de franchise en base de TVA (année précédente) et seuils majorés (TVA due dès le dépassement)
+  franchiseTVA: { services: 37500, vente: 85000, servicesMajore: 41250, venteMajore: 93500 },
 };
 
 // Cotisations des travailleurs non salariés (gérant majoritaire d'EURL / SARL), assiette unique 2026.

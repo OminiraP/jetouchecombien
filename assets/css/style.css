@@ -258,6 +258,22 @@ tr.total td { font-weight: 700; }
 .tjm-courants { margin: 0 0 40px; }
 .tjm-courants h2 { margin-top: 0; letter-spacing: -.01em; }
 
+/* ---------- Comparatifs de statuts et guides ---------- */
+.page-seo .carte h2:not(:first-child) { margin-top: 26px; }
+.en-bref { padding-left: 1.2em; margin: 0 0 16px; }
+.en-bref li { margin-bottom: 8px; }
+.tableau-criteres { width: 100%; }
+.tableau-criteres th, .tableau-criteres td { white-space: normal; text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--bord); font-size: .92rem; }
+.tableau-criteres tbody th { min-width: 9em; }
+.tableau-criteres td { min-width: 12em; }
+.affiliation { border-left: 4px solid var(--accent); }
+.affiliation ul { padding-left: 1.2em; }
+@media (max-width: 640px) {
+  .tableau-criteres:not(.tableau-cles) thead { display: none; }
+  .tableau-criteres:not(.tableau-cles) tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--bord); }
+  .tableau-criteres:not(.tableau-cles) th, .tableau-criteres:not(.tableau-cles) td { display: block; border: 0; padding: 2px 0; min-width: 0; }
+  .tableau-criteres:not(.tableau-cles) td::before { content: attr(data-label) " : "; font-weight: 600; color: var(--accent-fonce); }
+}
 /* Encarts partenaires (liens affiliés) : toujours signalés par .etiquette-partenaire */
 .encart-partenaire { border: 1px solid var(--bord); border-radius: 12px; padding: 16px; margin: 16px 0; background: #fff; }
 .encart-partenaire .etiquette-partenaire { display: inline-block; font-size: .75rem; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
