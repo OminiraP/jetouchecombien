@@ -14,26 +14,34 @@ export const pct = (x) => `${Math.round(x * 100)} %`;
 export const pct1 = (x) => `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(x * 100)} %`;
 export const texteBrut = (s) => s.replace(/\u202f|\u00a0/g, " ");
 
-// Petit ticket de caisse : le logo du site (dessiné en SVG, couleurs reprises du thème).
-export const LOGO = `<svg viewBox="0 0 22 28" aria-hidden="true" focusable="false"><path d="M2 1.5h18v24l-3-2-3 2-3-2-3 2-3-2-3 2z" fill="var(--papier)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 8h10M6 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 17.5h10" stroke="var(--vert)" stroke-width="2.6" stroke-linecap="round"/></svg>`;
-
 // Icône de l'avertissement « simulation indicative »
 export const ICONE_ATTENTION = `<svg class="icone" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg>`;
 
 const LIENS_NAV = [
+  ["/", "Simulateur"],
   ["/tjm/", "TJM en net"],
   ["/statuts/", "Comparer les statuts"],
   [`/guides/seuils-cotisations-${ANNEE}/`, `Seuils ${ANNEE}`],
 ];
 
+const estCourant = (chemin, url) => (url === "/" ? chemin === "/" : chemin.startsWith(url));
+
+/**
+ * En-tête « tête de ticket » : comme en haut d'un ticket de caisse, le nom du site centré,
+ * une ligne d'information, puis les rubriques entre deux pointillés. Pas de logo, pas de barre.
+ */
 export function entete(chemin = "") {
-  const liens = LIENS_NAV.map(([url, nom]) => `<a href="${url}"${chemin.startsWith(url) ? ' aria-current="page"' : ""}>${nom}</a>`).join("");
+  const liens = LIENS_NAV.map(([url, nom]) => `<li><a href="${url}"${estCourant(chemin, url) ? ' aria-current="page"' : ""}>${nom}</a></li>`).join("");
+  const marque = chemin === "/"
+    ? `<p class="marque">Je touche combien&nbsp;?</p>`
+    : `<a class="marque" href="/">Je touche combien&nbsp;?</a>`;
   return `
   <a class="evitement" href="#contenu">Aller au contenu</a>
   <header class="entete">
-    <div class="conteneur">
-      <a class="logo" href="/">${LOGO}<span>Je touche combien&nbsp;?</span></a>
-      <nav class="nav" aria-label="Navigation principale">${liens}</nav>
+    <div class="entete-ticket">
+      ${marque}
+      <p class="entete-ligne">Revenu net des freelances, taux ${ANNEE} vérifiés le ${DATE_MAJ_FR}</p>
+      <nav class="nav" aria-label="Navigation principale"><ul>${liens}</ul></nav>
     </div>
   </header>`;
 }

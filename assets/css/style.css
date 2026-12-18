@@ -95,18 +95,40 @@ a:active { color: var(--encre); }
 .conteneur { max-width: var(--largeur); margin: 0 auto; padding: 0 20px; }
 .icone { width: 1.1em; height: 1.1em; flex: none; vertical-align: -.18em; }
 
-/* ---------- En-tête ---------- */
-.entete { background: var(--fond); border-bottom: 1px solid var(--filet); }
-.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
-.logo { display: inline-flex; align-items: center; gap: 8px; font-size: 1.125rem; font-weight: 800; color: var(--encre); text-decoration: none; letter-spacing: -.02em; }
-.logo:hover { color: var(--encre); }
-.logo svg { width: 22px; height: 28px; }
-.nav { display: flex; gap: 4px 20px; flex-wrap: wrap; font-size: .9375rem; }
-.nav a { color: var(--encre-douce); text-decoration: none; padding: 8px 0; }
-.nav a:hover, .nav a[aria-current="page"] { color: var(--encre); text-decoration: underline; }
+/* ---------- En-tête : la tête du ticket ----------
+   Une bande de papier imprimée sur toute la largeur, bord inférieur déchiré.
+   Nom du site centré, ligne d'information, rubriques entre deux pointillés. */
+.entete { filter: drop-shadow(0 6px 10px var(--papier-ombre)); position: relative; z-index: 2; }
+.entete-ticket {
+  --dent: 8px;
+  background: var(--papier); text-align: center;
+  padding: 24px 20px calc(12px + var(--dent));
+  -webkit-mask:
+    linear-gradient(var(--masque) 0 0) top / 100% calc(100% - var(--dent)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, var(--masque-vide), var(--masque) 1deg 89deg, var(--masque-vide) 90deg) bottom / calc(2 * var(--dent)) var(--dent) repeat-x;
+          mask:
+    linear-gradient(var(--masque) 0 0) top / 100% calc(100% - var(--dent)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, var(--masque-vide), var(--masque) 1deg 89deg, var(--masque-vide) 90deg) bottom / calc(2 * var(--dent)) var(--dent) repeat-x;
+}
+.marque {
+  display: inline-block; margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 900; line-height: 1.05;
+  letter-spacing: -.035em; color: var(--encre); text-decoration: none;
+}
+a.marque:hover { color: var(--vert); }
+.entete-ligne { margin: 4px 0 0; font-family: var(--police-ticket); font-size: .8125rem; color: var(--encre-douce); }
+.nav { max-width: 720px; margin: 12px auto 0; border-top: 1px dashed var(--filet-fort); border-bottom: 1px dashed var(--filet-fort); }
+.nav ul { list-style: none; margin: 0; padding: 4px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  font-family: var(--police-ticket); font-size: .875rem; color: var(--encre); text-decoration: none; border-radius: 4px;
+  transition: background-color .15s, color .15s;
+}
+.nav a:hover { background: var(--fond); text-decoration: underline; }
+.nav a:active { background: var(--fond-creux); }
+.nav a[aria-current="page"] { font-weight: 600; text-decoration: underline; text-decoration-color: var(--vert); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 @media (max-width: 640px) {
-  .entete .conteneur { padding-top: 8px; padding-bottom: 4px; min-height: 0; gap: 0 16px; }
-  .nav { gap: 0 16px; font-size: .875rem; }
+  .entete-ticket { padding-top: 16px; }
+  .nav a { padding: 0 8px; font-size: .8125rem; }
 }
 
 /* ---------- Avertissement (toujours visible) ---------- */
