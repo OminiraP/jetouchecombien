@@ -17,8 +17,8 @@ export const VERSION = createHash("sha1")
 export const SITE = "https://jetouchecombien.fr";
 
 // Statistiques de visite GoatCounter : sans cookie, données agrégées, hébergées dans l'UE.
-// Tableau de bord : https://jetouchecombien.goatcounter.com
-export const SCRIPT_STATS = `<script data-goatcounter="https://jetouchecombien.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
+// Tableau de bord : https://jetouchecombien1.goatcounter.com
+export const SCRIPT_STATS = `<script data-goatcounter="https://jetouchecombien1.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
 // À changer à chaque mise à jour des taux.
 export const DATE_MAJ = "2026-12-18";
 export const DATE_MAJ_FR = "18/12/2026";
