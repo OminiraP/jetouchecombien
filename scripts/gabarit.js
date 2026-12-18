@@ -14,25 +14,48 @@ export const pct = (x) => `${Math.round(x * 100)} %`;
 export const pct1 = (x) => `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(x * 100)} %`;
 export const texteBrut = (s) => s.replace(/\u202f|\u00a0/g, " ");
 
-const entete = `
+// Petit ticket de caisse : le logo du site (dessiné en SVG, couleurs reprises du thème).
+export const LOGO = `<svg viewBox="0 0 22 28" aria-hidden="true" focusable="false"><path d="M2 1.5h18v24l-3-2-3 2-3-2-3 2-3-2-3 2z" fill="var(--papier)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 8h10M6 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 17.5h10" stroke="var(--vert)" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+
+// Icône de l'avertissement « simulation indicative »
+export const ICONE_ATTENTION = `<svg class="icone" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg>`;
+
+const LIENS_NAV = [
+  ["/tjm/", "TJM en net"],
+  ["/statuts/", "Comparer les statuts"],
+  [`/guides/seuils-cotisations-${ANNEE}/`, `Seuils ${ANNEE}`],
+];
+
+export function entete(chemin = "") {
+  const liens = LIENS_NAV.map(([url, nom]) => `<a href="${url}"${chemin.startsWith(url) ? ' aria-current="page"' : ""}>${nom}</a>`).join("");
+  return `
+  <a class="evitement" href="#contenu">Aller au contenu</a>
   <header class="entete">
     <div class="conteneur">
-      <a class="logo" href="/">Je touche <strong>combien&nbsp;?</strong></a>
-      <span class="badge" title="Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr">Taux ${ANNEE} à jour</span>
+      <a class="logo" href="/">${LOGO}<span>Je touche combien&nbsp;?</span></a>
+      <nav class="nav" aria-label="Navigation principale">${liens}</nav>
     </div>
   </header>`;
+}
 
-const pied = `
+export const pied = `
   <footer class="pied">
     <div class="conteneur">
-      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour ${ANNEE} et ne constituent pas un conseil fiscal, social ou juridique.</p>
-      <p><a href="/">Simulateur</a> · <a href="/tjm/">TJM en net</a> · <a href="/statuts/">Comparer les statuts</a> · <a href="/guides/seuils-cotisations-${ANNEE}/">Seuils et cotisations ${ANNEE}</a> · <a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le ${DATE_MAJ_FR}</p>
+      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour ${ANNEE} et ne constituent pas un conseil fiscal, social ou juridique. Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>
+      <ul>
+        <li><a href="/">Simulateur</a></li>
+        <li><a href="/tjm/">TJM en net</a></li>
+        <li><a href="/statuts/">Comparer les statuts</a></li>
+        <li><a href="/guides/seuils-cotisations-${ANNEE}/">Seuils et cotisations ${ANNEE}</a></li>
+        <li><a href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
       <p>Certains liens de ce site peuvent être des liens affiliés : si vous souscrivez via l'un d'eux, le site peut percevoir une commission, sans surcoût pour vous. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
     </div>
   </footer>`;
 
 export function page({ titre, description, chemin, jsonld, corps }) {
-  return `<!DOCTYPE html>
+  // Les polices du site n'ont pas l'espace fine insécable (U+202F) : on utilise l'espace insécable classique.
+  return (`<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -45,17 +68,18 @@ export function page({ titre, description, chemin, jsonld, corps }) {
   <meta property="og:type" content="article">
   <meta property="og:url" content="${SITE}${chemin}">
   <meta property="og:locale" content="fr_FR">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>€</text></svg>">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
 ${jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n  </script>`).join("\n")}
 </head>
-<body>${entete}
-  <main class="conteneur page-seo">
+<body>${entete(chemin)}
+  <main class="conteneur page-seo" id="contenu">
 ${corps}
   </main>${pied}
 </body>
 </html>
-`;
+`).replace(/\u202f/g, "\u00a0");
 }
 
 export function filAriane(items) {

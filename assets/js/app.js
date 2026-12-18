@@ -1,11 +1,14 @@
-import { simulerTout, caDepuisTJM, fmt } from "./moteur.js";
+import { simulerTout, caDepuisTJM, fmt as fmtMoteur } from "./moteur.js";
 import { SOURCES } from "./taux-2026.js";
 
+// Les polices du site n'ont pas l'espace fine insécable (U+202F) : on utilise l'espace insécable classique.
+const fmt = (n) => fmtMoteur(n).replace(/\u202f/g, "\u00a0");
 const $ = (id) => document.getElementById(id);
 const nombre = (id) => Math.max(0, parseFloat($(id).value) || 0);
 
 const NOMS = { micro: "Micro-entreprise", eurl: "EURL", sasu: "SASU" };
-const ARTICLES = { micro: "la ", eurl: "l'", sasu: "la " };
+const NOMS_PHRASE = { micro: "micro-entreprise", eurl: "EURL", sasu: "SASU" };
+const ARTICLES = { micro: "la ", eurl: "l’", sasu: "la " };
 const SOUS_TITRES = {
   micro: "Auto-entrepreneur",
   eurl: "Gérant non salarié, 100 % rémunération",
@@ -33,14 +36,17 @@ function lireFormulaire() {
 }
 
 const SEGMENTS = [
-  ["net", "Revenu net pour vous"],
+  ["net", "Ce qui vous reste"],
   ["cotis", "Cotisations sociales"],
   ["impot", "Impôt sur le revenu"],
   ["is", "Impôt sur les sociétés"],
   ["frais", "Frais"],
 ];
 
-/** Découpe le CA en parts (net, cotisations, impôts, frais) pour la barre de répartition. */
+const STATUTS = ["micro", "eurl", "sasu"];
+const fmtMoins = (n) => `−${fmt(n)}`;
+
+/** Découpe le CA en parts (net, cotisations, impôts, frais) : leur somme redonne le CA. */
 function parts(r) {
   const net = Math.max(0, r.net);
   const cotis = Math.max(0, r.cotisations);
@@ -50,71 +56,95 @@ function parts(r) {
   return { net, cotis, impot, is, frais };
 }
 
-function barre(cle, r) {
+// ---------- Le ticket ----------
+
+function ligne(classe, label, montant, depart = false) {
+  return `<div${depart ? ' class="depart"' : ""}><dt>${classe ? `<span class="pastille s-${classe}" aria-hidden="true"></span>` : ""}${label}</dt><span class="points" aria-hidden="true"></span><dd>${montant}</dd></div>`;
+}
+
+function ticket(cle, r, e, meilleur) {
+  const p = parts(r);
+  const vl = e.versementLiberatoire && cle === "micro";
+  const lignes = [
+    ligne("", "Chiffre d’affaires HT", fmt(r.ca), true),
+    p.frais > 0.5 ? ligne("frais", cle === "micro" ? "Frais professionnels" : "Frais (pro et société)", fmtMoins(p.frais)) : "",
+    ligne("cotis", "Cotisations sociales", fmtMoins(p.cotis)),
+    p.is > 0.5 ? ligne("is", "Impôt sur les sociétés", fmtMoins(p.is)) : "",
+    ligne("impot", vl ? "Impôt (versement libératoire)" : "Impôt sur le revenu", fmtMoins(p.impot)),
+  ].join("");
+  const detail = r.detail
+    .filter(([, v]) => v > 0.5)
+    .map(([label, v]) => `<tr><td>${label}</td><td>${fmt(v)}</td></tr>`)
+    .join("");
+  const alertes = r.alertes.map((a) => `<li>${a}</li>`).join("");
+  const tampon = cle === meilleur
+    ? '<p class="tampon" aria-hidden="true">Le plus avantageux</p>'
+    : r.eligible ? "" : '<p class="tampon gris" aria-hidden="true">Hors plafond</p>';
+  const date = new Intl.DateTimeFormat("fr-FR").format(new Date());
+  return `
+    <header class="ticket-tete">
+      <p class="marque">Je touche combien&nbsp;?</p>
+      <p>Simulation du ${date}</p>
+      <p>Taux 2026</p>
+    </header>
+    <div class="ticket-statut"><p><b>${NOMS[cle]}</b><span>${SOUS_TITRES[cle]}</span></p>${tampon}</div>
+    <dl class="lignes">${lignes}</dl>
+    <div class="total">
+      <p class="reste">Il vous reste, après impôt</p>
+      <p class="mois">${fmt(r.net / 12)}<span>par mois</span></p>
+      <p class="an">soit ${fmt(r.net)} par an</p>
+    </div>
+    ${cle === "sasu" ? `<p class="repartition-sasu">dont salaire net ${fmt(r.remuneration)} et dividendes nets ${fmt(r.dividendes * (1 - 0.314))} par an</p>` : ""}
+    ${alertes ? `<ul class="alertes">${alertes}</ul>` : ""}
+    <details>
+      <summary>Voir le calcul détaillé</summary>
+      <table>
+        <tr><td>Chiffre d’affaires</td><td>${fmt(r.ca)}</td></tr>
+        ${r.charges > 0 ? `<tr><td>Frais professionnels</td><td>${fmt(r.charges)}</td></tr>` : ""}
+        ${detail}
+        <tr class="total-ligne"><td>Net avant impôt sur le revenu</td><td>${fmt(r.netAvantImpot)}</td></tr>
+        <tr class="total-ligne"><td>Net après impôt</td><td>${fmt(r.net)}</td></tr>
+      </table>
+    </details>
+    <p class="ticket-pied">Simulation indicative, ne remplace pas un expert-comptable.</p>`;
+}
+
+// ---------- La comparaison « sur 100 € » ----------
+
+function ligneStatut(cle, r, meilleur) {
   const p = parts(r);
   const total = Object.values(p).reduce((a, b) => a + b, 0) || 1;
   const morceaux = SEGMENTS
     .filter(([k]) => p[k] > 0.5)
     .map(([k, label]) => `<i class="s-${k}" style="flex-basis:${((p[k] / total) * 100).toFixed(2)}%" title="${label} : ${fmt(p[k])}"></i>`)
     .join("");
-  const pourcent = r.ca > 0 ? Math.round((p.net / r.ca) * 100) : 0;
+  const sur100 = r.ca > 0 ? Math.round((p.net / r.ca) * 100) : 0;
+  const note = cle === meilleur ? "le plus avantageux" : r.eligible ? SOUS_TITRES[cle].toLowerCase() : "hors plafond";
   return `
-    <div class="barre-statut">
-      <div class="nom">${NOMS[cle]}<small>${pourcent} % vous reste</small></div>
-      <div class="barre" role="img" aria-label="${NOMS[cle]} : ${pourcent} % du chiffre d'affaires vous reste">${morceaux}</div>
+    <div class="statut-ligne${cle === meilleur ? " meilleur" : ""}">
+      <p class="nom">${NOMS[cle]}<small>${note}</small></p>
+      <div class="barre" role="img" aria-label="${NOMS[cle]} : sur 100 € facturés, il vous reste ${sur100} €">${morceaux}</div>
+      <p class="reste"><strong>${sur100}&nbsp;€</strong>sur 100&nbsp;€</p>
     </div>`;
 }
 
-function carte(cle, r, meilleur) {
-  const lignes = r.detail
-    .filter(([, v]) => v > 0.5)
-    .map(([label, v]) => `<tr><td>${label}</td><td>${fmt(v)}</td></tr>`)
-    .join("");
-  const alertes = r.alertes.map((a) => `<li>${a}</li>`).join("");
-  const extra = cle === "sasu"
-    ? `<p class="repartition">Salaire net ${fmt(r.remuneration)} + dividendes nets ${fmt(r.dividendes * (1 - 0.314))} par an</p>`
-    : "";
-  const etiquette = meilleur
-    ? '<span class="etiquette">Le plus avantageux</span>'
-    : r.eligible ? "" : '<span class="etiquette grise">Hors plafond</span>';
-  return `
-    <article class="carte resultat ${meilleur ? "meilleur" : ""} ${r.eligible ? "" : "inaccessible"}">
-      ${etiquette}
-      <h3>${NOMS[cle]}</h3>
-      <p class="sous-titre">${SOUS_TITRES[cle]}</p>
-      <p class="montant">${fmt(r.net / 12)}<span> net / mois</span></p>
-      <p class="annuel">${fmt(r.net)} net par an, après impôt</p>
-      ${extra}
-      ${alertes ? `<ul class="alertes">${alertes}</ul>` : ""}
-      <details>
-        <summary>Voir le détail du calcul</summary>
-        <table>
-          <tr><td>Chiffre d'affaires</td><td>${fmt(r.ca)}</td></tr>
-          ${r.charges > 0 ? `<tr><td>Frais professionnels</td><td>${fmt(r.charges)}</td></tr>` : ""}
-          ${lignes}
-          <tr class="total"><td>Net avant impôt sur le revenu</td><td>${fmt(r.netAvantImpot)}</td></tr>
-          <tr class="total"><td>Net après impôt</td><td>${fmt(r.net)}</td></tr>
-        </table>
-      </details>
-    </article>`;
-}
-
-function verdict(e, res, meilleur) {
-  const r = res[meilleur];
-  const autres = Object.keys(res).filter((k) => k !== meilleur && res[k].eligible);
+function phraseVerdict(e, res, meilleur) {
+  const autres = STATUTS.filter((k) => k !== meilleur && res[k].eligible);
   const second = autres.reduce((a, b) => (a && res[a].net >= res[b].net ? a : b), null);
+  const ecart = second ? (res[meilleur].net - res[second].net) / 12 : 0;
   const source = e.mode === "tjm"
-    ? `${fmt(nombre("tjm"))} par jour × ${Math.round(nombre("jours"))} jours = ${fmt(e.ca)} HT par an`
-    : `${fmt(e.ca)} HT de chiffre d'affaires par an`;
-  const ecart = second ? (r.net - res[second].net) / 12 : 0;
-  return `
-    <p class="ligne1">Il vous reste environ, en <strong>${NOMS[meilleur]}</strong> :</p>
-    <p class="chiffre">${fmt(r.net / 12)}<span>net / mois</span></p>
-    <p class="ligne3">${source}.${second && ecart >= 1
-      ? ` <span class="ecart">+${fmt(ecart)} / mois</span> par rapport à ${ARTICLES[second]}${NOMS[second]}.`
-      : ""}</p>`;
+    ? `À ${fmt(nombre("tjm"))} par jour pendant ${Math.round(nombre("jours"))} jours (${fmt(e.ca)} HT par an)`
+    : `Avec ${fmt(e.ca)} HT de chiffre d’affaires par an`;
+  if (!second || ecart < 1) return `${source}, ${ARTICLES[meilleur]}<strong>${NOMS_PHRASE[meilleur]}</strong> vous laisse le plus.`;
+  const presque = ecart < 50 ? " C’est presque égal : regardez aussi la protection sociale et les formalités." : "";
+  return `${source}, ${ARTICLES[meilleur]}<strong>${NOMS_PHRASE[meilleur]}</strong> vous laisse le plus, soit ${fmt(ecart)} de plus par mois qu’avec ${ARTICLES[second]}${NOMS_PHRASE[second]}.${presque}`;
 }
 
+// ---------- Mise à jour ----------
+
+let choixVue = null;      // statut choisi par la personne (sinon : le plus avantageux)
+let derniereVue = null;
+let premierRendu = true;
 let dernierResume = "";
 
 function calculer() {
@@ -122,33 +152,48 @@ function calculer() {
   $("bloc-tjm").hidden = e.mode !== "tjm";
   $("bloc-ca").hidden = e.mode !== "ca";
   synchroniserCommandes();
-  $("resume-affiner").textContent = `Frais ${fmt(e.charges)} · ${e.couple ? "en couple" : "célibataire"}${e.parts > (e.couple ? 2 : 1) ? ", avec enfants" : ""}`;
+  $("resume-affiner").textContent = `Frais ${fmt(e.charges)}, ${e.couple ? "en couple" : "célibataire"}${e.parts > (e.couple ? 2 : 1) ? " avec enfants" : ""}`;
 
   if (e.ca <= 0) {
-    $("verdict").className = "verdict vide";
-    $("verdict").innerHTML = "<p>Saisissez un TJM ou un chiffre d'affaires pour voir le résultat.</p>";
-    $("repartition").hidden = true;
-    $("cartes").innerHTML = "";
+    $("ticket").className = "ticket vide";
+    $("ticket").innerHTML = '<p>Saisissez votre TJM pour imprimer votre ticket.</p><p class="ticket-pied">Simulation indicative, ne remplace pas un expert-comptable.</p>';
+    $("repartition").innerHTML = "";
+    $("verdict").textContent = "";
+    document.querySelectorAll("[data-net]").forEach((el) => { el.textContent = ""; });
     dernierResume = "";
     majBarreMobile();
     return;
   }
+
   const res = simulerTout(e);
-  const meilleur = Object.keys(res)
-    .filter((k) => res[k].eligible)
-    .reduce((a, b) => (res[b].net > res[a].net ? b : a));
+  const meilleur = STATUTS.filter((k) => res[k].eligible).reduce((a, b) => (res[b].net > res[a].net ? b : a));
+  const vue = choixVue || meilleur;
 
-  $("verdict").className = "verdict";
-  $("verdict").innerHTML = verdict(e, res, meilleur);
-  $("repartition").hidden = false;
-  $("repartition").innerHTML = `
-    <h2>Où va votre chiffre d'affaires&nbsp;?</h2>
-    <p class="aide">Sur ${fmt(e.ca)} facturés, voici ce qui part en cotisations, impôts et frais selon le statut.</p>
-    ${Object.keys(res).map((k) => barre(k, res[k])).join("")}
-    <ul class="legende">${SEGMENTS.map(([k, label]) => `<li class="s-${k}">${label}</li>`).join("")}</ul>`;
-  $("cartes").innerHTML = Object.keys(res).map((k) => carte(k, res[k], k === meilleur)).join("");
+  STATUTS.forEach((k) => {
+    document.querySelector(`[data-net="${k}"]`).innerHTML = res[k].eligible
+      ? `${fmt(res[k].net / 12)}<span class="visuellement-cache"> par mois</span>`
+      : "hors plafond";
+    const radio = document.querySelector(`input[name="vue"][value="${k}"]`);
+    radio.checked = k === vue;
+  });
 
-  dernierResume = `<span>${NOMS[meilleur]} · net / mois</span><strong>${fmt(res[meilleur].net / 12)}</strong>`;
+  const t = $("ticket");
+  t.className = "ticket";
+  t.innerHTML = ticket(vue, res[vue], e, meilleur);
+  if (derniereVue && derniereVue !== vue) {
+    t.classList.add("imprime");
+  }
+  derniereVue = vue;
+
+  $("repartition").innerHTML = STATUTS.map((k) => ligneStatut(k, res[k], meilleur)).join("");
+  if (premierRendu) {
+    $("repartition").querySelectorAll(".barre").forEach((b) => b.classList.add("pousse"));
+    premierRendu = false;
+  }
+  $("verdict").innerHTML = phraseVerdict(e, res, meilleur);
+  $("annonce").textContent = `${NOMS[vue]} : il vous reste environ ${fmt(res[vue].net / 12)} par mois après impôt.`;
+
+  dernierResume = `<span>${NOMS[vue]}, net par mois</span><strong>${fmt(res[vue].net / 12)}</strong>`;
   majBarreMobile();
 
   const params = e.mode === "tjm"
@@ -165,13 +210,12 @@ function synchroniserCommandes() {
   document.querySelectorAll("[data-jours]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.jours === jours)));
 }
 
-// Barre collante sur mobile : visible tant que les résultats ne sont pas à l'écran
-let resultatsVisibles = false;
+// Barre collante sur mobile : visible tant que le ticket n'est pas à l'écran
+let ticketVisible = false;
 function majBarreMobile() {
   const barre = $("barre-mobile");
   barre.innerHTML = dernierResume;
-  barre.hidden = !dernierResume;
-  barre.classList.toggle("cachee", resultatsVisibles);
+  barre.hidden = !dernierResume || ticketVisible;
 }
 
 function initialiser() {
@@ -194,27 +238,29 @@ function initialiser() {
   }));
   $("formulaire").addEventListener("input", calculer);
   $("formulaire").addEventListener("change", calculer);
+  $("onglets").addEventListener("change", (ev) => {
+    choixVue = ev.target.value;
+    calculer();
+  });
 
   $("copier").addEventListener("click", async () => {
     const bouton = $("copier");
     try {
       await navigator.clipboard.writeText(location.href);
-      bouton.textContent = "Lien copié ✓";
+      bouton.textContent = "Lien copié";
     } catch {
-      bouton.textContent = "Copiez l'adresse de la page";
+      bouton.textContent = "Copiez l’adresse de la page";
     }
-    setTimeout(() => { bouton.textContent = "Copier le lien de cette simulation"; }, 2000);
+    setTimeout(() => { bouton.textContent = "Copier le lien"; }, 2000);
   });
+  $("imprimer").addEventListener("click", () => window.print());
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entree]) => {
-      resultatsVisibles = entree.isIntersecting;
+      ticketVisible = entree.isIntersecting;
       majBarreMobile();
-    }, { threshold: 0.15 }).observe($("resultats"));
+    }, { threshold: 0.2 }).observe($("ticket"));
   }
-
-  // Sur grand écran, la section « Affiner » est ouverte d'emblée
-  if (matchMedia("(min-width: 901px)").matches) document.querySelector(".affiner").open = true;
 
   calculer();
 }

@@ -2,7 +2,7 @@
 // Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt } from "../assets/js/moteur.js";
 import { ANNEE, MICRO, IS } from "../assets/js/taux-2026.js";
-import { page, filAriane, faqJsonLd, nb, mois, pct, DATE_MAJ_FR } from "./gabarit.js";
+import { page, filAriane, faqJsonLd, nb, mois, pct, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
 
 export const PALIERS = [200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 1000, 1100, 1200, 1500];
 const JOURS_REF = 200;
@@ -95,10 +95,9 @@ function pagePalier(tjm, i) {
 
   const corps = `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/tjm/">TJM en net</a> › TJM ${nb(tjm)} €</nav>
     <section class="intro">
-      <p class="surtitre">TJM en net · taux ${ANNEE}</p>
       <h1>TJM ${nb(tjm)}&nbsp;€ : combien en net par mois en ${ANNEE}&nbsp;?</h1>
       <p class="chapo">Avec un TJM de ${nb(tjm)} € et ${JOURS_REF} jours facturés, vous faites ${fmt(ca)} de chiffre d'affaires. Il vous reste environ <strong>${mois(r[meilleur].net)} net par mois</strong> après cotisations et impôt, en ${nomMeilleur}.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="avertissement" role="note">${ICONE_ATTENTION} Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
 
     <section class="carte">
@@ -151,7 +150,7 @@ ${faq.map(([q, a]) => `      <h3>${q}</h3>\n      <p>${a}</p>`).join("\n")}
     <section class="carte texte-seo">
       <h2>Autres TJM</h2>
       <nav class="liens-paliers" aria-label="Autres TJM"><ul>${navPaliers}</ul></nav>
-      <p class="voisins">${precedent ? `<a href="${cheminPalier(precedent)}">← TJM ${nb(precedent)} € en net</a>` : ""}${precedent && suivant ? " · " : ""}${suivant ? `<a href="${cheminPalier(suivant)}">TJM ${nb(suivant)} € en net →</a>` : ""}</p>
+      <p class="voisins">${precedent ? `<a href="${cheminPalier(precedent)}">TJM précédent : ${nb(precedent)} €</a>` : ""}${suivant ? `<a href="${cheminPalier(suivant)}">TJM suivant : ${nb(suivant)} €</a>` : ""}</p>
       <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses : année complète, taux ${ANNEE}, sans ACRE, sans TVA, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (31,4 %). Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>
     </section>`;
 
@@ -171,10 +170,9 @@ function pageIndex() {
   }).join("\n");
   const corps = `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › TJM en net</nav>
     <section class="intro">
-      <p class="surtitre">TJM en net · taux ${ANNEE}</p>
       <h1>Votre TJM en net par mois, de ${PALIERS[0]} à ${nb(PALIERS.at(-1))}&nbsp;€</h1>
       <p class="chapo">Ce qu'il vous reste chaque mois après cotisations et impôt sur le revenu, pour les TJM les plus courants, en micro-entreprise, EURL et SASU.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="avertissement" role="note">${ICONE_ATTENTION} Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
     <section class="carte">
       <h2>Net mensuel après impôt, à ${JOURS_REF} jours facturés par an</h2>

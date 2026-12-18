@@ -11,7 +11,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jetouchecombien.fr/statuts/eurl-ou-sasu/">
   <meta property="og:locale" content="fr_FR">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>€</text></svg>">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script type="application/ld+json">
 {
@@ -49,7 +50,7 @@
       "name": "EURL ou SASU : quel statut rapporte le plus ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dans notre simulation, l'EURL laisse un peu plus de revenu net aux chiffres d'affaires modestes, et la SASU devient plus intéressante aux chiffres d'affaires élevés (au-delà d'environ 170 000 €), grâce aux dividendes. Entre les deux, l'écart est faible."
+        "text": "Dans notre simulation, l'EURL laisse un peu plus de revenu net aux chiffres d'affaires modestes, et la SASU devient plus intéressante aux chiffres d'affaires élevés (au-delà d'environ 170 000 €), grâce aux dividendes. Entre les deux, l'écart est faible."
       }
     },
     {
@@ -81,27 +82,27 @@
   </script>
 </head>
 <body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
   <header class="entete">
     <div class="conteneur">
-      <a class="logo" href="/">Je touche <strong>combien&nbsp;?</strong></a>
-      <span class="badge" title="Taux vérifiés le 18/12/2026 sur urssaf.fr et impots.gouv.fr">Taux 2026 à jour</span>
+      <a class="logo" href="/"><svg viewBox="0 0 22 28" aria-hidden="true" focusable="false"><path d="M2 1.5h18v24l-3-2-3 2-3-2-3 2-3-2-3 2z" fill="var(--papier)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 8h10M6 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 17.5h10" stroke="var(--vert)" stroke-width="2.6" stroke-linecap="round"/></svg><span>Je touche combien&nbsp;?</span></a>
+      <nav class="nav" aria-label="Navigation principale"><a href="/tjm/">TJM en net</a><a href="/statuts/" aria-current="page">Comparer les statuts</a><a href="/guides/seuils-cotisations-2026/">Seuils 2026</a></nav>
     </div>
   </header>
-  <main class="conteneur page-seo">
+  <main class="conteneur page-seo" id="contenu">
     <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/statuts/">Comparer les statuts</a> › EURL ou SASU</nav>
     <section class="intro">
-      <p class="surtitre">Comparatif de statuts · taux 2026</p>
       <h1>EURL ou SASU : quel statut choisir en 2026&nbsp;?</h1>
       <p class="chapo">Deux sociétés à associé unique, deux régimes sociaux opposés. Revenu net, cotisations, dividendes, protection sociale : ce qui change entre l'EURL et la SASU pour un freelance qui dépasse la micro-entreprise.</p>
-      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="avertissement" role="note"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg> Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
 
     <section class="carte texte-seo">
       <h2>En bref</h2>
       <ul class="en-bref">
-        <li>Jusqu'à environ 75 000 € de chiffre d'affaires, l'EURL laisse un peu plus de revenu net : à 60 000 €, environ 132 € de plus par mois qu'en SASU, car les cotisations d'indépendant sont moins chères que celles d'un salarié.</li>
-        <li>Au-delà d'environ 170 000 € de chiffre d'affaires, la SASU prend l'avantage grâce aux dividendes, taxés à 31,4 % sans cotisations sociales.</li>
-        <li>Entre les deux, les résultats sont proches : à 120 000 € de CA, 5 465 € par mois en EURL contre 5 404 € en SASU.</li>
+        <li>Jusqu'à environ 75 000 € de chiffre d'affaires, l'EURL laisse un peu plus de revenu net : à 60 000 €, environ 132 € de plus par mois qu'en SASU, car les cotisations d'indépendant sont moins chères que celles d'un salarié.</li>
+        <li>Au-delà d'environ 170 000 € de chiffre d'affaires, la SASU prend l'avantage grâce aux dividendes, taxés à 31,4 % sans cotisations sociales.</li>
+        <li>Entre les deux, les résultats sont proches : à 120 000 € de CA, 5 465 € par mois en EURL contre 5 404 € en SASU.</li>
         <li>La SASU protège mieux (régime général) mais seulement sur le salaire versé ; l'EURL coûte moins cher en cotisations et ouvre des droits sur toute la rémunération.</li>
       </ul>
       <p><a class="bouton" href="/?ca=100000&amp;activite=bnc">Comparer avec mes chiffres</a></p>
@@ -113,18 +114,18 @@
       <table class="tableau">
         <thead><tr><th scope="col">CA annuel</th><th scope="col">EURL</th><th scope="col">SASU</th><th scope="col">Le mieux</th></tr></thead>
         <tbody>
-          <tr><th scope="row">30 000 €</th><td>1 548 €</td><td>1 288 €</td><td>EURL</td></tr>
-          <tr><th scope="row">50 000 €</th><td>2 476 €</td><td>2 257 €</td><td>EURL</td></tr>
-          <tr><th scope="row">70 000 €</th><td>3 267 €</td><td>3 218 €</td><td>EURL</td></tr>
-          <tr><th scope="row">83 600 €</th><td>3 858 €</td><td>3 843 €</td><td>Égalité</td></tr>
-          <tr><th scope="row">100 000 €</th><td>4 551 €</td><td>4 546 €</td><td>Égalité</td></tr>
-          <tr><th scope="row">120 000 €</th><td>5 465 €</td><td>5 404 €</td><td>EURL</td></tr>
-          <tr><th scope="row">150 000 €</th><td>6 723 €</td><td>6 690 €</td><td>EURL</td></tr>
-          <tr><th scope="row">200 000 €</th><td>8 670 €</td><td>8 833 €</td><td>SASU</td></tr>
+          <tr><th scope="row">30 000 €</th><td>1 548 €</td><td>1 288 €</td><td>EURL</td></tr>
+          <tr><th scope="row">50 000 €</th><td>2 476 €</td><td>2 257 €</td><td>EURL</td></tr>
+          <tr><th scope="row">70 000 €</th><td>3 267 €</td><td>3 218 €</td><td>EURL</td></tr>
+          <tr><th scope="row">83 600 €</th><td>3 858 €</td><td>3 843 €</td><td>Égalité</td></tr>
+          <tr><th scope="row">100 000 €</th><td>4 551 €</td><td>4 546 €</td><td>Égalité</td></tr>
+          <tr><th scope="row">120 000 €</th><td>5 465 €</td><td>5 404 €</td><td>EURL</td></tr>
+          <tr><th scope="row">150 000 €</th><td>6 723 €</td><td>6 690 €</td><td>EURL</td></tr>
+          <tr><th scope="row">200 000 €</th><td>8 670 €</td><td>8 833 €</td><td>SASU</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="note">Net mensuel après cotisations et impôt sur le revenu. Profession libérale non réglementée, célibataire sans autre revenu, 1 500 € de frais professionnels par an et 2 000 € de frais de gestion pour une société. « Égalité » : moins de 30 € d'écart par mois.</p>
+      <p class="note">Net mensuel après cotisations et impôt sur le revenu. Profession libérale non réglementée, célibataire sans autre revenu, 1 500 € de frais professionnels par an et 2 000 € de frais de gestion pour une société. « Égalité » : moins de 30 € d'écart par mois.</p>
       <p class="note">EURL à l'impôt sur les sociétés, tout le bénéfice versé en rémunération au gérant. SASU : meilleure répartition entre salaire et dividendes trouvée par le simulateur.</p>
     </section>
 
@@ -136,17 +137,17 @@
         <tbody>
           <tr><th scope="row">Statut social du dirigeant</th><td data-label="EURL">Travailleur non salarié (SSI)</td><td data-label="SASU">Assimilé salarié (régime général, sans assurance chômage)</td></tr>
           <tr><th scope="row">Calcul des cotisations</th><td data-label="EURL">Environ 47 % de la rémunération nette du gérant</td><td data-label="SASU">Environ 73 % du salaire net du président (parts patronale et salariale)</td></tr>
-          <tr><th scope="row">Cotisations sans revenu</th><td data-label="EURL">Cotisations minimales d'environ 1 316 € par an, même sans rémunération</td><td data-label="SASU">Aucune si aucun salaire n'est versé (mais aucun droit social acquis)</td></tr>
+          <tr><th scope="row">Cotisations sans revenu</th><td data-label="EURL">Cotisations minimales d'environ 1 316 € par an, même sans rémunération</td><td data-label="SASU">Aucune si aucun salaire n'est versé (mais aucun droit social acquis)</td></tr>
           <tr><th scope="row">Frais réels</th><td data-label="EURL">Déductibles du résultat</td><td data-label="SASU">Déductibles du résultat</td></tr>
           <tr><th scope="row">Plafond de chiffre d'affaires</th><td data-label="EURL">Aucun</td><td data-label="SASU">Aucun</td></tr>
-          <tr><th scope="row">Imposition</th><td data-label="EURL">Impôt sur le revenu par défaut ; sur option, impôt sur les sociétés (15 % jusqu'à 42 500 € de bénéfice, puis 25 %)</td><td data-label="SASU">Impôt sur les sociétés (15 % jusqu'à 42 500 € de bénéfice, puis 25 %)</td></tr>
+          <tr><th scope="row">Imposition</th><td data-label="EURL">Impôt sur le revenu par défaut ; sur option, impôt sur les sociétés (15 % jusqu'à 42 500 € de bénéfice, puis 25 %)</td><td data-label="SASU">Impôt sur les sociétés (15 % jusqu'à 42 500 € de bénéfice, puis 25 %)</td></tr>
           <tr><th scope="row">Dividendes</th><td data-label="EURL">Soumis aux cotisations sociales pour la part qui dépasse 10 % du capital (et des comptes courants)</td><td data-label="SASU">Prélèvement forfaitaire de 31,4 %, sans cotisations sociales</td></tr>
           <tr><th scope="row">Retraite</th><td data-label="EURL">Régime de base et complémentaire des indépendants</td><td data-label="SASU">Régime de base et complémentaire Agirc-Arrco, uniquement sur le salaire versé</td></tr>
           <tr><th scope="row">Assurance chômage</th><td data-label="EURL">Non (allocation des travailleurs indépendants possible sous conditions strictes)</td><td data-label="SASU">Non</td></tr>
           <tr><th scope="row">Responsabilité</th><td data-label="EURL">Limitée aux apports, sauf faute de gestion ou caution personnelle</td><td data-label="SASU">Limitée aux apports, sauf faute de gestion ou caution personnelle</td></tr>
           <tr><th scope="row">Comptabilité</th><td data-label="EURL">Comptabilité complète, bilan et dépôt des comptes</td><td data-label="SASU">Comptabilité complète, bilan et dépôt des comptes</td></tr>
           <tr><th scope="row">Création</th><td data-label="EURL">Statuts, dépôt du capital, annonce légale, immatriculation</td><td data-label="SASU">Statuts, dépôt du capital, annonce légale, immatriculation</td></tr>
-          <tr><th scope="row">Frais de fonctionnement</th><td data-label="EURL">Comptable, banque, assurance : nous comptons 2 000 € par an</td><td data-label="SASU">Comptable, banque, assurance : nous comptons 2 000 € par an</td></tr>
+          <tr><th scope="row">Frais de fonctionnement</th><td data-label="EURL">Comptable, banque, assurance : nous comptons 2 000 € par an</td><td data-label="SASU">Comptable, banque, assurance : nous comptons 2 000 € par an</td></tr>
         </tbody>
       </table>
       </div>
@@ -155,7 +156,7 @@
     <section class="carte texte-seo">
       <h2>Quand choisir l'EURL</h2>
       <p>L'EURL convient si vous voulez vous verser l'essentiel du bénéfice en rémunération et payer le moins de cotisations possible pour cela : environ 47 % de la rémunération nette, contre environ 73 % pour un salaire de président de SASU. Chaque euro versé ouvre des droits à la retraite et aux indemnités journalières.</p>
-      <p>Points d'attention : des cotisations minimales d'environ 1 316 € par an sont dues même sans rémunération, et les dividendes au-delà de 10 % du capital sont soumis aux cotisations sociales. Par défaut, l'EURL dont l'associé est une personne physique est à l'impôt sur le revenu : l'impôt sur les sociétés, retenu dans notre simulation, se choisit sur option.</p>
+      <p>Points d'attention : des cotisations minimales d'environ 1 316 € par an sont dues même sans rémunération, et les dividendes au-delà de 10 % du capital sont soumis aux cotisations sociales. Par défaut, l'EURL dont l'associé est une personne physique est à l'impôt sur le revenu : l'impôt sur les sociétés, retenu dans notre simulation, se choisit sur option.</p>
       <h2>Quand choisir la SASU</h2>
       <p>La SASU convient si vous dégagez un bénéfice élevé et voulez vous rémunérer en partie en dividendes, si vous voulez la protection sociale d'un salarié, ou si vous prévoyez d'accueillir des associés (la transformation en SAS est simple). Si vous quittez un emploi salarié, elle permet souvent de conserver vos allocations chômage au démarrage, tant que vous ne vous versez pas de salaire (à vérifier auprès de France Travail).</p>
       <p>Points d'attention : le salaire du président coûte cher en cotisations, et sans salaire il ne valide aucun trimestre de retraite. Les dividendes, eux, ne donnent aucun droit social.</p>
@@ -178,7 +179,7 @@
     <section class="carte texte-seo">
       <h2>Questions fréquentes</h2>
       <h3>EURL ou SASU : quel statut rapporte le plus ?</h3>
-      <p>Dans notre simulation, l'EURL laisse un peu plus de revenu net aux chiffres d'affaires modestes, et la SASU devient plus intéressante aux chiffres d'affaires élevés (au-delà d'environ 170 000 €), grâce aux dividendes. Entre les deux, l'écart est faible.</p>
+      <p>Dans notre simulation, l'EURL laisse un peu plus de revenu net aux chiffres d'affaires modestes, et la SASU devient plus intéressante aux chiffres d'affaires élevés (au-delà d'environ 170 000 €), grâce aux dividendes. Entre les deux, l'écart est faible.</p>
       <h3>Pourquoi les dividendes sont-ils plus intéressants en SASU qu'en EURL ?</h3>
       <p>En SASU, les dividendes ne supportent que le prélèvement forfaitaire de 31,4 % (12,8 % d'impôt et 18,6 % de prélèvements sociaux). En EURL, la part des dividendes qui dépasse 10 % du capital social est soumise aux cotisations sociales des indépendants, comme une rémunération.</p>
       <h3>Quel statut offre la meilleure protection sociale ?</h3>
@@ -195,8 +196,14 @@
   </main>
   <footer class="pied">
     <div class="conteneur">
-      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour 2026 et ne constituent pas un conseil fiscal, social ou juridique.</p>
-      <p><a href="/">Simulateur</a> · <a href="/tjm/">TJM en net</a> · <a href="/statuts/">Comparer les statuts</a> · <a href="/guides/seuils-cotisations-2026/">Seuils et cotisations 2026</a> · <a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le 18/12/2026</p>
+      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour 2026 et ne constituent pas un conseil fiscal, social ou juridique. Taux vérifiés le 18/12/2026 sur urssaf.fr et impots.gouv.fr.</p>
+      <ul>
+        <li><a href="/">Simulateur</a></li>
+        <li><a href="/tjm/">TJM en net</a></li>
+        <li><a href="/statuts/">Comparer les statuts</a></li>
+        <li><a href="/guides/seuils-cotisations-2026/">Seuils et cotisations 2026</a></li>
+        <li><a href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
       <p>Certains liens de ce site peuvent être des liens affiliés : si vous souscrivez via l'un d'eux, le site peut percevoir une commission, sans surcoût pour vous. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
     </div>
   </footer>

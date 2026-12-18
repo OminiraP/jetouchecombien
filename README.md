@@ -39,3 +39,10 @@ Sur les pages générées, les encarts sont produits automatiquement à partir d
 ```
 
 La rubrique « Liens affiliés et rémunération » des mentions légales (`/mentions-legales.html#affiliation`) explique le fonctionnement au visiteur.
+
+## Design
+
+- Direction « le ticket » : le résultat du simulateur s'affiche comme un ticket de caisse.
+- Couleurs et polices : jetons en tête de `assets/css/style.css`.
+- Polices auto-hébergées dans `assets/fonts/` (Schibsted Grotesk et IBM Plex Mono, licence OFL : voir `assets/fonts/OFL.txt`).
+- En-tête et pied de page des pages générées : `scripts/gabarit.js`, puis `node scripts/generer-site.js`.
