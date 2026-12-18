@@ -6,7 +6,9 @@ export const PARTENAIRES = {
   "banque-pro": {
     titre: "Ouvrir un compte bancaire professionnel",
     intro: "Une société (EURL, SASU) doit avoir un compte bancaire à son nom pour déposer le capital. En micro-entreprise, un compte dédié devient obligatoire au-delà de 10 000 € de chiffre d'affaires deux années de suite.",
-    offres: [],
+    offres: [
+      { nom: "Shine", url: "https://www.shine.fr/?utm_source=affiliation&utm_medium=affilae&utm_campaign=je-touche-combien&ae=2651", accroche: "compte professionnel en ligne pour indépendants et sociétés, avec accompagnement possible pour le dépôt de capital et la création de société" },
+    ],
   },
   "comptable-en-ligne": {
     titre: "Trouver un expert-comptable en ligne",
