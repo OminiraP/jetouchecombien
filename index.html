@@ -28,100 +28,140 @@
   </script>
 </head>
 <body>
+  <a class="evitement" href="#simulateur">Aller au simulateur</a>
   <header class="entete">
     <div class="conteneur">
       <a class="logo" href="/">Je touche <strong>combien&nbsp;?</strong></a>
-      <span class="badge">Taux 2026</span>
+      <span class="badge" title="Taux vérifiés le 18/12/2026 sur urssaf.fr et impots.gouv.fr">Taux 2026 à jour</span>
     </div>
   </header>
 
   <main class="conteneur">
     <section class="intro">
-      <h1>Combien je touche vraiment en freelance&nbsp;?</h1>
-      <p>Indiquez votre TJM ou votre chiffre d'affaires. Le simulateur compare votre revenu net, après cotisations et impôts, en <strong>micro-entreprise</strong>, en <strong>EURL</strong> et en <strong>SASU</strong>.</p>
-      <p class="avertissement" role="note">⚠️ Simulation indicative, ne remplace pas un expert-comptable.</p>
+      <p class="surtitre">Simulateur gratuit · micro-entreprise, EURL, SASU</p>
+      <h1>Combien je touche <em>vraiment</em> en freelance&nbsp;?</h1>
+      <p class="chapo">Entrez votre TJM ou votre chiffre d'affaires. On compare ce qu'il vous reste chaque mois, après cotisations et impôts, selon votre statut.</p>
+      <p class="avertissement" role="note"><span aria-hidden="true">⚠️</span> Simulation indicative, ne remplace pas un expert-comptable.</p>
     </section>
 
-    <div class="grille">
+    <div class="grille" id="simulateur">
       <form id="formulaire" class="carte formulaire" novalidate>
-        <h2>Votre activité</h2>
-
-        <fieldset class="bascule">
+        <fieldset class="segment">
           <legend>Je connais</legend>
-          <label><input type="radio" name="mode" value="tjm" checked> mon TJM</label>
-          <label><input type="radio" name="mode" value="ca"> mon chiffre d'affaires</label>
+          <label><input type="radio" name="mode" value="tjm" checked><span>Mon TJM</span></label>
+          <label><input type="radio" name="mode" value="ca"><span>Mon CA annuel</span></label>
         </fieldset>
 
-        <div id="bloc-tjm" class="deux-colonnes">
-          <label>TJM (HT)
-            <span class="champ-euro"><input type="number" id="tjm" min="0" step="10" value="450" inputmode="decimal"></span>
+        <div id="bloc-tjm">
+          <label class="champ">
+            <span class="libelle">TJM <small>hors taxes, par jour</small></span>
+            <span class="champ-euro grand"><input type="number" id="tjm" min="0" step="10" value="450" inputmode="decimal"></span>
           </label>
-          <label>Jours facturés par an
-            <input type="number" id="jours" min="0" max="365" step="1" value="200" inputmode="numeric">
-          </label>
+          <input type="range" id="tjm-curseur" min="100" max="1500" step="10" value="450" aria-label="Ajuster le TJM">
+          <div class="champ">
+            <label class="libelle" for="jours">Jours facturés par an</label>
+            <div class="jours">
+              <input type="number" id="jours" min="0" max="365" step="1" value="200" inputmode="numeric">
+              <div class="puces" role="group" aria-label="Valeurs courantes">
+                <button type="button" data-jours="160">160</button>
+                <button type="button" data-jours="180">180</button>
+                <button type="button" data-jours="200">200</button>
+                <button type="button" data-jours="218">218</button>
+              </div>
+            </div>
+            <small>Un temps plein facture souvent 180 à 220 jours (congés, prospection, jours sans mission).</small>
+          </div>
         </div>
 
         <div id="bloc-ca" hidden>
-          <label>Chiffre d'affaires annuel (HT)
-            <span class="champ-euro"><input type="number" id="ca" min="0" step="1000" value="90000" inputmode="decimal"></span>
+          <label class="champ">
+            <span class="libelle">Chiffre d'affaires annuel <small>hors taxes</small></span>
+            <span class="champ-euro grand"><input type="number" id="ca" min="0" step="1000" value="90000" inputmode="decimal"></span>
           </label>
         </div>
 
-        <label>Type d'activité (pour la micro-entreprise)
+        <label class="champ">
+          <span class="libelle">Votre activité</span>
           <select id="activite">
             <option value="bnc">Profession libérale non réglementée (consultant, développeur, graphiste…)</option>
             <option value="cipav">Profession libérale réglementée (Cipav : architecte, psychologue…)</option>
             <option value="bicServices">Prestation de services commerciale ou artisanale</option>
             <option value="bicVente">Vente de marchandises</option>
           </select>
+          <small>Change surtout le calcul en micro-entreprise.</small>
         </label>
 
-        <label>Frais professionnels annuels (matériel, logiciels, déplacements…)
-          <span class="champ-euro"><input type="number" id="charges" min="0" step="100" value="1500" inputmode="decimal"></span>
-        </label>
+        <details class="affiner">
+          <summary>
+            <span>Affiner : frais et foyer</span>
+            <span class="resume-affiner" id="resume-affiner"></span>
+          </summary>
 
-        <label>Frais de gestion d'une société par an (comptable, banque, juridique)
-          <span class="champ-euro"><input type="number" id="fraisSociete" min="0" step="100" value="2000" inputmode="decimal"></span>
-          <small>Uniquement pour l'EURL et la SASU.</small>
-        </label>
-
-        <h2>Votre foyer</h2>
-        <div class="deux-colonnes">
-          <label>Situation
-            <select id="couple">
-              <option value="0">Célibataire</option>
-              <option value="1">Marié·e ou pacsé·e</option>
-            </select>
+          <label class="champ">
+            <span class="libelle">Frais professionnels par an <small>matériel, logiciels, déplacements…</small></span>
+            <span class="champ-euro"><input type="number" id="charges" min="0" step="100" value="1500" inputmode="decimal"></span>
           </label>
-          <label>Enfants à charge
-            <input type="number" id="enfants" min="0" max="10" step="1" value="0" inputmode="numeric">
+
+          <label class="champ">
+            <span class="libelle">Frais de gestion d'une société par an <small>comptable, banque, juridique</small></span>
+            <span class="champ-euro"><input type="number" id="fraisSociete" min="0" step="100" value="2000" inputmode="decimal"></span>
+            <small>Uniquement pour l'EURL et la SASU.</small>
           </label>
-        </div>
-        <label>Autres revenus imposables du foyer (par an)
-          <span class="champ-euro"><input type="number" id="autresRevenus" min="0" step="1000" value="0" inputmode="decimal"></span>
-          <small>Salaire du conjoint, etc. Ils servent à calculer votre taux d'imposition.</small>
-        </label>
-        <label class="case">
-          <input type="checkbox" id="versementLiberatoire">
-          Micro : j'ai opté pour le versement libératoire de l'impôt
-        </label>
+
+          <div class="deux-colonnes">
+            <label class="champ">
+              <span class="libelle">Situation</span>
+              <select id="couple">
+                <option value="0">Célibataire</option>
+                <option value="1">Marié·e ou pacsé·e</option>
+              </select>
+            </label>
+            <label class="champ">
+              <span class="libelle">Enfants à charge</span>
+              <input type="number" id="enfants" min="0" max="10" step="1" value="0" inputmode="numeric">
+            </label>
+          </div>
+
+          <label class="champ">
+            <span class="libelle">Autres revenus imposables du foyer par an</span>
+            <span class="champ-euro"><input type="number" id="autresRevenus" min="0" step="1000" value="0" inputmode="decimal"></span>
+            <small>Salaire du conjoint, etc. Ils servent à calculer votre taux d'imposition.</small>
+          </label>
+
+          <label class="case">
+            <input type="checkbox" id="versementLiberatoire">
+            <span>Micro : j'ai opté pour le versement libératoire de l'impôt</span>
+          </label>
+        </details>
       </form>
 
-      <section class="resultats" aria-live="polite">
-        <p class="ca-resume" id="ca-resume"></p>
+      <section class="resultats" id="resultats" aria-live="polite" aria-label="Résultats de la simulation">
+        <div id="verdict" class="verdict"></div>
+        <div id="repartition" class="carte repartition-ca"></div>
         <div id="cartes" class="cartes"></div>
+        <div class="actions">
+          <button type="button" class="bouton-lien" id="copier">Copier le lien de cette simulation</button>
+        </div>
         <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses : année complète, taux 2026, sans ACRE, sans TVA, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (31,4 %).</p>
       </section>
     </div>
 
     <section class="carte explications">
       <h2>Comment le calcul est fait</h2>
-      <h3>Micro-entreprise</h3>
-      <p>Les cotisations sont un pourcentage de votre chiffre d'affaires (25,6 % pour une profession libérale non réglementée en 2026, plus 0,2 % de formation professionnelle). L'impôt est calculé sur votre chiffre d'affaires après un abattement forfaitaire (34 % en BNC). Vos frais réels ne sont pas déductibles.</p>
-      <h3>EURL (à l'impôt sur les sociétés)</h3>
-      <p>Tout le bénéfice est versé au gérant en rémunération. Ses cotisations de travailleur non salarié sont calculées sur l'assiette unique 2026 (revenu abattu de 26 %). La rémunération est soumise à l'impôt sur le revenu après la déduction de 10 %.</p>
-      <h3>SASU</h3>
-      <p>Le simulateur cherche la meilleure répartition entre salaire et dividendes. Le salaire supporte les cotisations du régime général (sans assurance chômage). Le reste du bénéfice paie l'impôt sur les sociétés (15 % jusqu'à 42 500 €, 25 % au-delà), puis il est distribué en dividendes, taxés à 31,4 %.</p>
+      <div class="trois-colonnes">
+        <div>
+          <h3>Micro-entreprise</h3>
+          <p>Les cotisations sont un pourcentage de votre chiffre d'affaires (25,6 % pour une profession libérale non réglementée en 2026, plus 0,2 % de formation professionnelle). L'impôt est calculé sur votre chiffre d'affaires après un abattement forfaitaire (34 % en BNC). Vos frais réels ne sont pas déductibles.</p>
+        </div>
+        <div>
+          <h3>EURL (à l'impôt sur les sociétés)</h3>
+          <p>Tout le bénéfice est versé au gérant en rémunération. Ses cotisations de travailleur non salarié sont calculées sur l'assiette unique 2026 (revenu abattu de 26 %). La rémunération est soumise à l'impôt sur le revenu après la déduction de 10 %.</p>
+        </div>
+        <div>
+          <h3>SASU</h3>
+          <p>Le simulateur cherche la meilleure répartition entre salaire et dividendes. Le salaire supporte les cotisations du régime général (sans assurance chômage). Le reste du bénéfice paie l'impôt sur les sociétés (15 % jusqu'à 42 500 €, 25 % au-delà), puis il est distribué en dividendes, taxés à 31,4 %.</p>
+        </div>
+      </div>
       <h3>Sources des taux</h3>
       <ul id="sources"></ul>
     </section>
@@ -133,6 +173,8 @@
       <p><a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le 18/12/2026</p>
     </div>
   </footer>
+
+  <a href="#resultats" class="barre-mobile" id="barre-mobile" hidden></a>
 
   <script type="module" src="/assets/js/app.js"></script>
 </body>
