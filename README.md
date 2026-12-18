@@ -9,3 +9,8 @@ Simulateur gratuit de revenu net pour freelances (micro-entreprise, EURL, SASU).
 - `tests/` : tests des calculs (`node --test`)
 
 Simulation indicative, ne remplace pas un expert-comptable.
+
+## Pages SEO « TJM X € en net »
+
+Les pages `tjm/` et `sitemap.xml` sont générées par `scripts/generer-pages-tjm.js` à partir du moteur de calcul.
+Après chaque mise à jour des taux, relancer : `node scripts/generer-pages-tjm.js` (et changer `DATE_MAJ` dans le script).
