@@ -190,7 +190,7 @@ ${lignes}
     <section class="carte texte-seo">
       <h2>Comment lire ce tableau</h2>
       <p>Le TJM (taux journalier moyen) est le prix d'une journée de travail facturée, hors taxes. Pour passer du TJM au revenu net, on multiplie par le nombre de jours facturés dans l'année, puis on retire les frais, les cotisations sociales et les impôts, qui dépendent du statut.</p>
-      <p>Pour choisir entre les statuts, consultez aussi nos <a href="/statuts/">comparatifs de statuts</a> et le <a href="/guides/seuils-cotisations-${ANNEE}/">guide des seuils et cotisations ${ANNEE}</a>.</p>
+      <p>Pour choisir entre les statuts, consultez aussi nos <a href="/statuts/">comparatifs de statuts</a> et le <a href="/guides/seuils-cotisations-${ANNEE}/">guide des seuils et cotisations ${ANNEE}</a>. Pour fixer votre tarif à partir du salaire que vous visez, lisez <a href="/guides/calculer-son-tjm/">comment calculer son TJM</a>.</p>
       <p>Chaque page détaille le calcul pour un TJM : répartition salaire et dividendes en SASU, plafond de la micro-entreprise, seuil de TVA, et revenu selon le nombre de jours facturés.</p>
       <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>
     </section>`;

@@ -32,7 +32,7 @@ const LIENS_NAV = [
   ["/", "Simulateur"],
   ["/tjm/", "TJM en net"],
   ["/statuts/", "Comparer les statuts"],
-  [`/guides/seuils-cotisations-${ANNEE}/`, `Seuils ${ANNEE}`],
+  ["/guides/", "Guides"],
 ];
 
 const estCourant = (chemin, url) => (url === "/" ? chemin === "/" : chemin.startsWith(url));
@@ -65,6 +65,7 @@ export const pied = `
         <li><a href="/">Simulateur</a></li>
         <li><a href="/tjm/">TJM en net</a></li>
         <li><a href="/statuts/">Comparer les statuts</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/guides/seuils-cotisations-${ANNEE}/">Seuils et cotisations ${ANNEE}</a></li>
         <li><a href="/mentions-legales.html">Mentions légales</a></li>
       </ul>
