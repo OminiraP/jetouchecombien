@@ -1,16 +1,8 @@
-// Génère les pages SEO « TJM X € en net » (dossier /tjm/) et le sitemap.xml.
-// Lancer depuis la racine du dépôt : node scripts/generer-pages-tjm.js
-// À relancer après chaque mise à jour des taux (taux-2026.js) ou du moteur.
-import { mkdirSync, writeFileSync, rmSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+// Pages SEO « TJM X € en net » (dossier /tjm/).
+// Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt } from "../assets/js/moteur.js";
 import { ANNEE, MICRO, IS } from "../assets/js/taux-2026.js";
-
-const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://jetouchecombien.fr";
-const DATE_MAJ = "2026-12-18";
-const DATE_MAJ_FR = "18/12/2026";
+import { page, filAriane, faqJsonLd, nb, mois, pct, DATE_MAJ_FR } from "./gabarit.js";
 
 export const PALIERS = [200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 1000, 1100, 1200, 1500];
 const JOURS_REF = 200;
@@ -21,65 +13,11 @@ const AVEC_ARTICLE = { micro: "la micro-entreprise", eurl: "l'EURL", sasu: "la S
 const NOMS_MAJ = { micro: "Micro-entreprise", eurl: "EURL", sasu: "SASU" };
 
 export const cheminPalier = (tjm) => `/tjm/${tjm}-euros-en-net/`;
-const nb = (n) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(n));
-const mois = (n) => fmt(n / 12);
-const pct = (x) => `${Math.round(x * 100)} %`;
 
 function simuler(tjm, jours, activite = "bnc") {
   const r = simulerTout({ ...BASE, activite, ca: tjm * jours });
   const ordre = ["micro", "eurl", "sasu"].filter((k) => r[k].eligible).sort((a, b) => r[b].net - r[a].net);
   return { ca: tjm * jours, r, meilleur: ordre[0], ordre };
-}
-
-const entete = `
-  <header class="entete">
-    <div class="conteneur">
-      <a class="logo" href="/">Je touche <strong>combien&nbsp;?</strong></a>
-      <span class="badge" title="Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr">Taux ${ANNEE} à jour</span>
-    </div>
-  </header>`;
-
-const pied = `
-  <footer class="pied">
-    <div class="conteneur">
-      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour ${ANNEE} et ne constituent pas un conseil fiscal, social ou juridique.</p>
-      <p><a href="/">Simulateur</a> · <a href="/tjm/">TJM en net</a> · <a href="/mentions-legales.html">Mentions légales</a> · Taux vérifiés le ${DATE_MAJ_FR}</p>
-    </div>
-  </footer>`;
-
-function page({ titre, description, chemin, jsonld, corps }) {
-  return `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${titre}</title>
-  <meta name="description" content="${description}">
-  <link rel="canonical" href="${SITE}${chemin}">
-  <meta property="og:title" content="${titre}">
-  <meta property="og:description" content="${description}">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="${SITE}${chemin}">
-  <meta property="og:locale" content="fr_FR">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>€</text></svg>">
-  <link rel="stylesheet" href="/assets/css/style.css">
-${jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n  </script>`).join("\n")}
-</head>
-<body>${entete}
-  <main class="conteneur page-seo">
-${corps}
-  </main>${pied}
-</body>
-</html>
-`;
-}
-
-function filAriane(items) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map(([nom, url], i) => ({ "@type": "ListItem", position: i + 1, name: nom, item: SITE + url })),
-  };
 }
 
 function pagePalier(tjm, i) {
@@ -148,11 +86,7 @@ function pagePalier(tjm, i) {
 
   const jsonld = [
     filAriane([["Accueil", "/"], ["TJM en net", "/tjm/"], [`TJM ${nb(tjm)} €`, chemin]]),
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-    },
+    faqJsonLd(faq),
   ];
 
   const navPaliers = PALIERS.map((p) => (p === tjm
@@ -206,6 +140,7 @@ ${lignesJours}
       <h3>TVA</h3>
       ${texteTVA}
       ${texteVoisins}
+      <p>Au-delà du revenu, chaque statut a ses propres règles (protection sociale, formalités, responsabilité). Pour choisir, lisez nos comparatifs <a href="/statuts/micro-entreprise-ou-eurl/">micro-entreprise ou EURL</a>, <a href="/statuts/micro-entreprise-ou-sasu/">micro-entreprise ou SASU</a> et <a href="/statuts/eurl-ou-sasu/">EURL ou SASU</a>.</p>
     </section>
 
     <section class="carte texte-seo">
@@ -257,6 +192,7 @@ ${lignes}
     <section class="carte texte-seo">
       <h2>Comment lire ce tableau</h2>
       <p>Le TJM (taux journalier moyen) est le prix d'une journée de travail facturée, hors taxes. Pour passer du TJM au revenu net, on multiplie par le nombre de jours facturés dans l'année, puis on retire les frais, les cotisations sociales et les impôts, qui dépendent du statut.</p>
+      <p>Pour choisir entre les statuts, consultez aussi nos <a href="/statuts/">comparatifs de statuts</a> et le <a href="/guides/seuils-cotisations-${ANNEE}/">guide des seuils et cotisations ${ANNEE}</a>.</p>
       <p>Chaque page détaille le calcul pour un TJM : répartition salaire et dividendes en SASU, plafond de la micro-entreprise, seuil de TVA, et revenu selon le nombre de jours facturés.</p>
       <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>
     </section>`;
@@ -269,21 +205,9 @@ ${lignes}
   });
 }
 
-function ecrire(chemin, contenu) {
-  const fichier = join(RACINE, chemin);
-  mkdirSync(dirname(fichier), { recursive: true });
-  writeFileSync(fichier, contenu);
+/** Écrit les pages /tjm/ et renvoie leurs chemins (pour le sitemap). */
+export function genererPagesTJM(ecrire) {
+  ecrire("tjm/index.html", pageIndex());
+  PALIERS.forEach((tjm, i) => ecrire(`${cheminPalier(tjm)}index.html`, pagePalier(tjm, i)));
+  return ["/tjm/", ...PALIERS.map(cheminPalier)];
 }
-
-rmSync(join(RACINE, "tjm"), { recursive: true, force: true });
-ecrire("tjm/index.html", pageIndex());
-PALIERS.forEach((tjm, i) => ecrire(`${cheminPalier(tjm)}index.html`, pagePalier(tjm, i)));
-
-const urls = ["/", "/tjm/", ...PALIERS.map(cheminPalier)];
-ecrire("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${DATE_MAJ}</lastmod></url>`).join("\n")}
-</urlset>
-`);
-
-console.log(`${PALIERS.length} pages TJM + index + sitemap (${urls.length} URL) générés.`);
