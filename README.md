@@ -21,6 +21,16 @@ Les pages suivantes et `sitemap.xml` sont générées à partir du moteur de cal
 
 Après chaque mise à jour des taux ou des partenaires, changer `DATE_MAJ` dans `scripts/gabarit.js` puis relancer : `node scripts/generer-site.js`.
 
+## Données structurées (JSON-LD)
+
+Chaque page contient des données structurées schema.org, générées par `scripts/gabarit.js` :
+
+- accueil : `Organization` + `WebSite` + `WebApplication` (fonction `jsonLdAccueil`, recopiée dans `index.html` par `node scripts/generer-site.js`) ;
+- guides et comparatifs : `Article` ; sommaires (`/guides/`, `/statuts/`, `/tjm/`) : `CollectionPage` ; pages TJM : `WebPage` (option `type` de `page()`) ;
+- partout : fil d'Ariane (`BreadcrumbList`) et, quand la page a une FAQ, `FAQPage`.
+
+Aucune donnée personnelle : l'éditeur est présenté sous le seul nom du site. Vérification : https://search.google.com/test/rich-results
+
 ## Liens affiliés
 
 Obligations (Code de la consommation, art. L121-1 et L111-7 ; consignes Google) :

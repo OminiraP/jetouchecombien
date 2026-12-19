@@ -198,6 +198,7 @@ ${lignes}
     titre: `TJM en net ${ANNEE} : tableau de ${PALIERS[0]} à ${nb(PALIERS.at(-1)).replace(/\u202f|\u00a0/g, " ")} € par jour (micro, EURL, SASU)`,
     description: `Combien touche un freelance par mois selon son TJM ? Tableau ${ANNEE} du revenu net après cotisations et impôt, en micro-entreprise, EURL et SASU, de ${PALIERS[0]} à ${nb(PALIERS.at(-1)).replace(/\u202f|\u00a0/g, " ")} € par jour.`,
     chemin: "/tjm/",
+    type: "CollectionPage",
     jsonld: [filAriane([["Accueil", "/"], ["TJM en net", "/tjm/"]])],
     corps,
   });

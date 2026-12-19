@@ -22,6 +22,8 @@ export const SCRIPT_STATS = `<script data-goatcounter="https://jetouchecombien1.
 // À changer à chaque mise à jour des taux.
 export const DATE_MAJ = "2026-12-18";
 export const DATE_MAJ_FR = "18/12/2026";
+// Date de première mise en ligne des pages (données structurées « datePublished »).
+export const DATE_PUBLICATION = "2026-12-18";
 
 export const nb = (n) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(n));
 export const mois = (n) => fmt(n / 12);
@@ -77,7 +79,93 @@ export const pied = `
     </div>
   </footer>`;
 
-export function page({ titre, description, chemin, jsonld, corps }) {
+// ——— Données structurées (JSON-LD, schema.org) ———
+// Aucune donnée personnelle : le site est présenté comme une « Organization » sous son seul nom.
+export const NOM_SITE = "Je touche combien ?";
+const DESCRIPTION_SITE = "Simulateur gratuit de revenu net pour freelances : micro-entreprise, EURL et SASU.";
+const ID_ORGANISATION = `${SITE}/#organisation`;
+const ID_SITE_WEB = `${SITE}/#site`;
+
+const organisation = () => ({
+  "@type": "Organization",
+  "@id": ID_ORGANISATION,
+  name: NOM_SITE,
+  url: `${SITE}/`,
+  logo: { "@type": "ImageObject", url: `${SITE}/assets/icone-512.png`, width: 512, height: 512 },
+});
+
+/** Données structurées de la page d'accueil : le site, son éditeur et le simulateur. */
+export function jsonLdAccueil() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organisation(),
+      {
+        "@type": "WebSite",
+        "@id": ID_SITE_WEB,
+        name: NOM_SITE,
+        alternateName: "jetouchecombien.fr",
+        url: `${SITE}/`,
+        description: DESCRIPTION_SITE,
+        inLanguage: "fr-FR",
+        publisher: { "@id": ID_ORGANISATION },
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${SITE}/#simulateur`,
+        name: `${NOM_SITE} Simulateur de revenu net freelance ${ANNEE}`,
+        url: `${SITE}/`,
+        description: `${DESCRIPTION_SITE} Calcul à partir du TJM ou du chiffre d'affaires, avec les taux ${ANNEE}. Simulation indicative, ne remplace pas un expert-comptable.`,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Tous (navigateur web)",
+        browserRequirements: "Nécessite JavaScript",
+        inLanguage: "fr-FR",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+        featureList: [
+          "Revenu net à partir du TJM ou du chiffre d'affaires",
+          "Comparaison micro-entreprise, EURL et SASU",
+          `Taux de cotisations et barème de l'impôt ${ANNEE}`,
+        ],
+        dateModified: DATE_MAJ,
+        isPartOf: { "@id": ID_SITE_WEB },
+        publisher: { "@id": ID_ORGANISATION },
+      },
+    ],
+  };
+}
+
+/**
+ * Nœud décrivant la page elle-même : « Article » pour les guides et comparatifs,
+ * « CollectionPage » pour les sommaires, « WebPage » sinon.
+ */
+function jsonLdPage({ type, titre, description, chemin }) {
+  const url = `${SITE}${chemin}`;
+  const base = {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#page`,
+    url,
+    name: titre,
+    description,
+    inLanguage: "fr-FR",
+    isPartOf: { "@type": "WebSite", "@id": ID_SITE_WEB, name: NOM_SITE, url: `${SITE}/` },
+    datePublished: DATE_PUBLICATION,
+    dateModified: DATE_MAJ,
+  };
+  if (type !== "Article") return base;
+  return {
+    ...base,
+    headline: titre.length > 110 ? `${titre.slice(0, 109).trimEnd()}…` : titre,
+    mainEntityOfPage: url,
+    image: `${SITE}/assets/icone-512.png`,
+    author: organisation(),
+    publisher: organisation(),
+  };
+}
+
+export function page({ titre, description, chemin, jsonld, corps, type = "WebPage" }) {
+  jsonld = [jsonLdPage({ type, titre, description, chemin }), ...jsonld];
   // Les polices du site n'ont pas l'espace fine insécable (U+202F) : on utilise l'espace insécable classique.
   return (`<!DOCTYPE html>
 <html lang="fr">

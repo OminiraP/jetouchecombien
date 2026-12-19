@@ -21,17 +21,64 @@
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v=f9617363">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Je touche combien ?",
-    "url": "https://jetouchecombien.fr/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Tous",
-    "inLanguage": "fr-FR",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-    "description": "Simulateur gratuit de revenu net pour freelances : micro-entreprise, EURL et SASU."
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://jetouchecombien.fr/#organisation",
+      "name": "Je touche combien ?",
+      "url": "https://jetouchecombien.fr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jetouchecombien.fr/assets/icone-512.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jetouchecombien.fr/#site",
+      "name": "Je touche combien ?",
+      "alternateName": "jetouchecombien.fr",
+      "url": "https://jetouchecombien.fr/",
+      "description": "Simulateur gratuit de revenu net pour freelances : micro-entreprise, EURL et SASU.",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://jetouchecombien.fr/#organisation"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://jetouchecombien.fr/#simulateur",
+      "name": "Je touche combien ? Simulateur de revenu net freelance 2026",
+      "url": "https://jetouchecombien.fr/",
+      "description": "Simulateur gratuit de revenu net pour freelances : micro-entreprise, EURL et SASU. Calcul à partir du TJM ou du chiffre d'affaires, avec les taux 2026. Simulation indicative, ne remplace pas un expert-comptable.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Tous (navigateur web)",
+      "browserRequirements": "Nécessite JavaScript",
+      "inLanguage": "fr-FR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "Revenu net à partir du TJM ou du chiffre d'affaires",
+        "Comparaison micro-entreprise, EURL et SASU",
+        "Taux de cotisations et barème de l'impôt 2026"
+      ],
+      "dateModified": "2026-12-18",
+      "isPartOf": {
+        "@id": "https://jetouchecombien.fr/#site"
+      },
+      "publisher": {
+        "@id": "https://jetouchecombien.fr/#organisation"
+      }
+    }
+  ]
+}
   </script>
   <script data-goatcounter="https://jetouchecombien1.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
