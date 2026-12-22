@@ -19,7 +19,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=f9617363">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9768d5ce">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,7 +69,7 @@
         "Comparaison micro-entreprise, EURL et SASU",
         "Taux de cotisations et barème de l'impôt 2026"
       ],
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-22",
       "isPartOf": {
         "@id": "https://jetouchecombien.fr/#site"
       },
@@ -201,7 +201,7 @@
         </fieldset>
         <div class="ticket-ombre">
           <article class="ticket vide" id="ticket">
-            <p>Saisissez votre TJM pour imprimer votre ticket.</p>
+            <!-- exemple:debut --><p>Exemple : avec un TJM de 450 € et 200 jours facturés, il reste environ 4 140 € net par mois en EURL et 4 118 € en SASU, après impôt.</p><!-- exemple:fin -->
             <p class="ticket-pied">Simulation indicative, ne remplace pas un expert-comptable.</p>
           </article>
         </div>
@@ -259,7 +259,7 @@
         </details>
         <div class="sources">
           <strong>Sources des taux</strong>
-          <ul id="sources"></ul>
+          <ul id="sources"><!-- sources:debut --><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F36232" rel="noopener" target="_blank">Taux micro-entrepreneur 2026 (service-public.fr)</a></li><li><a href="https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html" rel="noopener" target="_blank">Taux micro et CFP 2026 (urssaf.fr)</a></li><li><a href="https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-ac-plnr.html" rel="noopener" target="_blank">Cotisations des indépendants (urssaf.fr)</a></li><li><a href="https://www.cleiss.fr/docs/cotisations/france.html" rel="noopener" target="_blank">Taux du régime général au 1er janvier 2026 (cleiss.fr)</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/actualites/A18045" rel="noopener" target="_blank">Barème de l'impôt 2026 (service-public.fr)</a></li><li><a href="https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf" rel="noopener" target="_blank">Aide-mémoire IR 2026 (impots.gouv.fr)</a></li><!-- sources:fin --></ul>
         </div>
       </div>
     </section>
@@ -300,6 +300,6 @@
 
   <a href="#resultats" class="barre-mobile" id="barre-mobile" hidden></a>
 
-  <script type="module" src="/assets/js/app.js?v=f9617363"></script>
+  <script type="module" src="/assets/js/app.js?v=9768d5ce"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 // Pages SEO « TJM X € en net » (dossier /tjm/).
 // Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt } from "../assets/js/moteur.js";
-import { ANNEE, MICRO, IS } from "../assets/js/taux-2026.js";
-import { page, filAriane, faqJsonLd, nb, mois, pct, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
+import { ANNEE, MICRO, IS, PUMA } from "../assets/js/taux-2026.js";
+import { page, filAriane, faqJsonLd, nb, mois, pct, pct1, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
 
 export const PALIERS = [200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 1000, 1100, 1200, 1500];
 const JOURS_REF = 200;
@@ -51,6 +51,10 @@ function pagePalier(tjm, i) {
   const ecartEURL = r.eurl.net - s.net;
   const texteEURL = `<p>En EURL, tout le bénéfice (${fmt(ca - BASE.charges - BASE.fraisSociete)} après frais) est versé au gérant. Ses cotisations de travailleur non salarié s'élèvent à ${fmt(r.eurl.cotisations)}, puis ${fmt(r.eurl.impot)} d'impôt sur le revenu. Il vous reste <strong>${mois(r.eurl.net)} par mois</strong>, ${Math.abs(ecartEURL) / 12 < 30 ? "pratiquement autant qu'en SASU" : `soit ${fmt(Math.abs(ecartEURL) / 12)} ${ecartEURL >= 0 ? "de plus" : "de moins"} qu'en SASU chaque mois`}.</p>`;
 
+  const textePuma = s.risquePuma
+    ? `\n      <p>Attention : avec si peu de salaire, une cotisation maladie supplémentaire (taxe PUMa, jusqu'à ${pct1(PUMA.tauxMax)} d'une partie des dividendes) peut être due. Elle n'est pas comptée ici.</p>`
+    : "";
+
   const nomMeilleur = NOMS[meilleur];
   const second = ref.ordre[1];
   const ecart = r[meilleur].net - r[second].net;
@@ -58,8 +62,8 @@ function pagePalier(tjm, i) {
   const lignesStatuts = ["micro", "eurl", "sasu"].map((k) => {
     const x = r[k];
     const classe = k === meilleur ? ' class="meilleure-ligne"' : "";
-    const note = x.eligible ? "" : ' <span class="hors">(hors plafond)</span>';
-    return `          <tr${classe}><th scope="row">${NOMS_MAJ[k]}${note}</th><td>${fmt(x.netAvantImpot)}</td><td>${fmt(x.net)}</td><td><strong>${mois(x.net)}</strong></td></tr>`;
+    if (!x.eligible) return `          <tr><th scope="row">${NOMS_MAJ[k]}</th><td colspan="3"><span class="hors">hors plafond (${fmt(plafond)} maximum)</span></td></tr>`;
+    return `          <tr${classe}><th scope="row">${NOMS_MAJ[k]}</th><td>${fmt(x.netAvantImpot)}</td><td>${fmt(x.net)}</td><td><strong>${mois(x.net)}</strong></td></tr>`;
   }).join("\n");
 
   const lignesJours = JOURS_VARIANTES.map((j) => {
@@ -135,7 +139,7 @@ ${lignesJours}
       <h3>EURL à l'impôt sur les sociétés</h3>
       ${texteEURL}
       <h3>SASU</h3>
-      ${texteSASU}
+      ${texteSASU}${textePuma}
       <h3>TVA</h3>
       ${texteTVA}
       ${texteVoisins}

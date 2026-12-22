@@ -427,7 +427,7 @@ function pageGuide() {
   const lignesTNS = [
     ["Maladie-maternité", `De 0 % à ${pct1(TNS.maladie.at(-1)[1])} selon le revenu (taux progressif)`],
     ["Indemnités journalières", `${pct1(TNS.indemnitesJournalieres.taux)}`],
-    ["Retraite de base", `${pct1(TNS.retraiteBase.tauxPlafonne)} jusqu'au PASS, plus ${pct1(TNS.retraiteBase.tauxDeplafonne)} sur la totalité`],
+    ["Retraite de base", `${pct1(TNS.retraiteBase.tauxPlafonne + TNS.retraiteBase.tauxDeplafonne)} jusqu'au PASS, puis ${pct1(TNS.retraiteBase.tauxDeplafonne)} au-delà`],
     ["Retraite complémentaire", `${pct1(TNS.retraiteComplementaire.t1)} jusqu'au PASS, ${pct1(TNS.retraiteComplementaire.t2)} jusqu'à 4 PASS`],
     ["Invalidité-décès", `${pct1(TNS.invaliditeDeces.taux)} jusqu'au PASS`],
     ["Allocations familiales", `De 0 % à ${pct1(TNS.allocationsFamiliales.taux)} (à partir de 110 % du PASS)`],

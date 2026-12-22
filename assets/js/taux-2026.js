@@ -30,7 +30,8 @@ export const TNS = {
   ],
   maladieAuDela3PASS: 0.065,
   indemnitesJournalieres: { taux: 0.005, plafond: 5 * PASS, assietteMin: 0.4 * PASS },
-  retraiteBase: { tauxPlafonne: 0.1787, tauxDeplafonne: 0.0072, assietteMin: 0.115 * PASS },
+  // Retraite de base : 17,87 % jusqu'au PASS (17,15 % plafonné + 0,72 % déplafonné), puis 0,72 % seulement au-delà
+  retraiteBase: { tauxPlafonne: 0.1715, tauxDeplafonne: 0.0072, assietteMin: 0.115 * PASS },
   retraiteComplementaire: { t1: 0.081, t2: 0.091, plafondT2: 4 * PASS },
   invaliditeDeces: { taux: 0.013, assietteMin: 0.115 * PASS },
   allocationsFamiliales: { debut: 1.1, fin: 1.4, taux: 0.031 },
@@ -64,6 +65,10 @@ export const SALARIE = {
   csgNonDeductible: 0.024,
   crds: 0.005,
 };
+
+// Cotisation subsidiaire maladie (« taxe PUMa ») : possible si les revenus d'activité sont faibles
+// et les revenus du capital élevés. Elle n'est pas calculée, seulement signalée.
+export const PUMA = { seuilActivite: 0.2 * PASS, seuilCapital: 0.5 * PASS, tauxMax: 0.065 };
 
 export const IS = { tauxReduit: 0.15, seuilTauxReduit: 42500, tauxNormal: 0.25 };
 
