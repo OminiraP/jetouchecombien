@@ -22,6 +22,8 @@ export const SCRIPT_STATS = `<script data-goatcounter="https://jetouchecombien1.
 // À changer à chaque mise à jour des taux.
 export const DATE_MAJ = "2026-12-18";
 export const DATE_MAJ_FR = "18/12/2026";
+// Dernière modification des pages (sitemap et données structurées), même sans nouvelle vérification des taux.
+export const DATE_MODIFICATION = "2026-12-22";
 // Date de première mise en ligne des pages (données structurées « datePublished »).
 export const DATE_PUBLICATION = "2026-12-18";
 
@@ -127,7 +129,7 @@ export function jsonLdAccueil() {
           "Comparaison micro-entreprise, EURL et SASU",
           `Taux de cotisations et barème de l'impôt ${ANNEE}`,
         ],
-        dateModified: DATE_MAJ,
+        dateModified: DATE_MODIFICATION,
         isPartOf: { "@id": ID_SITE_WEB },
         publisher: { "@id": ID_ORGANISATION },
       },
@@ -151,7 +153,7 @@ function jsonLdPage({ type, titre, description, chemin }) {
     inLanguage: "fr-FR",
     isPartOf: { "@type": "WebSite", "@id": ID_SITE_WEB, name: NOM_SITE, url: `${SITE}/` },
     datePublished: DATE_PUBLICATION,
-    dateModified: DATE_MAJ,
+    dateModified: DATE_MODIFICATION,
   };
   if (type !== "Article") return base;
   return {

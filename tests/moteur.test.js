@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   impotRevenu, simulerMicro, remunerationTNS, cotisationsSalaire, brutDepuisCout,
-  impotSocietes, simulerSASU, simulerTout, caDepuisTJM,
+  impotSocietes, cotisationsTNS, simulerSASU, simulerTout, caDepuisTJM,
 } from "../assets/js/moteur.js";
 
 const seul = { parts: 1, couple: false, autresRevenus: 0 };
@@ -42,10 +42,22 @@ test("micro : alerte au-delà du plafond de CA", () => {
   assert.ok(r.alertes.some((a) => a.includes("plafond")));
 });
 
-test("TNS : enveloppe 60 000 € → net autour de 40 400 €", () => {
+test("TNS : enveloppe 60 000 € → net autour de 40 750 €", () => {
   const r = remunerationTNS(60000);
   assert.equal(r.assiette, 44400);
-  proche(r.net, 40429);
+  proche(r.net, 40748);
+});
+
+test("TNS : retraite de base 17,87 % jusqu'au PASS, 0,72 % sur la seule part au-delà", () => {
+  const PASS = 48060;
+  proche(cotisationsTNS(40000).retraiteBase, 40000 * 0.1787, 0.01);
+  proche(cotisationsTNS(100000).retraiteBase, PASS * 0.1787 + (100000 - PASS) * 0.0072, 0.01);
+});
+
+test("SASU : alerte PUMa si salaire faible et dividendes élevés", () => {
+  const alerte = (tjm) => simulerSASU({ ca: tjm * 200, charges: 1500, fraisSociete: 2000 }, seul).alertes.some((a) => a.includes("PUMa"));
+  assert.equal(alerte(200), true);
+  assert.equal(alerte(300), false);
 });
 
 test("TNS : le net augmente toujours avec l'enveloppe", () => {

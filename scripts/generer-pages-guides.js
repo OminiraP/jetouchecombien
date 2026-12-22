@@ -357,13 +357,16 @@ function pageTJM() {
   const cible = 3000;
   const tMicro = tjmPourNet(cible, "micro", JOURS);
   const tMicro180 = tjmPourNet(cible, "micro", 180);
-  const joursOuvres = 218; // jours travaillés d'un salarié au forfait jours, référence courante
+  // 2026 : 365 jours - 104 jours de week-end - 9 jours fériés en semaine. À recalculer chaque année.
+  const joursOuvres = 252;
+  const congesSalarie = 25;
+  const joursSalarie = joursOuvres - congesSalarie;
 
   const faq = [
     ["Comment calculer son TJM ?",
       `Partez du revenu net que vous voulez par mois, ajoutez vos frais, vos cotisations et vos impôts pour obtenir le chiffre d'affaires annuel nécessaire, puis divisez par le nombre de jours que vous facturerez réellement dans l'année (souvent 180 à 200, pas ${joursOuvres}). Par exemple, pour ${nb(cible)} € net par mois en micro-entreprise sur ${JOURS} jours, il faut facturer environ ${nb(tMicro)} € par jour.`],
     ["Combien de jours facture un freelance par an ?",
-      `Une année compte environ ${joursOuvres} jours travaillés pour un salarié. Un freelance doit en retirer ses congés, la prospection, l'administratif, la formation et les périodes sans mission : 180 à 200 jours facturés est une hypothèse raisonnable, moins la première année.`],
+      `Un salarié à temps plein travaille environ ${joursSalarie} jours en ${ANNEE}, congés déduits. Un freelance doit encore en retirer la prospection, l'administratif, la formation et les périodes sans mission : 180 à 200 jours facturés est une hypothèse raisonnable, moins la première année.`],
     ["Quel TJM pour remplacer un salaire ?",
       `Une règle souvent citée consiste à diviser le salaire brut annuel par 100 à 120 pour obtenir un TJM équivalent. Elle donne un ordre de grandeur, mais elle dépend beaucoup du statut et du nombre de jours facturés : mieux vaut partir du net visé, comme dans le tableau de cette page.`],
     ["Faut-il facturer la TVA en plus du TJM ?",
@@ -394,7 +397,7 @@ ${lignes}
     <section class="carte texte-seo">
       <h2>La méthode en trois étapes</h2>
       <ol>
-        <li><strong>Fixez le nombre de jours facturés.</strong> Une année compte environ ${joursOuvres} jours ouvrés. Retirez vos congés, la prospection, l'administratif, la formation et les temps morts entre deux missions : la plupart des freelances facturent entre 180 et 200 jours. La première année, comptez plutôt moins.</li>
+        <li><strong>Fixez le nombre de jours facturés.</strong> L'année ${ANNEE} compte ${joursOuvres} jours ouvrés. Retirez vos congés (${congesSalarie} jours pour un salarié), la prospection, l'administratif, la formation et les temps morts entre deux missions : la plupart des freelances facturent entre 180 et 200 jours. La première année, comptez plutôt moins.</li>
         <li><strong>Calculez le chiffre d'affaires nécessaire.</strong> Au net mensuel visé, ajoutez vos frais professionnels (matériel, logiciels, assurance, comptable), vos cotisations sociales et votre impôt. En micro-entreprise, les cotisations représentent ${pct1(MICRO.activites.bnc.cotis + MICRO.activites.bnc.cfp)} du chiffre d'affaires en profession libérale.</li>
         <li><strong>Divisez par le nombre de jours.</strong> Le résultat est votre TJM minimum. Comparez-le ensuite aux tarifs pratiqués dans votre métier et ajustez.</li>
       </ol>

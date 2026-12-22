@@ -1,6 +1,6 @@
 // Moteur de calcul du simulateur jetouchecombien.fr
 // Simulation indicative : ne remplace pas un expert-comptable.
-import { PASS, MICRO, TNS, SALARIE, IS, DIVIDENDES, IR } from "./taux-2026.js";
+import { PASS, MICRO, TNS, SALARIE, IS, DIVIDENDES, IR, PUMA } from "./taux-2026.js";
 
 const clamp = (x, min, max) => Math.min(Math.max(x, min), max);
 const pos = (x) => Math.max(0, x);
@@ -238,6 +238,8 @@ export function simulerSASU({ ca, charges = 0, fraisSociete = 0, strategie = "op
   }
   const alertes = [];
   if (r.salaire.brut === 0) alertes.push("Sans salaire, le président ne cotise pas pour sa retraite ni sa protection sociale.");
+  const risquePuma = r.salaire.brut < PUMA.seuilActivite && r.dividendes > PUMA.seuilCapital;
+  if (risquePuma) alertes.push("Avec si peu de salaire, une cotisation maladie supplémentaire (taxe PUMa, jusqu'à 6,5 % d'une partie des dividendes) peut être due. Elle n'est pas comptée ici.");
   return {
     statut: "sasu",
     eligible: true,
@@ -252,6 +254,7 @@ export function simulerSASU({ ca, charges = 0, fraisSociete = 0, strategie = "op
     remuneration: r.salaire.net,
     salaireBrut: r.salaire.brut,
     dividendes: r.dividendes,
+    risquePuma,
     detail: [
       ["Frais de gestion de la société", fraisSociete],
       ["Salaire brut du président", r.salaire.brut],
