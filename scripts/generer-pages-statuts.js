@@ -272,6 +272,27 @@ function pageEurlSasu(c) {
     `Entre les deux, les résultats sont proches : à 120 000 € de CA, ${mois(r120.eurl.net)} par mois en EURL contre ${mois(r120.sasu.net)} en SASU.`,
     "La SASU protège mieux (régime général) mais seulement sur le salaire versé ; l'EURL coûte moins cher en cotisations et ouvre des droits sur toute la rémunération.",
   ];
+  // Lecture « freelance » : revenu net mensuel par TJM, sur 200 jours facturés (hypothèse des pages TJM).
+  const JOURS_FREELANCE = 200;
+  const lignesFreelance = [300, 400, 500, 600, 700, 800, 900, 1000].map((tjm) => {
+    const r = simuler(tjm * JOURS_FREELANCE);
+    const ecart = (r.sasu.net - r.eurl.net) / 12;
+    const gagnant = Math.abs(ecart) < 30 ? "Égalité" : ecart > 0 ? "SASU" : "EURL";
+    return { tjm, r, ecart, gagnant };
+  });
+  const tjmBascule = lignesFreelance.find((l) => l.gagnant === "SASU")?.tjm;
+  const freelanceResume = tjmBascule
+    ? `l'EURL laisse autant ou plus de revenu net jusqu'à un TJM d'environ ${nb(lignesFreelance[lignesFreelance.findIndex((l) => l.tjm === tjmBascule) - 1]?.tjm ?? tjmBascule)} €, et la SASU prend l'avantage à partir d'environ ${nb(tjmBascule)} € par jour`
+    : `l'EURL laisse au moins autant de revenu net que la SASU pour tous les TJM de ${nb(lignesFreelance[0].tjm)} à ${nb(lignesFreelance.at(-1).tjm)} €`;
+  const tableauFreelance = `      <div class="tableau-defilant">
+      <table class="tableau">
+        <thead><tr><th scope="col">TJM</th><th scope="col">EURL (net/mois)</th><th scope="col">SASU (net/mois)</th><th scope="col">Avantage</th></tr></thead>
+        <tbody>
+${lignesFreelance.map((l) => `          <tr><th scope="row"><a href="${cheminPalier(l.tjm)}">${nb(l.tjm)}&nbsp;€</a></th><td data-label="EURL">${mois(l.r.eurl.net)}</td><td data-label="SASU">${mois(l.r.sasu.net)}</td><td data-label="Avantage">${l.gagnant}</td></tr>`).join("\n")}
+        </tbody>
+      </table>
+      </div>`;
+
   const faq = [
     ["EURL ou SASU : quel statut rapporte le plus ?",
       `Dans notre simulation, l'EURL laisse un peu plus de revenu net aux chiffres d'affaires modestes, et la SASU devient plus intéressante aux chiffres d'affaires élevés${bascule ? ` (au-delà d'environ ${fmt(bascule)})` : ""}, grâce aux dividendes. Entre les deux, l'écart est faible.`],
@@ -279,6 +300,8 @@ function pageEurlSasu(c) {
       `En SASU, les dividendes ne supportent que le prélèvement forfaitaire de ${pct1(PFU)} (12,8 % d'impôt et 18,6 % de prélèvements sociaux). En EURL, la part des dividendes qui dépasse 10 % du capital social est soumise aux cotisations sociales des indépendants, comme une rémunération.`],
     ["Quel statut offre la meilleure protection sociale ?",
       "Le président de SASU relève du régime général (comme un salarié, sans chômage) : meilleure retraite complémentaire et prévoyance, mais uniquement sur le salaire versé. Le gérant d'EURL relève de la sécurité sociale des indépendants, avec des droits calculés sur toute sa rémunération et des cotisations minimales même sans revenu."],
+    ["SASU ou EURL pour un freelance : que choisir selon son TJM ?",
+      `Sur 200 jours facturés par an, ${freelanceResume}. Le choix dépend donc surtout de votre TJM, de votre besoin de protection sociale et de votre envie de vous verser des dividendes.`],
     ["Peut-on passer d'une EURL à une SASU ?",
       "Oui, en transformant la société (changement de forme juridique) : nouveaux statuts, décision de l'associé unique, annonce légale et formalités au greffe. Le coût et les conséquences fiscales sont à vérifier avec un expert-comptable."],
   ];
@@ -301,6 +324,14 @@ ${enBref.map((t) => `        <li>${t}</li>`).join("\n")}
       <h2>Revenu net mensuel selon le chiffre d'affaires</h2>
 ${tableauCA("eurl", "sasu")}
       <p class="note">EURL à l'impôt sur les sociétés, tout le bénéfice versé en rémunération au gérant. SASU : meilleure répartition entre salaire et dividendes trouvée par le simulateur.</p>
+    </section>
+
+    <section class="carte">
+      <h2>SASU ou EURL pour un freelance : la réponse selon votre TJM</h2>
+      <p>Un freelance raisonne en tarif journalier plutôt qu'en chiffre d'affaires. Sur ${JOURS_FREELANCE} jours facturés par an, ${freelanceResume}.</p>
+${tableauFreelance}
+      <p class="note">« Égalité » : moins de 30 € d'écart par mois. Mêmes hypothèses que le tableau précédent ; cliquez sur un TJM pour le détail, ou faites varier le nombre de jours dans le simulateur.</p>
+      <p>Trois questions à se poser en plus du chiffre : avez-vous des droits au chômage à préserver au démarrage (souvent plus simple en SASU sans salaire) ? Voulez-vous cotiser sur toute votre rémunération pour la retraite (EURL) ? Comptez-vous laisser de la trésorerie dans la société ou vous verser des dividendes (avantage SASU) ?</p>
     </section>
 
     <section class="carte">
