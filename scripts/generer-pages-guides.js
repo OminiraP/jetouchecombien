@@ -16,12 +16,14 @@ export const GUIDES = {
   acre: `/guides/acre-${ANNEE}/`,
   societe: "/guides/passer-de-micro-entreprise-a-societe/",
   tjm: "/guides/calculer-son-tjm/",
+  cipav: `/guides/cipav-${ANNEE}/`,
 };
 
 const LISTE = [
   [GUIDES.tjm, "Calculer son TJM", "le tarif journalier à demander pour toucher le salaire que vous visez."],
   [GUIDES.acre, `ACRE ${ANNEE}`, "qui y a encore droit, ce que l'aide fait gagner et comment la demander à temps."],
   [GUIDES.societe, "Passer de micro-entreprise à société", "quand franchir le pas, et les étapes pour passer en EURL ou en SASU."],
+  [GUIDES.cipav, `Cipav ${ANNEE}`, "les professions concernées et ce que l'on cotise en micro-entreprise par rapport à la SSI."],
   [GUIDES.seuils, `Seuils et cotisations ${ANNEE}`, "plafonds de la micro, franchise de TVA, taux de cotisations et barème de l'impôt."],
 ];
 
@@ -432,9 +434,106 @@ ${avertissementFin(`${HYP_STD}`)}
   };
 }
 
+// ---------- Cipav ----------
+
+function pageCipav() {
+  const chemin = GUIDES.cipav;
+  const acts = MICRO.activites;
+  const cipav = acts.cipav;
+  const ssi = acts.bnc;
+  const ca = 60000;
+  const rCipav = simuler(ca, { activite: "cipav" }).micro;
+  const rSsi = simuler(ca).micro;
+  const ecart = rSsi.cotisations - rCipav.cotisations;
+  const lienSimu = `/?ca=${ca}&amp;activite=cipav`;
+
+  const faq = [
+    ["Qui dépend de la Cipav ?",
+      "Une vingtaine de professions libérales réglementées : architectes, architectes d'intérieur, économistes de la construction, maîtres d'œuvre, géomètres-experts, ingénieurs-conseils, experts devant les tribunaux, experts automobile, psychologues, psychothérapeutes, psychomotriciens, ergothérapeutes, ostéopathes, chiropracteurs, diététiciens, guides conférenciers, moniteurs de ski, guides de haute montagne, accompagnateurs de moyenne montagne, certains artistes et les mandataires judiciaires à la protection des majeurs. Les autres libéraux (consultants, développeurs, formateurs, graphistes…) relèvent de la Sécurité sociale des indépendants (SSI)."],
+    ["Un consultant ou un développeur freelance peut-il être à la Cipav ?",
+      "Plus pour une nouvelle activité : depuis 2019, les professions libérales non réglementées sont affiliées à la SSI. Seuls ceux déjà inscrits à la Cipav avant cette réforme ont pu y rester."],
+    [`Quel est le taux de cotisations Cipav en micro-entreprise en ${ANNEE} ?`,
+      `${pct1(cipav.cotis)} du chiffre d'affaires encaissé, plus ${pct1(cipav.cfp)} de contribution à la formation professionnelle. Avec le versement libératoire de l'impôt, il faut ajouter ${pct1(cipav.vl)}. Pour comparaison, une profession libérale non réglementée (SSI) paie ${pct1(ssi.cotis)}.`],
+    ["Où déclarer son chiffre d'affaires quand on est à la Cipav ?",
+      "Comme tous les micro-entrepreneurs, sur autoentrepreneur.urssaf.fr, chaque mois ou chaque trimestre. L'Urssaf encaisse les cotisations et reverse la part retraite à la Cipav, qui gère vos droits à la retraite."],
+    ["Et si j'exerce en EURL ou en SASU ?",
+      "Le gérant majoritaire d'EURL qui exerce une profession relevant de la Cipav cotise à la Cipav pour sa retraite, avec un barème différent de celui de la SSI. En SASU, le président est assimilé salarié : il cotise au régime général, pas à la Cipav."],
+  ];
+
+  const corps = `${ariane(`Cipav ${ANNEE}`)}
+    <section class="intro">
+      <h1>Cipav ${ANNEE} : qui est concerné et combien on cotise</h1>
+      <p class="chapo">La Cipav est la caisse de retraite d'une vingtaine de professions libérales réglementées. En micro-entreprise, elle coûte ${pct1(cipav.cotis)} du chiffre d'affaires en ${ANNEE}, contre ${pct1(ssi.cotis)} pour les autres libéraux.</p>
+${avertissementHaut}
+    </section>
+
+    <section class="carte">
+      <h2>Micro-entreprise : Cipav ou SSI, les taux ${ANNEE}</h2>
+      <div class="tableau-defilant">
+      <table class="tableau">
+        <thead><tr><th scope="col">Taux en % du chiffre d'affaires</th><th scope="col">Cipav</th><th scope="col">SSI (libéral non réglementé)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cotisations sociales</th><td data-label="Cipav">${pct1(cipav.cotis)}</td><td data-label="SSI">${pct1(ssi.cotis)}</td></tr>
+          <tr><th scope="row">Formation professionnelle</th><td data-label="Cipav">${pct1(cipav.cfp)}</td><td data-label="SSI">${pct1(ssi.cfp)}</td></tr>
+          <tr><th scope="row">Versement libératoire (option)</th><td data-label="Cipav">${pct1(cipav.vl)}</td><td data-label="SSI">${pct1(ssi.vl)}</td></tr>
+          <tr><th scope="row">Plafond de chiffre d'affaires</th><td data-label="Cipav">${fmt(cipav.plafondCA)}</td><td data-label="SSI">${fmt(ssi.plafondCA)}</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Le versement libératoire remplace l'impôt sur le revenu calculé au barème ; il n'est possible que si le revenu fiscal de référence du foyer ne dépasse pas un plafond.</p>
+    </section>
+
+    <section class="carte texte-seo">
+      <h2>Les professions qui relèvent de la Cipav</h2>
+      <p>La liste est fixée par les statuts de la caisse. Elle comprend :</p>
+      <ul>
+        <li><strong>bâtiment et cadre de vie</strong> : architectes, architectes d'intérieur, économistes de la construction, maîtres d'œuvre ;</li>
+        <li><strong>expertise</strong> : géomètres-experts, ingénieurs-conseils, experts devant les tribunaux, experts automobile ;</li>
+        <li><strong>santé et accompagnement</strong> : psychologues, psychothérapeutes, psychomotriciens, ergothérapeutes, ostéopathes, chiropracteurs, diététiciens ;</li>
+        <li><strong>tourisme et montagne</strong> : guides conférenciers, moniteurs de ski, guides de haute montagne, accompagnateurs de moyenne montagne ;</li>
+        <li><strong>autres</strong> : certains artistes (ceux qui ne relèvent pas du régime des artistes-auteurs) et les mandataires judiciaires à la protection des majeurs.</li>
+      </ul>
+      <p>Si votre métier n'y figure pas (consultant, développeur, formateur, graphiste, coach…), vous êtes à la SSI : choisissez « Profession libérale non réglementée » dans le simulateur. Un doute sur votre caisse ? Elle est indiquée dans les courriers d'affiliation reçus après la création, et l'Urssaf peut vous la confirmer.</p>
+    </section>
+
+    <section class="carte texte-seo">
+      <h2>Ce que la Cipav change sur votre revenu : un exemple</h2>
+      <p>Un architecte d'intérieur en micro-entreprise encaisse ${fmt(ca)} sur l'année. À la Cipav, il paie environ <strong>${fmt(rCipav.cotisations)}</strong> de cotisations et de formation professionnelle. Un consultant à la SSI, avec le même chiffre d'affaires, en paierait ${fmt(rSsi.cotisations)} : ${fmt(ecart)} de plus par an.</p>
+      <p>Après impôt et ${nb(BASE.charges)} € de frais, il reste à l'architecte d'intérieur environ <strong>${mois(rCipav.net)}</strong> par mois, contre ${mois(rSsi.net)} pour le consultant. L'impôt est le même : l'abattement de 34 % s'applique dans les deux cas.</p>
+      <p>Un taux plus bas ne veut pas dire « meilleur » : il ne finance pas les mêmes droits. La Cipav verse sa propre retraite complémentaire, calculée en points, et ses indemnités en cas d'invalidité ou de décès diffèrent de celles de la SSI.</p>
+      <p><a class="bouton" href="${lienSimu}">Simuler mon revenu net (Cipav)</a></p>
+    </section>
+
+${blocAffiliation("banque-pro")}
+
+${blocFaq(faq)}
+
+    <section class="carte texte-seo">
+${blocSources([
+    ["Statuts de la Cipav, article 1 : professions affiliées (lacipav.fr)", "https://www.lacipav.fr/sites/default/files/2026-06/StatutsCipav_%20de%202026.pdf"],
+    ["Cotisations sociales du micro-entrepreneur (service-public.fr)", "https://entreprendre.service-public.gouv.fr/vosdroits/F36232"],
+    ["Taux de cotisations des professions libérales relevant de la Cipav (urssaf.fr)", "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-plr-cipav.html"],
+  ])}
+      <h2>Autres guides</h2>
+${liensGuides(chemin)}
+${avertissementFin(`Exemple : célibataire sans autre revenu, ${nb(BASE.charges)} € de frais par an, sans ACRE ni versement libératoire. `)}
+    </section>`;
+  return {
+    chemin,
+    html: page({
+      titre: texteBrut(`Cipav ${ANNEE} : professions concernées et taux en micro-entreprise`),
+      description: texteBrut(`Cipav ${ANNEE} : la liste des professions affiliées, le taux de ${pct1(cipav.cotis)} en micro-entreprise comparé aux ${pct1(ssi.cotis)} de la SSI, et un exemple chiffré.`),
+      chemin,
+      type: "Article",
+      jsonld: [filAriane([["Accueil", "/"], ["Guides", GUIDES.sommaire], [`Cipav ${ANNEE}`, chemin]]), faqJsonLd(faq)],
+      corps,
+    }),
+  };
+}
+
 /** Écrit les guides et renvoie leurs chemins (pour le sitemap). */
 export function genererPagesGuides(ecrire) {
-  const pages = [pageSommaire(), pageTJM(), pageAcre(), pageSociete()];
+  const pages = [pageSommaire(), pageTJM(), pageAcre(), pageSociete(), pageCipav()];
   for (const p of pages) ecrire(`${p.chemin.slice(1)}index.html`, p.html);
   return pages.map((p) => p.chemin);
 }
