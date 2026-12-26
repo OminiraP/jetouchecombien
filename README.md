@@ -15,6 +15,7 @@ Simulation indicative, ne remplace pas un expert-comptable.
 Les pages suivantes et `sitemap.xml` sont générées à partir du moteur de calcul :
 
 - `tjm/` : pages « TJM X € en net » (`scripts/generer-pages-tjm.js`)
+- `scripts/contenus-tjm.js` : le sujet propre à chaque page TJM (semaine de quatre jours, couple, enfants…). La génération s'arrête si un texte ne correspond plus aux calculs après une mise à jour des taux : réécrire alors ce texte
 - `statuts/` : comparatifs micro / EURL / SASU, et `guides/` : seuils et cotisations (`scripts/generer-pages-statuts.js`)
 - `scripts/gabarit.js` : en-tête, pied de page et date de mise à jour (`DATE_MAJ`)
 - `scripts/partenaires.js` : liens d'affiliation (vides par défaut ; rien ne s'affiche tant qu'aucun lien n'est renseigné)

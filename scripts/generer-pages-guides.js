@@ -202,7 +202,7 @@ ${avertissementFin("Exemple en profession libérale non réglementée, hors form
     chemin,
     html: page({
       titre: texteBrut(`ACRE ${ANNEE} : conditions, taux (25 %) et demande en 60 jours`),
-      description: texteBrut(`ACRE ${ANNEE} : qui y a encore droit, taux de cotisations réduits en micro-entreprise (${pct1(acts.bnc.cotis * TAUX_ACRE)} en BNC), exonération en EURL et SASU, et comment la demander dans les 60 jours.`),
+      description: texteBrut(`Qui a encore droit à l'ACRE en ${ANNEE} ? Taux réduit en micro-entreprise (${pct1(acts.bnc.cotis * TAUX_ACRE)} en BNC), aide en EURL et SASU, et demande sous 60 jours.`),
       chemin,
       type: "Article",
       jsonld: [filAriane([["Accueil", "/"], ["Guides", GUIDES.sommaire], [`ACRE ${ANNEE}`, chemin]]), faqJsonLd(faq)],
@@ -316,8 +316,8 @@ ${avertissementFin(`${HYP_STD}EURL à l'impôt sur les sociétés avec toute la 
   return {
     chemin,
     html: page({
-      titre: texteBrut(`Passer de micro-entreprise à société (EURL, SASU) en ${ANNEE} : quand et comment`),
-      description: texteBrut(`Quand quitter la micro-entreprise pour une EURL ou une SASU ? Seuils de chiffre d'affaires et de frais ${ANNEE}, comparaison du net, étapes et coût du passage en société.`),
+      titre: texteBrut(`Passer de micro-entreprise à société : quand et comment`),
+      description: texteBrut(`Quand quitter la micro-entreprise pour une EURL ou une SASU ? Seuils ${ANNEE}, revenu net comparé, étapes et coût du passage en société.`),
       chemin,
       type: "Article",
       jsonld: [filAriane([["Accueil", "/"], ["Guides", GUIDES.sommaire], ["Passer de micro-entreprise à société", chemin]]), faqJsonLd(faq)],
@@ -422,8 +422,8 @@ ${avertissementFin(`${HYP_STD}`)}
   return {
     chemin,
     html: page({
-      titre: texteBrut(`Calculer son TJM en ${ANNEE} : quel tarif journalier pour quel salaire net ?`),
-      description: texteBrut(`Calcul du TJM freelance ${ANNEE} : le tarif journalier à facturer pour toucher de ${nb(NETS[0])} à ${nb(NETS.at(-1))} € net par mois, en micro-entreprise, EURL ou SASU, et la méthode pas à pas.`),
+      titre: texteBrut(`Calculer son TJM : quel tarif pour quel net en ${ANNEE} ?`),
+      description: texteBrut(`Pour toucher ${nb(cible)} € net par mois, facturez environ ${nb(tMicro)} € par jour en micro. Tableau par statut, de ${nb(NETS[0])} à ${nb(NETS.at(-1))} € net, et méthode en 3 étapes.`),
       chemin,
       type: "Article",
       jsonld: [filAriane([["Accueil", "/"], ["Guides", GUIDES.sommaire], ["Calculer son TJM", chemin]]), faqJsonLd(faq)],

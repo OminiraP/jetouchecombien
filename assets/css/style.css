@@ -451,3 +451,6 @@ input[type="range"] { width: 100%; margin: 12px 0 0; accent-color: var(--vert); 
   .atelier { display: block; }
   .ticket-ombre { filter: none; }
 }
+
+/* Texte juste après un tableau (sujets des pages TJM) */
+.texte-seo .tableau-defilant + p { margin-top: 18px; }

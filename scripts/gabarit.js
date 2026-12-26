@@ -23,7 +23,7 @@ export const SCRIPT_STATS = `<script data-goatcounter="https://jetouchecombien1.
 export const DATE_MAJ = "2026-12-18";
 export const DATE_MAJ_FR = "18/12/2026";
 // Dernière modification des pages (sitemap et données structurées), même sans nouvelle vérification des taux.
-export const DATE_MODIFICATION = "2026-12-22";
+export const DATE_MODIFICATION = "2026-12-26";
 // Date de première mise en ligne des pages (données structurées « datePublished »).
 export const DATE_PUBLICATION = "2026-12-18";
 
