@@ -2,7 +2,8 @@
 // Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt } from "../assets/js/moteur.js";
 import { ANNEE, MICRO, IS, PUMA } from "../assets/js/taux-2026.js";
-import { page, filAriane, faqJsonLd, nb, mois, pct, pct1, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
+import { SUJETS } from "./contenus-tjm.js";
+import { page, filAriane, faqJsonLd, nb, mois, pct, pct1, texteBrut, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
 
 export const PALIERS = [200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 1000, 1100, 1200, 1500];
 const JOURS_REF = 200;
@@ -28,6 +29,7 @@ function pagePalier(tjm, i) {
   const joursMaxMicro = Math.floor(plafond / tjm);
   const joursTVA = Math.floor(MICRO.franchiseTVA.services / tjm);
   const microBIC = simuler(tjm, JOURS_REF, "bicServices").r.micro;
+  const sujet = SUJETS[tjm]((jours, options = {}) => simulerTout({ ...BASE, ca: tjm * jours, ...options }), BASE);
   const precedent = PALIERS[i - 1];
   const suivant = PALIERS[i + 1];
   const chemin = cheminPalier(tjm);
@@ -35,12 +37,16 @@ function pagePalier(tjm, i) {
 
   // Paragraphe micro : accessible ou non à 200 jours
   const texteMicro = micro.eligible
-    ? `<p>À ${JOURS_REF} jours, votre chiffre d'affaires de ${fmt(ca)} reste sous le plafond de la micro-entreprise (${fmt(plafond)} en profession libérale). Vous payez ${fmt(micro.cotisations)} de cotisations (25,8 % du CA, formation professionnelle comprise), puis ${fmt(micro.impot)} d'impôt sur le revenu. Il vous reste <strong>${mois(micro.net)} par mois</strong>, soit ${pct(micro.net / ca)} de ce que vous facturez. Attention : la micro reste possible tant que vous ne dépassez pas ${joursMaxMicro} jours facturés dans l'année à ce tarif.</p>`
-    : `<p>À ${JOURS_REF} jours, votre chiffre d'affaires de ${fmt(ca)} dépasse le plafond de la micro-entreprise (${fmt(plafond)} en profession libérale). À ${nb(tjm)} € par jour, la micro n'est accessible durablement que jusqu'à <strong>${joursMaxMicro} jours facturés par an</strong> (un dépassement est toléré une année, pas deux de suite). Au-delà, il faut passer en société (EURL ou SASU) ou en entreprise individuelle au réel. Pour information, si la micro était accessible, elle vous laisserait environ ${mois(micro.net)} par mois.</p>`;
+    ? `<p>À ${JOURS_REF} jours, votre chiffre d'affaires de ${fmt(ca)} reste sous le plafond de la micro-entreprise (${fmt(plafond)} en profession libérale). Vous payez ${fmt(micro.cotisations)} de cotisations (25,8 % du CA, formation professionnelle comprise), puis ${fmt(micro.impot)} d'impôt sur le revenu. Il vous reste <strong>${mois(micro.net)} par mois</strong>, soit ${pct(micro.net / ca)} de ce que vous facturez. </p>
+      <p>En prestation de services commerciale ou artisanale (BIC), les cotisations sont plus faibles et la micro laisserait environ ${mois(microBIC.net)} par mois.</p>`
+    : `<p>À ${JOURS_REF} jours, votre chiffre d'affaires de ${fmt(ca)} dépasse le plafond de la micro-entreprise (${fmt(plafond)} en profession libérale). À ${nb(tjm)} € par jour, la micro n'est accessible durablement que jusqu'à <strong>${joursMaxMicro} jours facturés par an</strong> (un dépassement est toléré une année, pas deux de suite).</p>`;
 
-  const texteTVA = ca > MICRO.franchiseTVA.services
-    ? `<p>Côté TVA, la franchise s'arrête à ${fmt(MICRO.franchiseTVA.services)} de chiffre d'affaires pour une prestation de services, soit ${joursTVA} jours à ${nb(tjm)} €. À ${JOURS_REF} jours, vous devez donc facturer la TVA à 20 % en plus de votre TJM. Ce n'est pas un coût pour vous si vos clients sont des entreprises : ils la récupèrent.</p>`
-    : `<p>Côté TVA, vous restez sous la franchise de ${fmt(MICRO.franchiseTVA.services)} : vous n'avez pas à facturer de TVA tant que vous ne dépassez pas ${joursTVA} jours à ${nb(tjm)} €.</p>`;
+  // La page à 350 € traite déjà la TVA en détail
+  const texteTVA = tjm === 350 ? "" : `
+      <h3>TVA</h3>
+      <p>${ca > MICRO.franchiseTVA.services
+    ? `Vous devez facturer la TVA au-delà de ${joursTVA} jours par an à ${nb(tjm)} € (${fmt(MICRO.franchiseTVA.services)} de chiffre d'affaires). Vos clients professionnels la récupèrent.`
+    : `Pas de TVA à facturer tant que vous ne dépassez pas ${joursTVA} jours par an à ${nb(tjm)} €.`}</p>`;
 
   const s = r.sasu;
   const beneficeSASU = s.is > 0 ? s.dividendes + s.is : 0;
@@ -76,17 +82,30 @@ function pagePalier(tjm, i) {
   if (suivant) {
     const sv = simuler(suivant, JOURS_REF);
     const gain = sv.r[sv.meilleur].net - r[meilleur].net;
-    texteVoisins = `<p>Passer de ${nb(tjm)} € à ${nb(suivant)} € de TJM augmente votre chiffre d'affaires de ${fmt((suivant - tjm) * JOURS_REF)} par an, mais votre revenu net seulement de ${fmt(gain / 12)} par mois (${fmt(gain)} par an) avec le statut le plus avantageux. La différence part en cotisations et en impôts.</p>`;
+    texteVoisins = `<p>Et à ${nb(suivant)} € ? Vous toucheriez ${fmt(gain / 12)} de plus par mois, pour ${fmt(((suivant - tjm) * JOURS_REF) / 12)} facturés en plus.</p>`;
   }
 
+  // Objectif rond juste sous le revenu à 200 jours : combien de jours faut-il pour l'atteindre ?
+  const objectif = Math.floor(r[meilleur].net / 12 / 500) * 500;
+  let joursObjectif = 1;
+  while (simuler(tjm, joursObjectif).r[simuler(tjm, joursObjectif).meilleur].net / 12 < objectif) joursObjectif += 1;
+  const statutObjectif = NOMS[simuler(tjm, joursObjectif).meilleur];
+
   const faq = [
-    [`Combien gagne-t-on par mois avec un TJM de ${nb(tjm)} € ?`,
-      `Avec ${JOURS_REF} jours facturés, un TJM de ${nb(tjm)} € donne ${fmt(ca)} de chiffre d'affaires par an. Après cotisations et impôt sur le revenu (célibataire, sans autre revenu), il reste environ ${mois(r[meilleur].net)} par mois en ${nomMeilleur}, le statut le plus avantageux dans ce cas.`],
-    [`Peut-on rester en micro-entreprise avec un TJM de ${nb(tjm)} € ?`,
-      `Oui, tant que le chiffre d'affaires annuel ne dépasse pas ${fmt(plafond)} en profession libérale, soit ${joursMaxMicro} jours facturés à ${nb(tjm)} €. Un dépassement est toléré une année, mais pas deux années de suite.${micro.eligible ? ` À ${JOURS_REF} jours, c'est le cas.` : ` À ${JOURS_REF} jours, ce plafond est dépassé.`}`],
+    [`Combien de jours facturer à ${nb(tjm)} € pour toucher ${nb(objectif)} € net par mois ?`,
+      `Environ ${joursObjectif} jours dans l'année, en ${statutObjectif}, pour un célibataire sans autre revenu.`],
     [`Quel statut choisir avec un TJM de ${nb(tjm)} € ?`,
-      `Dans notre simulation à ${JOURS_REF} jours, ${ecart / 12 < 30 ? `${AVEC_ARTICLE[meilleur]} et ${AVEC_ARTICLE[second]} font pratiquement jeu égal (moins de 30 € d'écart par mois)` : `${AVEC_ARTICLE[meilleur]} laisse le plus de revenu net, avec ${fmt(ecart / 12)} de plus par mois que ${AVEC_ARTICLE[second]}`}. Le bon choix dépend aussi de votre protection sociale, de vos frais réels et de votre foyer fiscal : faites valider par un expert-comptable.`],
+      `À ${JOURS_REF} jours, ${ecart / 12 < 30 ? `${AVEC_ARTICLE[meilleur]} et ${AVEC_ARTICLE[second]} font pratiquement jeu égal (moins de 30 € d'écart par mois)` : `${AVEC_ARTICLE[meilleur]} laisse le plus de revenu net, avec ${fmt(ecart / 12)} de plus par mois que ${AVEC_ARTICLE[second]}`}. Votre protection sociale, vos frais et votre foyer comptent aussi : faites valider par un expert-comptable.`],
   ];
+  if (tjm === 200) faq.shift(); // question déjà traitée dans le sujet de la page
+  if (!micro.eligible && tjm <= 600) {
+    faq.push([`Peut-on rester en micro-entreprise avec un TJM de ${nb(tjm)} € ?`,
+      `Oui, jusqu'à ${joursMaxMicro} jours facturés par an en profession libérale (${fmt(plafond)}). À ${JOURS_REF} jours, ce plafond est dépassé.`]);
+  }
+
+  const comparatifs = micro.eligible
+    ? `<p>Pour aller plus loin : <a href="/statuts/micro-entreprise-ou-eurl/">micro-entreprise ou EURL</a>, <a href="/statuts/micro-entreprise-ou-sasu/">micro-entreprise ou SASU</a> et <a href="/guides/calculer-son-tjm/">comment calculer son TJM</a>.</p>`
+    : `<p>Pour aller plus loin : <a href="/statuts/eurl-ou-sasu/">EURL ou SASU</a> et <a href="/guides/passer-de-micro-entreprise-a-societe/">passer de micro-entreprise à société</a>.</p>`;
 
   const jsonld = [
     filAriane([["Accueil", "/"], ["TJM en net", "/tjm/"], [`TJM ${nb(tjm)} €`, chemin]]),
@@ -118,9 +137,13 @@ ${lignesStatuts}
       <p><a class="bouton" href="${lienSimu}">Refaire le calcul avec ma situation</a></p>
     </section>
 
+    <section class="carte texte-seo">
+      <h2>${sujet.titre}</h2>
+      ${sujet.html}
+    </section>
+
     <section class="carte">
       <h2>Selon le nombre de jours facturés</h2>
-      <p>Un freelance à temps plein facture souvent entre 180 et 220 jours par an. Voici votre revenu net mensuel, après impôt, à ${nb(tjm)} € par jour :</p>
       <div class="tableau-defilant">
       <table class="tableau">
         <thead><tr><th scope="col">Jours</th><th scope="col">CA annuel</th><th scope="col">Micro</th><th scope="col">EURL</th><th scope="col">SASU</th><th scope="col">Le mieux</th></tr></thead>
@@ -135,15 +158,12 @@ ${lignesJours}
       <h2>Le détail par statut</h2>
       <h3>Micro-entreprise</h3>
       ${texteMicro}
-      <p>Si votre activité relève des prestations de services commerciales ou artisanales (BIC), les cotisations sont plus faibles (21,4 %) et la micro vous laisserait environ ${mois(microBIC.net)} par mois${microBIC.eligible ? "" : " si elle était accessible"}.</p>
       <h3>EURL à l'impôt sur les sociétés</h3>
       ${texteEURL}
       <h3>SASU</h3>
-      ${texteSASU}${textePuma}
-      <h3>TVA</h3>
-      ${texteTVA}
+      ${texteSASU}${textePuma}${texteTVA}
       ${texteVoisins}
-      <p>Au-delà du revenu, chaque statut a ses propres règles (protection sociale, formalités, responsabilité). Pour choisir, lisez nos comparatifs <a href="/statuts/micro-entreprise-ou-eurl/">micro-entreprise ou EURL</a>, <a href="/statuts/micro-entreprise-ou-sasu/">micro-entreprise ou SASU</a> et <a href="/statuts/eurl-ou-sasu/">EURL ou SASU</a>.</p>
+      ${comparatifs}
     </section>
 
     <section class="carte texte-seo">
@@ -159,8 +179,8 @@ ${faq.map(([q, a]) => `      <h3>${q}</h3>\n      <p>${a}</p>`).join("\n")}
     </section>`;
 
   return page({
-    titre: `TJM ${nb(tjm)} € en net : ${mois(r[meilleur].net).replace(/\u202f|\u00a0/g, " ")}/mois en ${ANNEE} (micro, EURL, SASU)`,
-    description: `TJM de ${nb(tjm)} € : combien il vous reste en net par mois en ${ANNEE} ? Micro ${micro.eligible ? mois(micro.net) : "hors plafond"}, EURL ${mois(r.eurl.net)}, SASU ${mois(s.net)} (${JOURS_REF} jours). Calcul détaillé et simulateur gratuit.`.replace(/\u202f|\u00a0/g, " "),
+    titre: texteBrut(`TJM ${nb(tjm)} € en net : ${mois(r[meilleur].net)} par mois en ${ANNEE}`),
+    description: texteBrut(`À ${nb(tjm)} € par jour, il reste ${micro.eligible ? `${mois(micro.net)} net par mois en micro et ${mois(r.eurl.net)} en EURL` : `${mois(r.eurl.net)} net par mois en EURL et ${mois(s.net)} en SASU`}. ${sujet.accroche}`),
     chemin,
     jsonld,
     corps,
@@ -195,12 +215,12 @@ ${lignes}
       <h2>Comment lire ce tableau</h2>
       <p>Le TJM (taux journalier moyen) est le prix d'une journée de travail facturée, hors taxes. Pour passer du TJM au revenu net, on multiplie par le nombre de jours facturés dans l'année, puis on retire les frais, les cotisations sociales et les impôts, qui dépendent du statut.</p>
       <p>Pour choisir entre les statuts, consultez aussi nos <a href="/statuts/">comparatifs de statuts</a> et le <a href="/guides/seuils-cotisations-${ANNEE}/">guide des seuils et cotisations ${ANNEE}</a>. Pour fixer votre tarif à partir du salaire que vous visez, lisez <a href="/guides/calculer-son-tjm/">comment calculer son TJM</a>.</p>
-      <p>Chaque page détaille le calcul pour un TJM : répartition salaire et dividendes en SASU, plafond de la micro-entreprise, seuil de TVA, et revenu selon le nombre de jours facturés.</p>
+      <p>Chaque page détaille le calcul pour un TJM et répond à une question propre à ce tarif : semaine de quatre jours, vie en couple, mois sans mission, argent à mettre de côté…</p>
       <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>
     </section>`;
   return page({
-    titre: `TJM en net ${ANNEE} : tableau de ${PALIERS[0]} à ${nb(PALIERS.at(-1)).replace(/\u202f|\u00a0/g, " ")} € par jour (micro, EURL, SASU)`,
-    description: `Combien touche un freelance par mois selon son TJM ? Tableau ${ANNEE} du revenu net après cotisations et impôt, en micro-entreprise, EURL et SASU, de ${PALIERS[0]} à ${nb(PALIERS.at(-1)).replace(/\u202f|\u00a0/g, " ")} € par jour.`,
+    titre: texteBrut(`TJM en net ${ANNEE} : tableau de ${PALIERS[0]} à ${nb(PALIERS.at(-1))} € par jour`),
+    description: texteBrut(`Le revenu net mensuel d'un freelance pour chaque TJM, de ${PALIERS[0]} à ${nb(PALIERS.at(-1))} €, après cotisations et impôt : micro-entreprise, EURL et SASU comparées.`),
     chemin: "/tjm/",
     type: "CollectionPage",
     jsonld: [filAriane([["Accueil", "/"], ["TJM en net", "/tjm/"]])],

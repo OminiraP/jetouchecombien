@@ -166,17 +166,17 @@ function contenuMicroSociete(b) {
 const COMPARATIFS = [
   {
     slug: "micro-entreprise-ou-eurl", a: "micro", b: "eurl", court: "Micro ou EURL",
-    titre: `Micro-entreprise ou EURL en ${ANNEE} : lequel choisir ?`,
+    titre: `Micro-entreprise ou EURL en ${ANNEE} : le comparatif chiffré`,
     h1: `Micro-entreprise ou EURL : quel statut choisir en ${ANNEE}&nbsp;?`,
   },
   {
     slug: "micro-entreprise-ou-sasu", a: "micro", b: "sasu", court: "Micro ou SASU",
-    titre: `Micro-entreprise ou SASU en ${ANNEE} : lequel choisir ?`,
+    titre: `Micro-entreprise ou SASU en ${ANNEE} : le comparatif chiffré`,
     h1: `Micro-entreprise ou SASU : quel statut choisir en ${ANNEE}&nbsp;?`,
   },
   {
     slug: "eurl-ou-sasu", a: "eurl", b: "sasu", court: "EURL ou SASU",
-    titre: `EURL ou SASU en ${ANNEE} : lequel choisir pour un freelance ?`,
+    titre: `SASU ou EURL en ${ANNEE} : que choisir en freelance ?`,
     h1: `EURL ou SASU : quel statut choisir en ${ANNEE}&nbsp;?`,
   },
 ];
@@ -244,7 +244,7 @@ ${avertissementFin}
     chemin,
     html: page({
       titre: c.titre,
-      description: texteBrut(`Micro-entreprise ou ${NOMS[b]} en ${ANNEE} ? Revenu net selon le chiffre d'affaires, point de bascule selon vos frais, protection sociale, formalités. Comparatif chiffré et simulateur gratuit.`),
+      description: texteBrut(`Micro-entreprise ou ${NOMS[b]} : revenu net selon votre chiffre d'affaires et vos frais, protection sociale et formalités. Comparatif chiffré ${ANNEE}.`),
       chemin,
       type: "Article",
       jsonld: [filAriane([["Accueil", "/"], ["Comparer les statuts", "/statuts/"], [c.court, chemin]]), faqJsonLd(x.faq)],
@@ -367,7 +367,7 @@ ${avertissementFin}
     chemin,
     html: page({
       titre: c.titre,
-      description: `EURL ou SASU en ${ANNEE} ? Revenu net selon le chiffre d'affaires, dividendes, cotisations, protection sociale du dirigeant. Comparatif chiffré pour freelances et simulateur gratuit.`,
+      description: `SASU ou EURL en freelance ? Revenu net de 30 000 à 200 000 € de chiffre d'affaires, cotisations, dividendes et protection sociale, chiffres ${ANNEE}.`,
       chemin,
       type: "Article",
       jsonld: [filAriane([["Accueil", "/"], ["Comparer les statuts", "/statuts/"], [c.court, chemin]]), faqJsonLd(faq)],
@@ -426,8 +426,8 @@ ${avertissementFin}
   return {
     chemin,
     html: page({
-      titre: `Micro-entreprise, EURL ou SASU : quel statut choisir en ${ANNEE} ?`,
-      description: `Comparatifs chiffrés ${ANNEE} des statuts de freelance : micro-entreprise ou EURL, micro-entreprise ou SASU, EURL ou SASU. Revenu net, cotisations, protection sociale.`,
+      titre: `Quel statut en freelance ? Micro, EURL ou SASU en ${ANNEE}`,
+      description: `Micro-entreprise, EURL ou SASU : le revenu net de chaque statut selon votre chiffre d'affaires, avec cotisations, frais et protection sociale en ${ANNEE}.`,
       chemin,
       type: "CollectionPage",
       jsonld: [filAriane([["Accueil", "/"], ["Comparer les statuts", chemin]])],
@@ -580,8 +580,8 @@ ${avertissementFin}
   return {
     chemin,
     html: page({
-      titre: texteBrut(`Seuils et cotisations ${ANNEE} : plafonds micro, TVA, taux URSSAF, impôt`),
-      description: texteBrut(`Tous les chiffres ${ANNEE} du freelance : plafonds de la micro-entreprise (${fmt(acts.bnc.plafondCA)} et ${fmt(acts.bicVente.plafondCA)}), franchise de TVA, taux de cotisations, IS, dividendes et barème de l'impôt.`),
+      titre: texteBrut(`Seuils ${ANNEE} du freelance : plafond micro, TVA, cotisations`),
+      description: texteBrut(`Plafonds de la micro-entreprise (${fmt(acts.bnc.plafondCA)} et ${fmt(acts.bicVente.plafondCA)}), franchise de TVA, taux de cotisations et barème de l'impôt : les chiffres ${ANNEE}.`),
       chemin,
       type: "Article",
       jsonld: [filAriane([["Accueil", "/"], ["Guides", "/guides/"], [`Seuils et cotisations ${ANNEE}`, chemin]]), faqJsonLd(faq)],
