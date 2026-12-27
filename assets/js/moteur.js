@@ -1,6 +1,6 @@
 // Moteur de calcul du simulateur jetouchecombien.fr
 // Simulation indicative : ne remplace pas un expert-comptable.
-import { PASS, MICRO, TNS, SALARIE, IS, DIVIDENDES, IR, PUMA } from "./taux-2026.js";
+import { PASS, MICRO, TNS, SALARIE, IS, DIVIDENDES, IR, PUMA } from "./taux-2027.js";
 
 const clamp = (x, min, max) => Math.min(Math.max(x, min), max);
 const pos = (x) => Math.max(0, x);
@@ -97,7 +97,7 @@ function interpolerMaladie(ratio) {
   return pts[pts.length - 1][1];
 }
 
-/** Cotisations TNS 2026 calculées sur l'assiette unique (revenu abattu). */
+/** Cotisations TNS calculées sur l'assiette unique (revenu abattu). */
 export function cotisationsTNS(assiette) {
   const A = pos(assiette);
   const ratio = A / PASS;

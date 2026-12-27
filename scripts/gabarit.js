@@ -1,6 +1,6 @@
 // Éléments communs aux pages générées (en-tête, pied de page, gabarit HTML, données structurées).
 import { fmt } from "../assets/js/moteur.js";
-import { ANNEE } from "../assets/js/taux-2026.js";
+import { ANNEE } from "../assets/js/taux-2027.js";
 import { PARTENAIRES } from "./partenaires.js";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 // Numéro de version des fichiers CSS et JS, ajouté à leur adresse (?v=…).
 // Il change dès que l'un de ces fichiers change : les navigateurs ne peuvent plus garder
 // une ancienne feuille de style en cache avec une nouvelle page (sinon la mise en page casse).
-const FICHIERS_VERSIONNES = ["css/style.css", "js/app.js", "js/moteur.js", "js/taux-2026.js"];
+const FICHIERS_VERSIONNES = ["css/style.css", "js/app.js", "js/moteur.js", "js/taux-2027.js"];
 export const VERSION = createHash("sha1")
   .update(FICHIERS_VERSIONNES.map((f) => readFileSync(new URL(`../assets/${f}`, import.meta.url))).join("\n"))
   .digest("hex")
@@ -20,10 +20,10 @@ export const SITE = "https://jetouchecombien.fr";
 // Tableau de bord : https://jetouchecombien1.goatcounter.com
 export const SCRIPT_STATS = `<script data-goatcounter="https://jetouchecombien1.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
 // À changer à chaque mise à jour des taux.
-export const DATE_MAJ = "2026-12-18";
-export const DATE_MAJ_FR = "18/12/2026";
+export const DATE_MAJ = "2026-12-27";
+export const DATE_MAJ_FR = "27/12/2026";
 // Dernière modification des pages (sitemap et données structurées), même sans nouvelle vérification des taux.
-export const DATE_MODIFICATION = "2026-12-26";
+export const DATE_MODIFICATION = "2026-12-27";
 // Date de première mise en ligne des pages (données structurées « datePublished »).
 export const DATE_PUBLICATION = "2026-12-18";
 
@@ -74,7 +74,7 @@ export const pied = `
         <li><a href="/tjm/">TJM en net</a></li>
         <li><a href="/statuts/">Comparer les statuts</a></li>
         <li><a href="/guides/">Guides</a></li>
-        <li><a href="/guides/seuils-cotisations-${ANNEE}/">Seuils et cotisations ${ANNEE}</a></li>
+        <li><a href="/guides/seuils-cotisations/">Seuils et cotisations ${ANNEE}</a></li>
         <li><a href="/mentions-legales.html">Mentions légales</a></li>
       </ul>
       <p>Certains liens de ce site peuvent être des liens affiliés : si vous souscrivez via l'un d'eux, le site peut percevoir une commission, sans surcoût pour vous. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>

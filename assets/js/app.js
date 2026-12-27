@@ -1,5 +1,5 @@
 import { simulerTout, caDepuisTJM, fmt as fmtMoteur } from "./moteur.js";
-import { SOURCES } from "./taux-2026.js";
+import { ANNEE, SOURCES } from "./taux-2027.js";
 
 // Les polices du site n'ont pas l'espace fine insécable (U+202F) : on utilise l'espace insécable classique.
 const fmt = (n) => fmtMoteur(n).replace(/\u202f/g, "\u00a0");
@@ -85,7 +85,7 @@ function ticket(cle, r, e, meilleur) {
     <header class="ticket-tete">
       <p class="marque">Je touche combien&nbsp;?</p>
       <p>Simulation du ${date}</p>
-      <p>Taux 2026</p>
+      <p>Taux ${ANNEE}</p>
     </header>
     <div class="ticket-statut"><p><b>${NOMS[cle]}</b><span>${SOUS_TITRES[cle]}</span></p>${tampon}</div>
     <dl class="lignes">${lignes}</dl>

@@ -9,27 +9,29 @@ import {
 const seul = { parts: 1, couple: false, autresRevenus: 0 };
 const proche = (a, b, tol = 1) => assert.ok(Math.abs(a - b) <= tol, `${a} ≠ ${b} (±${tol})`);
 
-test("barème IR 2026 : célibataire 30 000 €", () => {
-  // (29 579 - 11 600) × 11 % + (30 000 - 29 579) × 30 % = 1 977,69 + 126,30
-  assert.equal(impotRevenu(30000, 1), 2104);
+test("barème IR 2027 : célibataire 40 000 €", () => {
+  // (30 230 - 11 855) × 11 % + (40 000 - 30 230) × 30 % = 2 021,25 + 2 931
+  assert.equal(impotRevenu(40000, 1), 4952);
 });
 
 test("barème IR : décote pour un petit impôt", () => {
-  // impôt brut (15 000 - 11 600) × 11 % = 374 ; décote 897 - 45,25 % × 374 > 374 → 0
+  // impôt brut (15 000 - 11 855) × 11 % = 345,95 ; décote 915 - 45,25 % × 345,95 > 345,95 → 0
   assert.equal(impotRevenu(15000, 1), 0);
+  // impôt brut (30 000 - 11 855) × 11 % = 1 995,95 ; décote 915 - 903,17 = 11,83 → 1 984
+  assert.equal(impotRevenu(30000, 1), 1984);
 });
 
 test("barème IR : plafonnement du quotient familial", () => {
   const sansEnfant = impotRevenu(150000, 2, true);
   const unEnfant = impotRevenu(150000, 2.5, true);
-  proche(sansEnfant - unEnfant, 1807, 1);
+  proche(sansEnfant - unEnfant, 1847, 1);
 });
 
 test("micro BNC 60 000 € : cotisations 25,6 % + CFP 0,2 %", () => {
   const r = simulerMicro({ ca: 60000, activite: "bnc" }, seul);
   proche(r.cotisations, 15480);
   assert.equal(r.revenuImposable, 39600);
-  proche(r.net, 60000 - 15480 - 4984);
+  proche(r.net, 60000 - 15480 - 4832);
 });
 
 test("micro avec versement libératoire", () => {
@@ -42,14 +44,15 @@ test("micro : alerte au-delà du plafond de CA", () => {
   assert.ok(r.alertes.some((a) => a.includes("plafond")));
 });
 
-test("TNS : enveloppe 60 000 € → net autour de 40 750 €", () => {
+test("TNS : enveloppe 60 000 € → net autour de 40 780 €", () => {
   const r = remunerationTNS(60000);
   assert.equal(r.assiette, 44400);
-  proche(r.net, 40748);
+  // écart avec 2026 (40 748) : + 35,2 de maladie (ratio au PASS plus bas) - 2,1 de CFP
+  proche(r.net, 40781);
 });
 
 test("TNS : retraite de base 17,87 % jusqu'au PASS, 0,72 % sur la seule part au-delà", () => {
-  const PASS = 48060;
+  const PASS = 48900;
   proche(cotisationsTNS(40000).retraiteBase, 40000 * 0.1787, 0.01);
   proche(cotisationsTNS(100000).retraiteBase, PASS * 0.1787 + (100000 - PASS) * 0.0072, 0.01);
 });

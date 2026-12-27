@@ -2,7 +2,7 @@
 // Le guide des seuils et cotisations est produit par generer-pages-statuts.js.
 // Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt } from "../assets/js/moteur.js";
-import { ANNEE, PASS, MICRO, IS } from "../assets/js/taux-2026.js";
+import { ANNEE, PASS, MICRO, IS } from "../assets/js/taux-2027.js";
 import { page, filAriane, faqJsonLd, blocAffiliation, nb, mois, pct, pct1, texteBrut, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
 import { PALIERS, cheminPalier } from "./generer-pages-tjm.js";
 
@@ -12,11 +12,11 @@ const simuler = (ca, extra = {}) => simulerTout({ ...BASE, ...extra, ca });
 
 export const GUIDES = {
   sommaire: "/guides/",
-  seuils: `/guides/seuils-cotisations-${ANNEE}/`,
-  acre: `/guides/acre-${ANNEE}/`,
+  seuils: "/guides/seuils-cotisations/",
+  acre: "/guides/acre/",
   societe: "/guides/passer-de-micro-entreprise-a-societe/",
   tjm: "/guides/calculer-son-tjm/",
-  cipav: `/guides/cipav-${ANNEE}/`,
+  cipav: "/guides/cipav/",
 };
 
 const LISTE = [
@@ -118,12 +118,12 @@ function pageAcre() {
   const corps = `${ariane(`ACRE ${ANNEE}`)}
     <section class="intro">
       <h1>ACRE ${ANNEE} : conditions, taux et demande, ce qui a changé</h1>
-      <p class="chapo">L'aide aux créateurs et repreneurs d'entreprise allège les cotisations sociales la première année. En ${ANNEE}, elle est plus ciblée, plus faible (25 % au lieu de 50 % en micro-entreprise) et n'est plus jamais automatique.</p>
+      <p class="chapo">L'aide aux créateurs et repreneurs d'entreprise allège les cotisations sociales la première année. Depuis la réforme de 2026, elle est plus ciblée, plus faible (25 % au lieu de 50 % en micro-entreprise) et n'est plus jamais automatique.</p>
 ${avertissementHaut}
     </section>
 
     <section class="carte">
-      <h2>Ce qui change en ${ANNEE}</h2>
+      <h2>Les règles en ${ANNEE}</h2>
       <div class="tableau-defilant">
       <table class="tableau tableau-criteres tableau-cles">
         <tbody>
@@ -291,7 +291,7 @@ ${lignes}
         <li><strong>Simulez et faites-vous conseiller.</strong> Comparez les statuts avec vos vrais chiffres, puis validez votre choix avec un expert-comptable.</li>
         <li><strong>Rédigez les statuts</strong> de l'EURL ou de la SASU (seul, avec un modèle, ou via un service en ligne).</li>
         <li><strong>Ouvrez un compte bancaire professionnel</strong> au nom de la société en formation et déposez-y le capital (1 € minimum, librement fixé).</li>
-        <li><strong>Publiez l'annonce légale</strong> de constitution : 124 € HT pour une EURL, 142 € HT pour une SASU en métropole en ${ANNEE}.</li>
+        <li><strong>Publiez l'annonce légale</strong> de constitution : 124 € HT pour une EURL, 142 € HT pour une SASU en métropole (tarifs 2026).</li>
         <li><strong>Immatriculez la société</strong> sur le guichet unique (formalites.entreprises.gouv.fr).</li>
         <li><strong>Déclarez la cessation de la micro-entreprise</strong> sur le même guichet, puis faites vos dernières déclarations de chiffre d'affaires à l'Urssaf.</li>
         <li><strong>Prévenez vos clients</strong> : nouvelles coordonnées, nouveau numéro SIREN, et facturation de la TVA si la société n'est pas en franchise.</li>
@@ -359,8 +359,8 @@ function pageTJM() {
   const cible = 3000;
   const tMicro = tjmPourNet(cible, "micro", JOURS);
   const tMicro180 = tjmPourNet(cible, "micro", 180);
-  // 2026 : 365 jours - 104 jours de week-end - 9 jours fériés en semaine. À recalculer chaque année.
-  const joursOuvres = 252;
+  // 2027 : 365 jours - 104 jours de week-end - 7 jours fériés en semaine. À recalculer chaque année.
+  const joursOuvres = 254;
   const congesSalarie = 25;
   const joursSalarie = joursOuvres - congesSalarie;
 

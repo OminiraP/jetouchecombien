@@ -1,7 +1,7 @@
 // Pages SEO « TJM X € en net » (dossier /tjm/).
 // Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt } from "../assets/js/moteur.js";
-import { ANNEE, MICRO, IS, PUMA } from "../assets/js/taux-2026.js";
+import { ANNEE, MICRO, IS, PUMA } from "../assets/js/taux-2027.js";
 import { SUJETS } from "./contenus-tjm.js";
 import { page, filAriane, faqJsonLd, nb, mois, pct, pct1, texteBrut, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
 
@@ -214,7 +214,7 @@ ${lignes}
     <section class="carte texte-seo">
       <h2>Comment lire ce tableau</h2>
       <p>Le TJM (taux journalier moyen) est le prix d'une journée de travail facturée, hors taxes. Pour passer du TJM au revenu net, on multiplie par le nombre de jours facturés dans l'année, puis on retire les frais, les cotisations sociales et les impôts, qui dépendent du statut.</p>
-      <p>Pour choisir entre les statuts, consultez aussi nos <a href="/statuts/">comparatifs de statuts</a> et le <a href="/guides/seuils-cotisations-${ANNEE}/">guide des seuils et cotisations ${ANNEE}</a>. Pour fixer votre tarif à partir du salaire que vous visez, lisez <a href="/guides/calculer-son-tjm/">comment calculer son TJM</a>.</p>
+      <p>Pour choisir entre les statuts, consultez aussi nos <a href="/statuts/">comparatifs de statuts</a> et le <a href="/guides/seuils-cotisations/">guide des seuils et cotisations ${ANNEE}</a>. Pour fixer votre tarif à partir du salaire que vous visez, lisez <a href="/guides/calculer-son-tjm/">comment calculer son TJM</a>.</p>
       <p>Chaque page détaille le calcul pour un TJM et répond à une question propre à ce tarif : semaine de quatre jours, vie en couple, mois sans mission, argent à mettre de côté…</p>
       <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>
     </section>`;

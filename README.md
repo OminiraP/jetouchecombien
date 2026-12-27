@@ -3,7 +3,8 @@
 Simulateur gratuit de revenu net pour freelances (micro-entreprise, EURL, SASU). Site statique, sans dépendance.
 
 - `index.html` : la page du simulateur
-- `assets/js/taux-2026.js` : tous les taux et barèmes (à mettre à jour chaque année)
+- `assets/js/taux-2027.js` : tous les taux et barèmes de l'année en cours
+- `assets/js/taux-2026.js` : taux de l'année précédente, gardés pour comparaison (plus utilisés par le site)
 - `assets/js/moteur.js` : les calculs
 - `assets/js/app.js` : l'interface
 - `tests/` : tests des calculs (`node --test`)
@@ -21,6 +22,8 @@ Les pages suivantes et `sitemap.xml` sont générées à partir du moteur de cal
 - `scripts/partenaires.js` : liens d'affiliation (vides par défaut ; rien ne s'affiche tant qu'aucun lien n'est renseigné)
 
 Après chaque mise à jour des taux ou des partenaires, changer `DATE_MAJ` dans `scripts/gabarit.js` puis relancer : `node scripts/generer-site.js`.
+
+Les guides ont des adresses sans année (`/guides/seuils-cotisations/`, `/guides/acre/`, `/guides/cipav/`). Les anciennes adresses en `-2026` redirigent vers elles (`REDIRECTIONS` dans `scripts/generer-site.js`).
 
 ## Données structurées (JSON-LD)
 

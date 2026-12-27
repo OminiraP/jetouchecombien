@@ -1,13 +1,13 @@
 // Régénère toutes les pages SEO et le sitemap.xml.
 // Lancer depuis la racine du dépôt : node scripts/generer-site.js
-// À relancer après chaque mise à jour des taux (taux-2026.js), du moteur ou des partenaires
+// À relancer après chaque mise à jour des taux (taux-2027.js), du moteur ou des partenaires
 // (et changer DATE_MAJ dans scripts/gabarit.js).
 import { mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE, DATE_MODIFICATION, VERSION, nb, mois, SCRIPT_STATS, jsonLdAccueil } from "./gabarit.js";
 import { simulerTout } from "../assets/js/moteur.js";
-import { SOURCES } from "../assets/js/taux-2026.js";
+import { SOURCES } from "../assets/js/taux-2027.js";
 import { genererPagesTJM } from "./generer-pages-tjm.js";
 import { genererPagesStatuts } from "./generer-pages-statuts.js";
 import { genererPagesGuides } from "./generer-pages-guides.js";
@@ -22,7 +22,28 @@ function ecrire(chemin, contenu) {
 
 for (const dossier of ["tjm", "statuts", "guides"]) rmSync(join(RACINE, dossier), { recursive: true, force: true });
 
+// Anciennes adresses avec l'année : elles renvoient vers les adresses permanentes.
+const REDIRECTIONS = {
+  "guides/seuils-cotisations-2026/": "/guides/seuils-cotisations/",
+  "guides/acre-2026/": "/guides/acre/",
+  "guides/cipav-2026/": "/guides/cipav/",
+};
+
 const urls = ["/", ...genererPagesGuides(ecrire), ...genererPagesStatuts(ecrire), ...genererPagesTJM(ecrire)];
+
+for (const [ancienne, nouvelle] of Object.entries(REDIRECTIONS)) {
+  ecrire(`${ancienne}index.html`, `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Cette page a changé d'adresse</title>
+  <meta http-equiv="refresh" content="0; url=${nouvelle}">
+  <link rel="canonical" href="${SITE}${nouvelle}">
+</head>
+<body><p>Cette page a changé d'adresse : <a href="${nouvelle}">voir la page à jour</a>.</p></body>
+</html>
+`);
+}
 
 ecrire("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
