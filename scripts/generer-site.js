@@ -5,8 +5,9 @@
 import { mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, DATE_MODIFICATION, VERSION, nb, mois, SCRIPT_STATS, jsonLdAccueil } from "./gabarit.js";
+import { SITE, DATE_MODIFICATION, VERSION, SCRIPT_STATS, jsonLdAccueil } from "./gabarit.js";
 import { simulerTout } from "../assets/js/moteur.js";
+import { meilleurStatut, manchette, verdict, centPieces, compte, serie, courbe, cote } from "../assets/js/rendu.js";
 import { SOURCES } from "../assets/js/taux-2026.js";
 import { genererPagesTJM } from "./generer-pages-tjm.js";
 import { genererPagesStatuts } from "./generer-pages-statuts.js";
@@ -33,11 +34,20 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${DATE_MODIFICATION}</l
 // Pages écrites à la main : on met à jour le numéro de version de la feuille de style et du script,
 // on remplace (ou ajoute) le script de statistiques juste avant </head>,
 // et sur l'accueil on remplace les données structurées par celles de scripts/gabarit.js.
-// Accueil : exemple chiffré et sources écrits dans la page, lisibles sans JavaScript
+// Accueil : un premier résultat complet et les sources sont écrits dans la page, lisibles sans JavaScript
 // (app.js les remplace dès qu'il se charge).
-const EX = { tjm: 450, jours: 200 };
-const ex = simulerTout({ activite: "bnc", ca: EX.tjm * EX.jours, charges: 1500, fraisSociete: 2000, parts: 1 });
-const EXEMPLE = `<p>Exemple : avec un TJM de ${nb(EX.tjm)} € et ${EX.jours} jours facturés, il reste environ ${mois(ex.eurl.net)} net par mois en EURL et ${mois(ex.sasu.net)} en SASU, après impôt.</p>`.replace(/\u202f/g, "\u00a0");
+const EX = { mode: "tjm", tjm: 450, jours: 200, ca: 450 * 200, activite: "bnc", charges: 1500, fraisSociete: 2000, parts: 1, couple: false, autresRevenus: 0 };
+const ex = simulerTout(EX);
+const vue = meilleurStatut(ex);
+const exSerie = serie(EX);
+const PREMIER_RESULTAT = {
+  manchette: manchette(EX, ex, vue),
+  verdict: verdict(EX, ex, vue),
+  tas: centPieces(ex[vue]),
+  compte: compte(ex, vue, vue),
+  courbe: courbe(exSerie),
+  cote: cote(exSerie),
+};
 const LISTE_SOURCES = SOURCES.map((s) => `<li><a href="${s.url}" rel="noopener" target="_blank">${s.label}</a></li>`).join("");
 const remplir = (html, nom, contenu) => {
   const zone = new RegExp(`<!-- ${nom}:debut -->[\\s\\S]*?<!-- ${nom}:fin -->`);
@@ -49,7 +59,8 @@ for (const fichier of ["index.html", "mentions-legales.html"]) {
   const chemin = join(RACINE, fichier);
   let html = readFileSync(chemin, "utf8");
   if (fichier === "index.html") {
-    html = remplir(remplir(html, "exemple", EXEMPLE), "sources", LISTE_SOURCES);
+    html = remplir(html, "sources", LISTE_SOURCES);
+    for (const [nom, contenu] of Object.entries(PREMIER_RESULTAT)) html = remplir(html, nom, contenu);
     html = html.replace(/\n?[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
     html = html.replace(/(\n[ \t]*<script data-goatcounter=)|(\n<\/head>)/, (m) => `\n${JSONLD_ACCUEIL}${m}`);
   }
