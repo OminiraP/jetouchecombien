@@ -17,9 +17,9 @@
   <link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=39291932">
+  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=71aa7a73">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,21 +84,24 @@
 </head>
 <body>
   <a class="evitement" href="#simulateur">Aller au simulateur</a>
-  <header class="entete">
-    <div class="entete-ticket">
-      <p class="marque">Je touche combien&nbsp;?</p>
-      <p class="entete-ligne">Revenu net des freelances, taux 2027 vérifiés le 27/12/2026</p>
-      <nav class="nav" aria-label="Navigation principale"><ul><li><a href="/" aria-current="page">Simulateur</a></li><li><a href="/tjm/">TJM en net</a></li><li><a href="/statuts/">Comparer les statuts</a></li><li><a href="/guides/">Guides</a></li></ul></nav>
-    </div>
+  <header class="entete conteneur">
+    <p class="marque">Je touche combien&nbsp;?</p>
+    <nav class="nav" aria-label="Navigation principale"><ul><li><a href="/" aria-current="page">Simulateur</a></li><li><a href="/tjm/">TJM en net</a></li><li><a href="/statuts/">Comparer les statuts</a></li><li><a href="/guides/">Guides</a></li></ul></nav>
   </header>
 
-  <main id="contenu">
-    <div class="conteneur atelier" id="simulateur">
-      <div class="saisie">
+  <main id="contenu" class="conteneur">
+    <div class="une" id="simulateur">
+      <div class="reponse" id="resultats">
         <h1>Combien je touche vraiment en freelance&nbsp;?</h1>
-        <p class="chapo">Votre TJM ou votre chiffre d’affaires, moins les cotisations et les impôts&nbsp;: ce qui vous reste en micro-entreprise, EURL ou SASU.</p>
-        <p class="avertissement" role="note"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg><span>Simulation indicative, ne remplace pas un expert-comptable.</span></p>
-
+        <p class="manchette" id="manchette"><!-- manchette:debut -->À 450 € par jour, il vous reste <span>4 153 € par mois</span><!-- manchette:fin --></p>
+        <p class="visuellement-cache" id="annonce" aria-live="polite"></p>
+        <section class="accueil-pieces" data-resultat aria-labelledby="titre-pieces">
+          <h2 class="visuellement-cache" id="titre-pieces">Sur 100&nbsp;€ facturés, combien vous reste-t-il&nbsp;?</h2>
+          <div class="scene" id="tas"><!-- tas:debut --><div class="tas tas-coupe" style="--n:15.48;--m:8.94"><p class="visuellement-cache">Sur 100 € facturés :</p><div class="groupe"><div class="colonnes" aria-hidden="true"><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/or-10-tete.webp" width="126" height="190" alt="" decoding="sync"></span><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/or-10-suite.webp" width="126" height="190" alt="" decoding="sync"></span><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/or-10-suiteb.webp" width="126" height="190" alt="" decoding="sync"></span><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/or-10-suitec.webp" width="126" height="190" alt="" decoding="sync"></span><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/or-10-suite.webp" width="126" height="190" alt="" decoding="sync"></span><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-5.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/or-5-suite.webp" width="126" height="190" alt="" decoding="sync"></span></div><p><b>55 €</b> pour vous</p></div><div class="groupe"><div class="colonnes" aria-hidden="true"><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/argent-10-tete.webp" width="126" height="190" alt="" decoding="sync"></span><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/argent-10-suite.webp" width="126" height="190" alt="" decoding="sync"></span><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/argent-10-suiteb.webp" width="126" height="190" alt="" decoding="sync"></span></div><p><b>30 €</b> cotisations</p></div><div class="groupe"><div class="colonnes" aria-hidden="true"><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-10.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/cuivre-10-tete.webp" width="126" height="190" alt="" decoding="sync"></span><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-1.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/cuivre-1-suite.webp" width="126" height="190" alt="" decoding="sync"></span></div><p><b>11 €</b> impôts</p></div><div class="groupe"><div class="colonnes" aria-hidden="true"><span class="colonne"><img class="ombre" src="/assets/pieces/ombre-4.webp" width="372" height="240" alt="" decoding="sync"><img class="pile" src="/assets/pieces/sombre-4-tete.webp" width="126" height="190" alt="" decoding="sync"></span></div><p><b>4 €</b> frais</p></div></div><!-- tas:fin --></div>
+          <p class="note">Une pièce vaut 1&nbsp;€ sur 100&nbsp;€ facturés.</p>
+        </section>
+      </div>
+      <div class="reglages">
         <form id="formulaire" class="formulaire" novalidate>
           <fieldset class="bascule">
             <legend class="visuellement-cache">Je connais mon TJM ou mon chiffre d’affaires</legend>
@@ -147,7 +150,7 @@
 
           <details class="affiner">
             <summary>
-              <span><span class="plus" aria-hidden="true">+</span>Affiner&nbsp;: frais et foyer</span>
+              <span>Affiner&nbsp;: frais et foyer</span>
               <span class="resume-affiner" id="resume-affiner"></span>
             </summary>
 
@@ -189,45 +192,57 @@
           </details>
         </form>
       </div>
-
-      <section class="colonne-ticket" id="resultats" aria-labelledby="titre-ticket">
-        <h2 id="titre-ticket" class="visuellement-cache">Votre résultat</h2>
-        <p class="visuellement-cache" id="annonce" aria-live="polite"></p>
-        <fieldset class="onglets" id="onglets">
-          <legend class="visuellement-cache">Statut affiché sur le ticket</legend>
+      <div class="suite">
+        <p class="verdict" id="verdict"><!-- verdict:debut -->À 450 € par jour pendant 200 jours (90 000 € HT par an), l’<strong>EURL</strong> vous laisse le plus, soit 33 € de plus par mois qu’avec la SASU. C’est presque égal : regardez aussi la protection sociale et les formalités.<!-- verdict:fin --></p>
+        <fieldset class="onglets" id="onglets" data-resultat>
+          <legend>Voir le résultat en</legend>
           <label><input type="radio" name="vue" value="micro"><span class="onglet"><b>Micro</b><small data-net="micro"></small></span></label>
           <label><input type="radio" name="vue" value="eurl"><span class="onglet"><b>EURL</b><small data-net="eurl"></small></span></label>
           <label><input type="radio" name="vue" value="sasu"><span class="onglet"><b>SASU</b><small data-net="sasu"></small></span></label>
         </fieldset>
-        <div class="ticket-ombre">
-          <article class="ticket vide" id="ticket">
-            <!-- exemple:debut --><p>Exemple : avec un TJM de 450 € et 200 jours facturés, il reste environ 4 153 € net par mois en EURL et 4 121 € en SASU, après impôt.</p><!-- exemple:fin -->
-            <p class="ticket-pied">Simulation indicative, ne remplace pas un expert-comptable.</p>
-          </article>
-        </div>
-      </section>
+        <ul class="alertes" id="alertes" data-resultat hidden></ul>
+        <p class="avertissement" role="note"><svg class="icone" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg><span>Simulation indicative, ne remplace pas un expert-comptable.</span></p>
+      </div>
     </div>
 
-    <section class="conteneur comparaison" aria-labelledby="titre-comparaison">
-      <h2 id="titre-comparaison">Sur 100&nbsp;€ facturés, combien vous reste-t-il&nbsp;?</h2>
-      <p class="chapo" id="chapo-comparaison">Chaque barre découpe votre chiffre d’affaires&nbsp;: ce qui vous revient, et ce qui part en cotisations, impôts et frais.</p>
-      <div class="statuts" id="repartition"></div>
-      <ul class="legende">
-        <li><span class="pastille s-net"></span>Ce qui vous reste</li>
-        <li><span class="pastille s-cotis"></span>Cotisations sociales</li>
-        <li><span class="pastille s-impot"></span>Impôt sur le revenu</li>
-        <li><span class="pastille s-is"></span>Impôt sur les sociétés</li>
-        <li><span class="pastille s-frais"></span>Frais</li>
-      </ul>
-      <p class="verdict" id="verdict"></p>
+    <section class="filet-fort" data-resultat aria-labelledby="titre-compte">
+      <h2 id="titre-compte">Où passe l’argent que vous facturez</h2>
+      <div id="compte"><!-- compte:debut --><table class="tableau compte"><thead><tr><th scope="col">Par an</th><th scope="col" class=" hors">Micro<small>hors plafond</small></th><th scope="col" class="choisi">EURL<small>le plus avantageux</small></th><th scope="col" class="">SASU<small></small></th></tr></thead><tbody>
+<tr><th scope="row">Chiffre d’affaires HT</th><td class=" hors">–</td><td class="choisi">90 000 €</td><td class="">90 000 €</td></tr>
+<tr><th scope="row">Frais</th><td class=" hors">–</td><td class="choisi">−3 500 €</td><td class="">−3 500 €</td></tr>
+<tr><th scope="row">Cotisations sociales</th><td class=" hors">–</td><td class="choisi">−27 192 €</td><td class="">−22 186 €</td></tr>
+<tr><th scope="row">Impôt sur les sociétés</th><td class=" hors">–</td><td class="choisi">0 €</td><td class="">−9 158 €</td></tr>
+<tr><th scope="row">Impôt sur le revenu</th><td class=" hors">–</td><td class="choisi">−9 467 €</td><td class="">−5 707 €</td></tr>
+<tr class="somme"><th scope="row">Il vous reste par an</th><td class=" hors">–</td><td class="choisi">49 841 €</td><td class="">49 449 €</td></tr>
+<tr class="somme forte"><th scope="row">Il vous reste par mois</th><td class=" hors">–</td><td class="choisi">4 153 €</td><td class="">4 121 €</td></tr>
+<tr><th scope="row">Sur 100 € facturés</th><td class=" hors">–</td><td class="choisi">55 €</td><td class="">55 €</td></tr>
+</tbody></table><!-- compte:fin --></div>
+      <details id="detail"></details>
       <div class="actions">
         <button type="button" class="bouton-secondaire" id="copier">Copier le lien</button>
-        <button type="button" class="bouton-secondaire" id="imprimer">Imprimer le ticket</button>
+        <button type="button" class="bouton-secondaire" id="imprimer">Imprimer le résultat</button>
       </div>
+      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses&nbsp;: année complète, taux 2027, sans ACRE, sans TVA, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (31,4&nbsp;%).</p>
+    </section>
 
-      <aside class="affiliation" aria-label="Ouvrir un compte bancaire professionnel">
+    <div class="colonnes-une filet-fort" id="bloc-courbe" data-resultat>
+      <section id="courbe" aria-labelledby="titre-courbe"><!-- courbe:debut --><h2 id="titre-courbe">Plus le tarif monte, plus la part d’impôts grandit</h2>
+<div class="courbe"><p class="courbe-titre"><b>249 € pour vous</b> sur 450 €</p>
+<svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path class="a-net" d="M0 435.7L62.5 421.4L125 408.3L187.5 395.3L250 382.2L312.5 380.4L375 368.2L437.5 355L500 341.8L562.5 328.7L625 316.5L687.5 305.2L750 293.9L812.5 282.6L875 270.2L937.5 257.8L1000 245.5L1000 500L937.5 500L875 500L812.5 500L750 500L687.5 500L625 500L562.5 500L500 500L437.5 500L375 500L312.5 500L250 500L187.5 500L125 500L62.5 500L0 500Z"/><path class="a-cotis" d="M0 411L62.5 390.4L125 371.2L187.5 351.9L250 332.7L312.5 315.1L375 295.8L437.5 276.9L500 257.9L562.5 239L625 220.9L687.5 203.8L750 186.7L812.5 202.8L875 187L937.5 171.3L1000 155.1L1000 245.5L937.5 257.8L875 270.2L812.5 282.6L750 293.9L687.5 305.2L625 316.5L562.5 328.7L500 341.8L437.5 355L375 368.2L312.5 380.4L250 382.2L187.5 395.3L125 408.3L62.5 421.4L0 435.7Z"/><path class="a-impot" d="M0 407.6L62.5 383.6L125 359.6L187.5 335.6L250 311.6L312.5 292.4L375 268.4L437.5 244.4L500 220.4L562.5 196.4L625 172.4L687.5 148.4L750 124.4L812.5 100.4L875 76.4L937.5 52.4L1000 28.4L1000 155.1L937.5 171.3L875 187L812.5 202.8L750 186.7L687.5 203.8L625 220.9L562.5 239L500 257.9L437.5 276.9L375 295.8L312.5 315.1L250 332.7L187.5 351.9L125 371.2L62.5 390.4L0 411Z"/><path class="a-frais" d="M0 404L62.5 380L125 356L187.5 332L250 308L312.5 284L375 260L437.5 236L500 212L562.5 188L625 164L687.5 140L750 116L812.5 92L875 68L937.5 44L1000 20L1000 28.4L937.5 52.4L875 76.4L812.5 100.4L750 124.4L687.5 148.4L625 172.4L562.5 196.4L500 220.4L437.5 244.4L375 268.4L312.5 292.4L250 311.6L187.5 335.6L125 359.6L62.5 383.6L0 407.6Z"/><path class="repere" d="M312.5 500V284"/></svg>
+<i class="point" style="left:31.25%;top:76.1%"></i></div>
+<div class="axe" aria-hidden="true"><span>200 €</span><span>400 €</span><span>600 €</span><span>800 €</span><span>1 000 €</span></div>
+<ul class="legende"><li class="l-net"><b>249 €</b> pour vous</li><li class="l-cotis"><b>136 €</b> de cotisations</li><li class="l-impot"><b>47 €</b> d’impôts</li><li class="l-frais"><b>18 €</b> de frais</li></ul>
+<p class="note">Partage d’une journée facturée, selon le tarif par jour, avec le statut le plus avantageux et vos réglages.</p><!-- courbe:fin --></section>
+      <section id="cote" aria-label="Net par mois selon le tarif et le statut"><!-- cote:debut --><h2>La cote des statuts</h2>
+<p class="note" id="note-cote">Net par mois après impôt, en euros, avec vos réglages</p>
+<table class="tableau cote" aria-describedby="note-cote"><thead><tr><th scope="col">TJM</th><th scope="col">Micro</th><th scope="col">EURL</th><th scope="col">SASU</th></tr></thead><tbody><tr><th scope="row">200</th><td>2 231</td><td>2 033</td><td>1 774</td></tr><tr><th scope="row">300</th><td>3 182</td><td>2 903</td><td>2 738</td></tr><tr><th scope="row">400</th><td>4 089</td><td>3 741</td><td>3 692</td></tr><tr class="actuel" aria-current="true"><th scope="row">450</th><td>–</td><td>4 153</td><td>4 121</td></tr><tr><th scope="row">500</th><td>–</td><td>4 577</td><td>4 550</td></tr><tr><th scope="row">600</th><td>–</td><td>5 492</td><td>5 407</td></tr><tr><th scope="row">700</th><td>–</td><td>6 372</td><td>6 265</td></tr><tr><th scope="row">800</th><td>–</td><td>7 156</td><td>7 122</td></tr><tr><th scope="row">900</th><td>–</td><td>7 935</td><td>7 980</td></tr><tr><th scope="row">1 000</th><td>–</td><td>8 711</td><td>8 836</td></tr></tbody></table>
+<p class="note">Un tiret : le plafond de la micro est dépassé.</p><!-- cote:fin --></section>
+    </div>
+
+    <aside class="affiliation filet-fort" aria-label="Ouvrir un compte bancaire professionnel">
         <h2>Ouvrir un compte bancaire professionnel</h2>
         <p>Une société (EURL, SASU) doit avoir un compte bancaire à son nom pour déposer le capital. En micro-entreprise, un compte dédié devient obligatoire au-delà de 10&nbsp;000&nbsp;€ de chiffre d’affaires deux années de suite.</p>
+        <div class="encarts">
         <div class="encart-partenaire">
           <span class="etiquette-partenaire">Lien partenaire</span>
           <p><strong>Qonto</strong>&nbsp;: compte professionnel 100&nbsp;% en ligne pour indépendants et sociétés, avec cartes, facturation et outils de gestion intégrés</p>
@@ -238,13 +253,11 @@
           <p><strong>Shine</strong>&nbsp;: compte professionnel en ligne pour indépendants et sociétés, avec accompagnement possible pour le dépôt de capital et la création de société</p>
           <a href="https://www.shine.fr/?utm_source=affiliation&amp;utm_medium=affilae&amp;utm_campaign=je-touche-combien&amp;ae=2651" rel="sponsored noopener" target="_blank">Découvrir l’offre de Shine</a>
         </div>
+        </div>
         <p class="note">Liens partenaires&nbsp;: si vous souscrivez via ces liens, jetouchecombien.fr peut percevoir une commission, sans surcoût pour vous. Les offres sont présentées par ordre alphabétique et les simulations ne dépendent pas de ces partenariats. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
       </aside>
 
-      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses&nbsp;: année complète, taux 2027, sans ACRE, sans TVA, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (31,4&nbsp;%).</p>
-    </section>
-
-    <section class="conteneur methode" aria-labelledby="titre-methode">
+    <section class="methode filet-fort" aria-labelledby="titre-methode">
       <div>
         <h2 id="titre-methode">Comment le calcul est fait</h2>
         <p>Les taux officiels 2027, appliqués statut par statut. Ouvrez celui qui vous intéresse.</p>
@@ -269,7 +282,7 @@
       </div>
     </section>
 
-    <section class="conteneur raccourcis" aria-label="Pour aller plus loin">
+    <section class="raccourcis filet-fort" aria-label="Pour aller plus loin">
       <div>
         <h2>Votre TJM en net, déjà calculé</h2>
         <p>Le détail pour les TJM les plus courants, statut par statut. <a href="/tjm/">Voir le tableau complet</a></p>
@@ -305,6 +318,6 @@
 
   <a href="#resultats" class="barre-mobile" id="barre-mobile" hidden></a>
 
-  <script type="module" src="/assets/js/app.js?v=39291932"></script>
+  <script type="module" src="/assets/js/app.js?v=71aa7a73"></script>
 </body>
 </html>

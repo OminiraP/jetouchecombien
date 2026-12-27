@@ -2,13 +2,14 @@
 import { fmt } from "../assets/js/moteur.js";
 import { ANNEE } from "../assets/js/taux-2027.js";
 import { PARTENAIRES } from "./partenaires.js";
+import { illustration } from "./illustrations.js";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 // Numéro de version des fichiers CSS et JS, ajouté à leur adresse (?v=…).
 // Il change dès que l'un de ces fichiers change : les navigateurs ne peuvent plus garder
 // une ancienne feuille de style en cache avec une nouvelle page (sinon la mise en page casse).
-const FICHIERS_VERSIONNES = ["css/style.css", "js/app.js", "js/moteur.js", "js/taux-2027.js"];
+const FICHIERS_VERSIONNES = ["css/style.css", "js/app.js", "js/moteur.js", "js/rendu.js", "js/taux-2027.js"];
 export const VERSION = createHash("sha1")
   .update(FICHIERS_VERSIONNES.map((f) => readFileSync(new URL(`../assets/${f}`, import.meta.url))).join("\n"))
   .digest("hex")
@@ -45,23 +46,14 @@ const LIENS_NAV = [
 
 const estCourant = (chemin, url) => (url === "/" ? chemin === "/" : chemin.startsWith(url));
 
-/**
- * En-tête « tête de ticket » : comme en haut d'un ticket de caisse, le nom du site centré,
- * une ligne d'information, puis les rubriques entre deux pointillés. Pas de logo, pas de barre.
- */
+/** En-tête de journal : le nom du site centré, puis les rubriques entre deux filets. Pas de logo. */
 export function entete(chemin = "") {
   const liens = LIENS_NAV.map(([url, nom]) => `<li><a href="${url}"${estCourant(chemin, url) ? ' aria-current="page"' : ""}>${nom}</a></li>`).join("");
-  const marque = chemin === "/"
-    ? `<p class="marque">Je touche combien&nbsp;?</p>`
-    : `<a class="marque" href="/">Je touche combien&nbsp;?</a>`;
   return `
   <a class="evitement" href="#contenu">Aller au contenu</a>
-  <header class="entete">
-    <div class="entete-ticket">
-      ${marque}
-      <p class="entete-ligne">Revenu net des freelances, taux ${ANNEE} vérifiés le ${DATE_MAJ_FR}</p>
-      <nav class="nav" aria-label="Navigation principale"><ul>${liens}</ul></nav>
-    </div>
+  <header class="entete conteneur">
+    <a class="marque" href="/">Je touche combien&nbsp;?</a>
+    <nav class="nav" aria-label="Navigation principale"><ul>${liens}</ul></nav>
   </header>`;
 }
 
@@ -167,6 +159,10 @@ function jsonLdPage({ type, titre, description, chemin }) {
 }
 
 export function page({ titre, description, chemin, jsonld, corps, type = "WebPage" }) {
+  // Espaces insécables avant la ponctuation double et les symboles, pour ne pas commencer une ligne par « : » ou « € ».
+  corps = corps.replace(/>([^<]+)/g, (_, texte) => `>${texte.replace(/ (?=[:;?!»€%])/g, "\u00a0").replace(/« /g, "«\u00a0")}`);
+  // L'illustration de la page se place juste après l'introduction.
+  corps = corps.replace("</section>", () => `</section>\n${illustration(chemin)}`);
   jsonld = [jsonLdPage({ type, titre, description, chemin }), ...jsonld];
   // Les polices du site n'ont pas l'espace fine insécable (U+202F) : on utilise l'espace insécable classique.
   return (`<!DOCTYPE html>
@@ -187,7 +183,7 @@ export function page({ titre, description, chemin, jsonld, corps, type = "WebPag
   <link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v=${VERSION}">
 ${jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n  </script>`).join("\n")}
   ${SCRIPT_STATS}
@@ -232,7 +228,9 @@ export function blocAffiliation(categorie) {
   return `    <aside class="carte affiliation" aria-label="${c.titre}">
       <h2>${c.titre}</h2>
       <p>${c.intro}</p>
+      <div class="encarts">
 ${offres}
+      </div>
       <p class="note">Liens partenaires : si vous souscrivez via ces liens, jetouchecombien.fr peut percevoir une commission, sans surcoût pour vous. Les simulations ne dépendent pas de ces partenariats. <a href="/mentions-legales.html#affiliation">En savoir plus</a></p>
     </aside>`;
 }

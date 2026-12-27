@@ -56,7 +56,7 @@ La rubrique « Liens affiliés et rémunération » des mentions légales (`/men
 
 ## Design
 
-- Direction « le ticket » : le résultat du simulateur s'affiche comme un ticket de caisse.
+- Direction « pages saumon » : un journal économique, et des piles de pièces pour montrer le partage de 100 €. Affichage des résultats dans `assets/js/rendu.js` (partagé par le simulateur et les pages générées), illustration de chaque page dans `scripts/illustrations.js`, rendu des images dans `scripts/pieces/`.
 - Couleurs et polices : jetons en tête de `assets/css/style.css`.
-- Polices auto-hébergées dans `assets/fonts/` (Schibsted Grotesk et IBM Plex Mono, licence OFL : voir `assets/fonts/OFL.txt`).
+- Polices auto-hébergées dans `assets/fonts/` (Source Serif 4 et Libre Franklin, licence OFL : voir `assets/fonts/OFL.txt`).
 - En-tête et pied de page des pages générées : `scripts/gabarit.js`, puis `node scripts/generer-site.js`.
