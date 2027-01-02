@@ -2,7 +2,7 @@
 // Le guide des seuils et cotisations est produit par generer-pages-statuts.js.
 // Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt } from "../assets/js/moteur.js";
-import { ANNEE, PASS, MICRO, IS } from "../assets/js/taux-2026.js";
+import { ANNEE, PASS, MICRO, IS } from "../assets/js/taux-2027.js";
 import { page, filAriane, faqJsonLd, blocAffiliation, nb, mois, pct, pct1, texteBrut, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
 import { PALIERS, cheminPalier } from "./generer-pages-tjm.js";
 
@@ -12,11 +12,11 @@ const simuler = (ca, extra = {}) => simulerTout({ ...BASE, ...extra, ca });
 
 export const GUIDES = {
   sommaire: "/guides/",
-  seuils: `/guides/seuils-cotisations-${ANNEE}/`,
-  acre: `/guides/acre-${ANNEE}/`,
+  seuils: "/guides/seuils-cotisations/",
+  acre: "/guides/acre/",
   societe: "/guides/passer-de-micro-entreprise-a-societe/",
   tjm: "/guides/calculer-son-tjm/",
-  cipav: `/guides/cipav-${ANNEE}/`,
+  cipav: "/guides/cipav/",
 };
 
 const LISTE = [
@@ -37,7 +37,7 @@ function liensGuides(courant) {
 
 const ariane = (nom) => `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="${GUIDES.sommaire}">Guides</a> › ${nom}</nav>`;
 const avertissementHaut = `      <p class="avertissement" role="note">${ICONE_ATTENTION} Simulation indicative, ne remplace pas un expert-comptable.</p>`;
-const avertissementFin = (hypotheses) => `      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. ${hypotheses}Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr, service-public.fr et impots.gouv.fr.</p>`;
+const avertissementFin = (hypotheses) => `      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. ${hypotheses}Taux vérifiés le ${DATE_MAJ_FR} à partir de service-public.fr et de la loi de finances 2027.</p>`;
 const blocFaq = (faq) => `    <section class="carte texte-seo">
       <h2>Questions fréquentes</h2>
 ${faq.map(([q, a]) => `      <h3>${q}</h3>\n      <p>${a}</p>`).join("\n")}
@@ -118,12 +118,12 @@ function pageAcre() {
   const corps = `${ariane(`ACRE ${ANNEE}`)}
     <section class="intro">
       <h1>ACRE ${ANNEE} : conditions, taux et demande, ce qui a changé</h1>
-      <p class="chapo">L'aide aux créateurs et repreneurs d'entreprise allège les cotisations sociales la première année. En ${ANNEE}, elle est plus ciblée, plus faible (25 % au lieu de 50 % en micro-entreprise) et n'est plus jamais automatique.</p>
+      <p class="chapo">L'aide aux créateurs et repreneurs d'entreprise allège les cotisations sociales la première année. Depuis la réforme de 2026, elle est plus ciblée, plus faible (25 % au lieu de 50 % en micro-entreprise) et n'est plus jamais automatique.</p>
 ${avertissementHaut}
     </section>
 
     <section class="carte">
-      <h2>Ce qui change en ${ANNEE}</h2>
+      <h2>Les règles en ${ANNEE}</h2>
       <div class="tableau-defilant">
       <table class="tableau tableau-criteres tableau-cles">
         <tbody>
@@ -244,7 +244,7 @@ function pageSociete() {
     ["Quand passer de micro-entreprise à société ?",
       `Le plus souvent quand le chiffre d'affaires approche du plafond (${fmt(plafond)} en services), quand les frais réels dépassent nettement l'abattement forfaitaire, ou quand on veut séparer patrimoine personnel et professionnel avec un cadre adapté aux investissements. Tant que les frais restent faibles, la micro reste généralement plus avantageuse jusqu'au plafond.`],
     [`Combien coûte la création d'une EURL ou d'une SASU en ${ANNEE} ?`,
-      "L'annonce légale de constitution coûte 124 € HT pour une EURL et 142 € HT pour une SASU en métropole (tarifs 2026). S'y ajoutent les frais d'immatriculation et, si vous en faites appel, un service de création en ligne ou un avocat. Il faut ensuite compter la tenue de la comptabilité, souvent confiée à un expert-comptable."],
+      "L'annonce légale de constitution coûte 126 € HT pour une EURL et 145 € HT pour une SASU en métropole (tarifs 2027). S'y ajoutent les frais d'immatriculation et, si vous en faites appel, un service de création en ligne ou un avocat. Il faut ensuite compter la tenue de la comptabilité, souvent confiée à un expert-comptable."],
     ["Faut-il attendre le 1er janvier pour changer de statut ?",
       "Non, on peut créer sa société à tout moment. Démarrer au 1er janvier simplifie toutefois les déclarations : une seule année de micro-entreprise à clôturer, et un premier exercice de société sur une année civile."],
   ];
@@ -291,7 +291,7 @@ ${lignes}
         <li><strong>Simulez et faites-vous conseiller.</strong> Comparez les statuts avec vos vrais chiffres, puis validez votre choix avec un expert-comptable.</li>
         <li><strong>Rédigez les statuts</strong> de l'EURL ou de la SASU (seul, avec un modèle, ou via un service en ligne).</li>
         <li><strong>Ouvrez un compte bancaire professionnel</strong> au nom de la société en formation et déposez-y le capital (1 € minimum, librement fixé).</li>
-        <li><strong>Publiez l'annonce légale</strong> de constitution : 124 € HT pour une EURL, 142 € HT pour une SASU en métropole en ${ANNEE}.</li>
+        <li><strong>Publiez l'annonce légale</strong> de constitution : 126 € HT pour une EURL, 145 € HT pour une SASU en métropole (tarifs 2027).</li>
         <li><strong>Immatriculez la société</strong> sur le guichet unique (formalites.entreprises.gouv.fr).</li>
         <li><strong>Déclarez la cessation de la micro-entreprise</strong> sur le même guichet, puis faites vos dernières déclarations de chiffre d'affaires à l'Urssaf.</li>
         <li><strong>Prévenez vos clients</strong> : nouvelles coordonnées, nouveau numéro SIREN, et facturation de la TVA si la société n'est pas en franchise.</li>
@@ -307,7 +307,7 @@ ${blocFaq(faq)}
 
     <section class="carte texte-seo">
 ${blocSources([
-    ["Tarifs 2026 des annonces légales (service-public.fr)", "https://entreprendre.service-public.gouv.fr/actualites/A18724"],
+    ["Tarifs 2027 des annonces légales (legifrance.gouv.fr)", "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055378919"],
     ["Dépassement des seuils de la micro-entreprise (economie.gouv.fr)", "https://www.economie.gouv.fr/entreprises/gerer-sa-micro-entreprise/micro-entreprise-que-se-passe-t-il-quand-le-seuil-de-chiffre-daffaires-est-depasse"],
     ["Plafonds de chiffre d'affaires (autoentrepreneur.urssaf.fr)", "https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html"],
   ])}
@@ -359,8 +359,8 @@ function pageTJM() {
   const cible = 3000;
   const tMicro = tjmPourNet(cible, "micro", JOURS);
   const tMicro180 = tjmPourNet(cible, "micro", 180);
-  // 2026 : 365 jours - 104 jours de week-end - 9 jours fériés en semaine. À recalculer chaque année.
-  const joursOuvres = 252;
+  // 2027 : 365 jours - 104 jours de week-end - 7 jours fériés en semaine. À recalculer chaque année.
+  const joursOuvres = 254;
   const congesSalarie = 25;
   const joursSalarie = joursOuvres - congesSalarie;
 

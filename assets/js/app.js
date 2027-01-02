@@ -1,5 +1,5 @@
 import { simulerTout, caDepuisTJM } from "./moteur.js";
-import { SOURCES } from "./taux-2026.js";
+import { SOURCES } from "./taux-2027.js";
 import { fmt, STATUTS, NOMS, meilleurStatut, manchette, verdict, centPieces, compte, detailStatut, serie, courbe, cote } from "./rendu.js";
 
 const $ = (id) => document.getElementById(id);

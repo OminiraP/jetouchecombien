@@ -1,7 +1,7 @@
 // Pages SEO « comparatifs de statuts » (dossier /statuts/) et guide des seuils et cotisations (dossier /guides/).
 // Ne pas lancer directement : utiliser node scripts/generer-site.js (régénère tout le site et le sitemap).
 import { simulerTout, fmt, remunerationTNS, cotisationsSalaire } from "../assets/js/moteur.js";
-import { ANNEE, PASS, MICRO, TNS, IS, DIVIDENDES, IR, SOURCES } from "../assets/js/taux-2026.js";
+import { ANNEE, PASS, MICRO, TNS, IS, DIVIDENDES, IR, SOURCES } from "../assets/js/taux-2027.js";
 import { page, filAriane, faqJsonLd, blocAffiliation, nb, mois, pct, pct1, texteBrut, DATE_MAJ_FR, ICONE_ATTENTION } from "./gabarit.js";
 import { cheminPalier } from "./generer-pages-tjm.js";
 
@@ -12,7 +12,7 @@ const ARTICLE = { micro: "la micro-entreprise", eurl: "l'EURL", sasu: "la SASU" 
 const CA_TABLEAU = [30000, 50000, 70000, 83600, 100000, 120000, 150000, 200000];
 const CA_FRAIS = 60000;
 const FRAIS_TABLEAU = [0, 5000, 10000, 15000, 20000, 25000];
-const GUIDE = `/guides/seuils-cotisations-${ANNEE}/`;
+const GUIDE = "/guides/seuils-cotisations/";
 const PFU = DIVIDENDES.pfuIR + DIVIDENDES.prelevementsSociaux;
 const bnc = MICRO.activites.bnc;
 
@@ -118,11 +118,11 @@ function liensComparatifs(courant) {
     ? `<li><span aria-current="page">${c.court}</span></li>`
     : `<li><a href="/statuts/${c.slug}/">${c.court}</a></li>`));
   tous.push(courant === "guide" ? `<li><span aria-current="page">Seuils et cotisations ${ANNEE}</span></li>` : `<li><a href="${GUIDE}">Seuils et cotisations ${ANNEE}</a></li>`);
-  tous.push(`<li><a href="/guides/passer-de-micro-entreprise-a-societe/">Passer de micro à société</a></li>`, `<li><a href="/guides/acre-${ANNEE}/">ACRE ${ANNEE}</a></li>`, `<li><a href="/guides/calculer-son-tjm/">Calculer son TJM</a></li>`);
+  tous.push(`<li><a href="/guides/passer-de-micro-entreprise-a-societe/">Passer de micro à société</a></li>`, `<li><a href="/guides/acre/">ACRE ${ANNEE}</a></li>`, `<li><a href="/guides/calculer-son-tjm/">Calculer son TJM</a></li>`);
   return `      <nav class="liens-paliers" aria-label="Comparatifs et guides"><ul>${tous.join("")}</ul></nav>`;
 }
 
-const avertissementFin = `      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses : année complète, taux ${ANNEE}, sans ACRE, sans TVA, EURL à l'impôt sur les sociétés avec toute la rémunération versée au gérant, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (${pct1(PFU)}). Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>`;
+const avertissementFin = `      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses : année complète, taux ${ANNEE}, sans ACRE, sans TVA, EURL à l'impôt sur les sociétés avec toute la rémunération versée au gérant, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (${pct1(PFU)}). Taux vérifiés le ${DATE_MAJ_FR} à partir de service-public.fr et de la loi de finances 2027.</p>`;
 
 // ---------- Contenu propre à chaque comparatif ----------
 
@@ -522,7 +522,7 @@ ${lignesMicro}
 
     <section class="carte texte-seo">
       <h2>TVA : la franchise en base</h2>
-      <p>Tant que votre chiffre d'affaires reste sous ${fmt(MICRO.franchiseTVA.services)} (services) ou ${fmt(MICRO.franchiseTVA.vente)} (vente), vous pouvez ne pas facturer la TVA, quel que soit votre statut. Vos factures portent alors la mention « TVA non applicable, art. 293 B du CGI ».</p>
+      <p>Tant que votre chiffre d'affaires reste sous ${fmt(MICRO.franchiseTVA.services)} (services) ou ${fmt(MICRO.franchiseTVA.vente)} (vente), vous pouvez ne pas facturer la TVA, quel que soit votre statut. Vos factures portent alors une mention de franchise. La référence change en 2027 avec le code des impositions sur les biens et services (CIBS), mais l'ancienne mention « TVA non applicable, art. 293 B du CGI » reste acceptée toute l'année 2027.</p>
       <p>Si vous dépassez ce seuil sans dépasser le seuil majoré (${fmt(MICRO.franchiseTVA.servicesMajore)} pour les services, ${fmt(MICRO.franchiseTVA.venteMajore)} pour la vente), vous facturez la TVA à partir du 1er janvier suivant. Si vous dépassez le seuil majoré, vous la facturez dès le jour du dépassement. Pour un TJM de 500 €, le seuil de ${fmt(MICRO.franchiseTVA.services)} est atteint au bout de ${Math.floor(MICRO.franchiseTVA.services / 500)} jours facturés.</p>
     </section>
 

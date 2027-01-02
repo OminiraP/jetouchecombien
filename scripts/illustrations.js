@@ -1,7 +1,7 @@
 // L'illustration de chaque page : des pièces comptées à partir des vrais résultats du simulateur
 // (elles suivent donc les taux), ou une photo pour les pages sans chiffre à montrer.
 import { simulerTout } from "../assets/js/moteur.js";
-import { MICRO } from "../assets/js/taux-2026.js";
+import { MICRO } from "../assets/js/taux-2027.js";
 import { centPieces, pieces, meilleurStatut, NOMS, NOMS_PHRASE, STATUTS, fmt } from "../assets/js/rendu.js";
 
 const BASE = { activite: "bnc", charges: 1500, fraisSociete: 2000, parts: 1, couple: false, autresRevenus: 0 };

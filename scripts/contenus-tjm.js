@@ -5,13 +5,13 @@
 // le confirment encore. Si une mise à jour des taux rend un texte faux, la génération s'arrête :
 // il faut alors réécrire le texte concerné.
 import { simulerTout, simulerSASU, fmt } from "../assets/js/moteur.js";
-import { ANNEE, MICRO, IS, IR } from "../assets/js/taux-2026.js";
+import { ANNEE, MICRO, IS, IR } from "../assets/js/taux-2027.js";
 import { nb, mois, pct } from "./gabarit.js";
 
 const PLAFOND = MICRO.activites.bnc.plafondCA;
 const TVA = MICRO.franchiseTVA;
-// Salaire brut qui valide 4 trimestres de retraite : 4 × 150 heures au Smic du 1er janvier 2026 (12,02 €).
-const SALAIRE_4_TRIMESTRES = 7212;
+// Salaire brut qui valide 4 trimestres de retraite : 4 × 150 heures au Smic en vigueur au 1er janvier 2027 (12,51 €).
+const SALAIRE_4_TRIMESTRES = 7506;
 // Contribution exceptionnelle sur les hauts revenus, personne seule (service-public.fr, fiche F31130).
 const SEUIL_CEHR = 250000;
 
