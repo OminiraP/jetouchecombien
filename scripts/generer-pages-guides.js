@@ -37,7 +37,7 @@ function liensGuides(courant) {
 
 const ariane = (nom) => `    <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="${GUIDES.sommaire}">Guides</a> › ${nom}</nav>`;
 const avertissementHaut = `      <p class="avertissement" role="note">${ICONE_ATTENTION} Simulation indicative, ne remplace pas un expert-comptable.</p>`;
-const avertissementFin = (hypotheses) => `      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. ${hypotheses}Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr, service-public.fr et impots.gouv.fr.</p>`;
+const avertissementFin = (hypotheses) => `      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. ${hypotheses}Taux vérifiés le ${DATE_MAJ_FR} à partir de service-public.fr et de la loi de finances 2027.</p>`;
 const blocFaq = (faq) => `    <section class="carte texte-seo">
       <h2>Questions fréquentes</h2>
 ${faq.map(([q, a]) => `      <h3>${q}</h3>\n      <p>${a}</p>`).join("\n")}
@@ -244,7 +244,7 @@ function pageSociete() {
     ["Quand passer de micro-entreprise à société ?",
       `Le plus souvent quand le chiffre d'affaires approche du plafond (${fmt(plafond)} en services), quand les frais réels dépassent nettement l'abattement forfaitaire, ou quand on veut séparer patrimoine personnel et professionnel avec un cadre adapté aux investissements. Tant que les frais restent faibles, la micro reste généralement plus avantageuse jusqu'au plafond.`],
     [`Combien coûte la création d'une EURL ou d'une SASU en ${ANNEE} ?`,
-      "L'annonce légale de constitution coûte 124 € HT pour une EURL et 142 € HT pour une SASU en métropole (tarifs 2026). S'y ajoutent les frais d'immatriculation et, si vous en faites appel, un service de création en ligne ou un avocat. Il faut ensuite compter la tenue de la comptabilité, souvent confiée à un expert-comptable."],
+      "L'annonce légale de constitution coûte 126 € HT pour une EURL et 145 € HT pour une SASU en métropole (tarifs 2027). S'y ajoutent les frais d'immatriculation et, si vous en faites appel, un service de création en ligne ou un avocat. Il faut ensuite compter la tenue de la comptabilité, souvent confiée à un expert-comptable."],
     ["Faut-il attendre le 1er janvier pour changer de statut ?",
       "Non, on peut créer sa société à tout moment. Démarrer au 1er janvier simplifie toutefois les déclarations : une seule année de micro-entreprise à clôturer, et un premier exercice de société sur une année civile."],
   ];
@@ -291,7 +291,7 @@ ${lignes}
         <li><strong>Simulez et faites-vous conseiller.</strong> Comparez les statuts avec vos vrais chiffres, puis validez votre choix avec un expert-comptable.</li>
         <li><strong>Rédigez les statuts</strong> de l'EURL ou de la SASU (seul, avec un modèle, ou via un service en ligne).</li>
         <li><strong>Ouvrez un compte bancaire professionnel</strong> au nom de la société en formation et déposez-y le capital (1 € minimum, librement fixé).</li>
-        <li><strong>Publiez l'annonce légale</strong> de constitution : 124 € HT pour une EURL, 142 € HT pour une SASU en métropole (tarifs 2026).</li>
+        <li><strong>Publiez l'annonce légale</strong> de constitution : 126 € HT pour une EURL, 145 € HT pour une SASU en métropole (tarifs 2027).</li>
         <li><strong>Immatriculez la société</strong> sur le guichet unique (formalites.entreprises.gouv.fr).</li>
         <li><strong>Déclarez la cessation de la micro-entreprise</strong> sur le même guichet, puis faites vos dernières déclarations de chiffre d'affaires à l'Urssaf.</li>
         <li><strong>Prévenez vos clients</strong> : nouvelles coordonnées, nouveau numéro SIREN, et facturation de la TVA si la société n'est pas en franchise.</li>
@@ -307,7 +307,7 @@ ${blocFaq(faq)}
 
     <section class="carte texte-seo">
 ${blocSources([
-    ["Tarifs 2026 des annonces légales (service-public.fr)", "https://entreprendre.service-public.gouv.fr/actualites/A18724"],
+    ["Tarifs 2027 des annonces légales (legifrance.gouv.fr)", "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055378919"],
     ["Dépassement des seuils de la micro-entreprise (economie.gouv.fr)", "https://www.economie.gouv.fr/entreprises/gerer-sa-micro-entreprise/micro-entreprise-que-se-passe-t-il-quand-le-seuil-de-chiffre-daffaires-est-depasse"],
     ["Plafonds de chiffre d'affaires (autoentrepreneur.urssaf.fr)", "https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html"],
   ])}

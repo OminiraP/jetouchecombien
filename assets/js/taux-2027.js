@@ -1,13 +1,10 @@
 // Paramètres 2027 utilisés par le simulateur.
 // À mettre à jour chaque année (vérifier sur urssaf.fr, service-public.fr et impots.gouv.fr).
-// Dernière vérification : 27/12/2026.
-//
-// À RECONTRÔLER AVANT MISE EN LIGNE (textes non publiés au 27/12/2026) :
-// 1. IR : montants du texte adopté le 18/12/2026 (loi de finances 2027, article 2), en attente
-//    de la décision du Conseil constitutionnel (affaire 2026-919 DC) et de la publication au Journal officiel.
-// 2. IR.deduction10 : bornes calculées (2026 × 1,022), à remplacer par les montants officiels.
-// 3. Taux de cotisations : inchangés par rapport à 2026 faute de texte contraire ; à revoir sur urssaf.fr
-//    en janvier (y compris le taux micro Cipav).
+// Dernière vérification : 02/01/2027.
+// - Impôt : loi n° 2026-1330 du 30/12/2026 de finances pour 2027, article 2 (JO du 31/12/2026).
+// - Cotisations : aucun changement de taux trouvé par rapport à 2026. Taux micro relus sur service-public.fr ;
+//   urssaf.fr n'a pas pu être consulté, à relire pour les indépendants et le régime général.
+// - IR.deduction10 : bornes calculées (2026 × 1,022), à remplacer par les montants officiels dès leur parution.
 
 export const ANNEE = 2027;
 
@@ -81,7 +78,7 @@ export const IS = { tauxReduit: 0.15, seuilTauxReduit: 42500, tauxNormal: 0.25 }
 
 export const DIVIDENDES = { pfuIR: 0.128, prelevementsSociaux: 0.186 };
 
-// Impôt sur le revenu : barème 2027 sur les revenus 2026 (LF 2027, texte adopté le 18/12/2026)
+// Impôt sur le revenu : barème 2027 sur les revenus 2026 (loi n° 2026-1330 du 30/12/2026)
 export const IR = {
   tranches: [
     [11855, 0], [30230, 0.11], [86438, 0.3], [185919, 0.41], [Infinity, 0.45],
@@ -97,6 +94,5 @@ export const SOURCES = [
   { label: "Taux micro et CFP (urssaf.fr)", url: "https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html" },
   { label: "Cotisations des indépendants (urssaf.fr)", url: "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-ac-plnr.html" },
   { label: "Taux du régime général (cleiss.fr)", url: "https://www.cleiss.fr/docs/cotisations/france.html" },
-  // À remplacer par le lien Légifrance de la loi une fois publiée.
-  { label: "Barème de l'impôt 2027, loi de finances adoptée (assemblee-nationale.fr)", url: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire.pdf" },
+  { label: "Barème de l'impôt : loi de finances pour 2027 (legifrance.gouv.fr)", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055398620" },
 ];

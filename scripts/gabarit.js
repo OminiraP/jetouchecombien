@@ -21,10 +21,10 @@ export const SITE = "https://jetouchecombien.fr";
 // Tableau de bord : https://jetouchecombien1.goatcounter.com
 export const SCRIPT_STATS = `<script data-goatcounter="https://jetouchecombien1.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
 // À changer à chaque mise à jour des taux.
-export const DATE_MAJ = "2026-12-27";
-export const DATE_MAJ_FR = "27/12/2026";
+export const DATE_MAJ = "2027-01-02";
+export const DATE_MAJ_FR = "02/01/2027";
 // Dernière modification des pages (sitemap et données structurées), même sans nouvelle vérification des taux.
-export const DATE_MODIFICATION = "2026-12-27";
+export const DATE_MODIFICATION = "2027-01-02";
 // Date de première mise en ligne des pages (données structurées « datePublished »).
 export const DATE_PUBLICATION = "2026-12-18";
 
@@ -60,7 +60,7 @@ export function entete(chemin = "") {
 export const pied = `
   <footer class="pied">
     <div class="conteneur">
-      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour ${ANNEE} et ne constituent pas un conseil fiscal, social ou juridique. Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>
+      <p><strong>Simulation indicative, ne remplace pas un expert-comptable.</strong> Les résultats sont des estimations fondées sur les taux publiés pour ${ANNEE} et ne constituent pas un conseil fiscal, social ou juridique. Taux vérifiés le ${DATE_MAJ_FR} à partir de service-public.fr et de la loi de finances 2027.</p>
       <ul>
         <li><a href="/">Simulateur</a></li>
         <li><a href="/tjm/">TJM en net</a></li>

@@ -122,7 +122,7 @@ function liensComparatifs(courant) {
   return `      <nav class="liens-paliers" aria-label="Comparatifs et guides"><ul>${tous.join("")}</ul></nav>`;
 }
 
-const avertissementFin = `      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses : année complète, taux ${ANNEE}, sans ACRE, sans TVA, EURL à l'impôt sur les sociétés avec toute la rémunération versée au gérant, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (${pct1(PFU)}). Taux vérifiés le ${DATE_MAJ_FR} sur urssaf.fr et impots.gouv.fr.</p>`;
+const avertissementFin = `      <p class="avertissement petit">Simulation indicative, ne remplace pas un expert-comptable. Hypothèses : année complète, taux ${ANNEE}, sans ACRE, sans TVA, EURL à l'impôt sur les sociétés avec toute la rémunération versée au gérant, président de SASU sans mutuelle ni prévoyance, dividendes au prélèvement forfaitaire (${pct1(PFU)}). Taux vérifiés le ${DATE_MAJ_FR} à partir de service-public.fr et de la loi de finances 2027.</p>`;
 
 // ---------- Contenu propre à chaque comparatif ----------
 
